@@ -1,6 +1,6 @@
 {
  "id": "us",
- "updated": "2026-11-30T08:10:00+04:00",
+ "updated": "2026-11-30T19:45:00+04:00",
  "summary": "Rally lifted 8 names above buy limits (Wait); Alphabet, Uber still buyable. Huang back as Nvidia CEO: full weight allowed.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
@@ -8,7 +8,7 @@
  "fx": 3.6725,
  "localCurrency": "AED",
  "capital": 10892,
- "reserve": 561,
+ "reserve": 621,
  "market": {
   "name": "S&P 500",
   "yahoo": "^GSPC",
@@ -139,13 +139,13 @@
    "google": "UBER:NYSE",
    "cap": "Large cap",
    "entry": 65.7,
-   "plannedShares": 14.77,
-   "boughtShares": 0,
-   "avgCost": null,
+   "plannedShares": 14,
+   "boughtShares": 14,
+   "avgCost": 65.7,
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "EPS forecast +31% at 15x; robotaxi competition is the key risk"
+   "note": "Bought 14 @ $65.70 on 30 Nov (full position). Robotaxi competition is the key risk"
   },
   {
    "name": "Meta Platforms",

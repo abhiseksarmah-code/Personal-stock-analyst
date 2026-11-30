@@ -1,6 +1,6 @@
 {
  "id": "us",
- "updated": "2026-11-28T07:29:21+04:00",
+ "updated": "2026-11-30T08:10:00+04:00",
  "summary": "Rally lifted 8 names above buy limits (Wait); Alphabet, Uber still buyable. Huang back as Nvidia CEO: full weight allowed.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
@@ -8,7 +8,7 @@
  "fx": 3.6725,
  "localCurrency": "AED",
  "capital": 10892,
- "reserve": 545,
+ "reserve": 561,
  "market": {
   "name": "S&P 500",
   "yahoo": "^GSPC",
@@ -94,13 +94,13 @@
    "google": "CRDO:NASDAQ",
    "cap": "Large cap",
    "entry": 105.7,
-   "plannedShares": 4.08,
-   "boughtShares": 0,
-   "avgCost": null,
+   "plannedShares": 4,
+   "boughtShares": 4,
+   "avgCost": 105.0,
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "AI data-centre cables; very volatile, smallest weight"
+   "note": "Bought 4 @ $105 on 30 Nov (full 4% position). AI data-centre cables; very volatile"
   },
   {
    "name": "MercadoLibre",

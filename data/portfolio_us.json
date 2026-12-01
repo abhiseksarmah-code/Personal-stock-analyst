@@ -1,7 +1,7 @@
 {
  "id": "us",
- "updated": "2026-11-30T19:45:00+04:00",
- "summary": "Rally lifted 8 names above buy limits (Wait); Alphabet, Uber still buyable. Huang back as Nvidia CEO: full weight allowed.",
+ "updated": "2026-12-01T07:45:00+04:00",
+ "summary": "Alphabet jumped 7% to above its buy limit (now Wait); no stock in its buy range. Nvidia hearings 1 and 3 Dec; Credo reports 1 Dec.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
  "fractional": true,
@@ -52,13 +52,14 @@
    "google": "NVDA:NASDAQ",
    "cap": "Mega cap",
    "entry": 147,
+   "entryEps": 16.61,
    "plannedShares": 6.57,
    "boughtShares": 0,
    "avgCost": null,
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Huang reinstated as CEO 23 Nov: full weight allowed. Buy at or below $149.94, ideally after 1 and 3 Dec hearings"
+   "note": "Huang reinstated as CEO 23 Nov: full weight allowed. Buy at or below $149.94, ideally after the 1 Dec House briefing and 3 Dec Senate hearing"
   },
   {
    "name": "Broadcom",
@@ -67,6 +68,7 @@
    "google": "AVGO:NASDAQ",
    "cap": "Mega cap",
    "entry": 298,
+   "entryEps": 19.33,
    "plannedShares": 3.62,
    "boughtShares": 0,
    "avgCost": null,
@@ -82,6 +84,7 @@
    "google": "TSM:NYSE",
    "cap": "Mega cap",
    "entry": 339,
+   "entryEps": 149.95,
    "plannedShares": 3.5,
    "boughtShares": 0,
    "avgCost": null,
@@ -103,7 +106,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 4 @ $105 on 30 Nov (full 4% position). AI data-centre cables; very volatile"
+   "note": "Bought 4 @ $105 on 30 Nov (full 4% position). Q2 results after the close 1 Dec. AI data-centre cables; very volatile"
   },
   {
    "name": "MercadoLibre",
@@ -112,6 +115,7 @@
    "google": "MELI:NASDAQ",
    "cap": "Large cap",
    "entry": 1453,
+   "entryEps": 52.96,
    "plannedShares": 0.82,
    "boughtShares": 0,
    "avgCost": null,
@@ -127,13 +131,14 @@
    "google": "NU:NYSE",
    "cap": "Large cap",
    "entry": 12.24,
+   "entryEps": 1.07,
    "plannedShares": 79.31,
    "boughtShares": 0,
    "avgCost": null,
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "~12x next year's EPS, ROE 32%; Brazil macro risk. Investor Day 8 Dec"
+   "note": "~12x next year's EPS, ROE 32%; BofA cut target to $11 (Underperform) 30 Nov. Investor Day 8 Dec"
   },
   {
    "name": "Uber",
@@ -142,6 +147,7 @@
    "google": "UBER:NYSE",
    "cap": "Large cap",
    "entry": 65.7,
+   "entryEps": 4.41,
    "plannedShares": 14,
    "boughtShares": 14,
    "avgCost": 65.7,
@@ -157,6 +163,7 @@
    "google": "META:NASDAQ",
    "cap": "Mega cap",
    "entry": 598,
+   "entryEps": 35.56,
    "plannedShares": 1.96,
    "boughtShares": 0,
    "avgCost": null,
@@ -172,13 +179,14 @@
    "google": "GOOGL:NASDAQ",
    "cap": "Mega cap",
    "entry": 270,
+   "entryEps": 15.29,
    "plannedShares": 3.99,
    "boughtShares": 0,
    "avgCost": null,
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "~18x next year's EPS; watch AI Mode's hit to search ads"
+   "note": "Jumped 7% on 30 Nov (AI search plans) to ~$295, above the $275.40 buy limit: wait. ~19x next year's EPS"
   },
   {
    "name": "Amazon",
@@ -187,6 +195,7 @@
    "google": "AMZN:NASDAQ",
    "cap": "Mega cap",
    "entry": 240,
+   "entryEps": 10.93,
    "plannedShares": 2.67,
    "boughtShares": 0,
    "avgCost": null,
@@ -202,6 +211,7 @@
    "google": "LLY:NYSE",
    "cap": "Mega cap",
    "entry": 1337,
+   "entryEps": 50.8,
    "plannedShares": 0.39,
    "boughtShares": 0,
    "avgCost": null,

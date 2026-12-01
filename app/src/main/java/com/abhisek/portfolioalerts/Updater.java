@@ -22,7 +22,7 @@ import java.net.URL;
  * shows its usual one-tap "Update" prompt.
  */
 final class Updater {
-    static final long FOREGROUND_GAP = Engine.HOUR;
+    static final long FOREGROUND_GAP = 60L * 1000L; // check on every open or Refresh (at most once a minute)
     static final long BACKGROUND_GAP = 6 * Engine.HOUR;
 
     private Updater() {}

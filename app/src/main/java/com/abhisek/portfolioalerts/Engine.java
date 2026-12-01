@@ -273,6 +273,24 @@ public final class Engine {
         double firstLotShare = rules.optDouble("firstLot", 0.4);
         double nextLotShare = rules.optDouble("nextLot", 0.3);
         String firstPct = Math.round(firstLotShare * 100) + "%";
+        double chaseBand = rules.optDouble("chaseBand", 0.10);
+        double ceiling = rules.optDouble("ceiling", 0.15);
+        int deadlineDays = rules.optInt("deadlineDays", 2);
+        JSONArray tranches = feed.optJSONArray("tranches");
+        int windowIdx = -1;
+        String windowEnd = "";
+        if (tranches != null) {
+            for (int t = 0; t < tranches.length(); t++) {
+                JSONObject tr = tranches.optJSONObject(t);
+                if (tr == null) continue;
+                String from = tr.optString("from", ""), to = tr.optString("to", "");
+                if (!from.isEmpty() && !to.isEmpty() && today.compareTo(from) >= 0 && today.compareTo(to) <= 0) {
+                    windowIdx = t;
+                    windowEnd = to;
+                }
+            }
+        }
+        boolean deadline = windowIdx >= 0 && daysBetween(today, windowEnd) < deadlineDays;
         double capital = feed.optDouble("capital", us ? 10892 : 700000);
         String today = today(m);
         int idBase = us ? 300 : 100;
@@ -356,9 +374,22 @@ public final class Engine {
                         signal = "Buy";
                         reason = "Within " + Math.round(buyBand * 100) + "% of entry " + money(cs, entry) + ". "
                                 + firstText + ", limit " + money(cs, entry);
+                    } else if (deadline && entry > 0 && p <= entry * (1 + chaseBand)) {
+                        double half = planned * (windowIdx == 0 ? firstLotShare : nextLotShare) * 0.5;
+                        signal = "Buy";
+                        reason = "Buying window closes " + windowEnd + " and it is "
+                                + String.format(Locale.US, "%.1f%% above entry. ", (p / entry - 1) * 100)
+                                + "Buy half the tranche: " + lotText(cs, half, entry, fractional)
+                                + ", limit " + money(cs, entry * (1 + chaseBand)) + "; the rest rolls to the next window";
+                    } else if (entry > 0 && p > entry * (1 + ceiling)) {
+                        signal = "Wait";
+                        reason = String.format(Locale.US, "%.1f%% above entry ", (p / entry - 1) * 100) + money(cs, entry)
+                                + ", past the " + Math.round(ceiling * 100) + "% ceiling: not chasing; its money goes to names still in range";
                     } else {
                         signal = "Wait";
-                        reason = String.format(Locale.US, "%.1f%% above entry ", (p / entry - 1) * 100) + money(cs, entry);
+                        reason = String.format(Locale.US, "%.1f%% above entry ", (p / entry - 1) * 100) + money(cs, entry)
+                                + (windowIdx >= 0 ? "; if still within " + Math.round(chaseBand * 100) + "% when the window closes ("
+                                + windowEnd + "), buy half the tranche" : "");
                     }
                 } else {
                     if (weight > maxWeight) {
@@ -375,6 +406,12 @@ public final class Engine {
                         signal = "Buy more";
                         reason = "Next tranche due: " + nextText + " (" + shares(bought, fractional) + " of "
                                 + shares(planned, fractional) + " owned), limit " + money(cs, entry);
+                    } else if (thesisOk && left > 1e-6 && today.compareTo(nextBuyFrom) >= 0 && deadline
+                            && entry > 0 && p <= entry * (1 + chaseBand)) {
+                        double half = Math.min(left, planned * nextLotShare * 0.5);
+                        signal = "Buy more";
+                        reason = "Buying window closes " + windowEnd + ": buy half this tranche, "
+                                + lotText(cs, half, entry, fractional) + ", limit " + money(cs, entry * (1 + chaseBand));
                     } else if ("Buy more".equals(tag)) {
                         signal = "Buy more";
                         reason = h.optString("note", "Latest review says add");
@@ -459,6 +496,23 @@ public final class Engine {
         state.put("source", yahooOk[0] ? "Yahoo Finance" : "Google Finance");
         state.put("open", marketHours(m));
         sp.edit().putString("signals_" + m, next.toString()).putString("state_" + m, state.toString()).apply();
+    }
+
+    /** Whole days from a to b (yyyy-MM-dd); negative if b is earlier. */
+    static long daysBetween(String a, String b) {
+        try {
+            SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+            f.setTimeZone(TimeZone.getTimeZone("UTC"));
+            return (f.parse(b).getTime() - f.parse(a).getTime()) / (24L * HOUR);
+        } catch (Exception e) {
+            return Long.MAX_VALUE;
+        }
+    }
+
+    static String lotText(String cs, double sharesN, double price, boolean fractional) {
+        return fractional
+                ? "about " + money(cs, sharesN * price) + " (" + shares(sharesN, true) + " shares)"
+                : "about " + Math.max(1, Math.round(sharesN)) + " shares";
     }
 
     static String savedFeed(SharedPreferences sp, String m) {

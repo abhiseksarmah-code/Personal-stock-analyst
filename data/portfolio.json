@@ -12,7 +12,10 @@
   "marketFromHigh": 0.08,
   "maxWeight": 0.12,
   "firstLot": 0.4,
-  "nextLot": 0.3
+  "nextLot": 0.3,
+  "chaseBand": 0.1,
+  "ceiling": 0.15,
+  "deadlineDays": 2
  },
  "tranches": [
   {

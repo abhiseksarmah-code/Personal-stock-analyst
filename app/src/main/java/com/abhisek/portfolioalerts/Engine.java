@@ -273,6 +273,7 @@ public final class Engine {
         double firstLotShare = rules.optDouble("firstLot", 0.4);
         double nextLotShare = rules.optDouble("nextLot", 0.3);
         String firstPct = Math.round(firstLotShare * 100) + "%";
+        String today = today(m);
         double chaseBand = rules.optDouble("chaseBand", 0.10);
         double ceiling = rules.optDouble("ceiling", 0.15);
         int deadlineDays = rules.optInt("deadlineDays", 2);
@@ -292,7 +293,6 @@ public final class Engine {
         }
         boolean deadline = windowIdx >= 0 && daysBetween(today, windowEnd) < deadlineDays;
         double capital = feed.optDouble("capital", us ? 10892 : 700000);
-        String today = today(m);
         int idBase = us ? 300 : 100;
 
         String savedSignals = sp.getString("signals_" + m, us ? "{}" : sp.getString("signals", "{}"));

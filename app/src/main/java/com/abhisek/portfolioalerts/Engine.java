@@ -476,6 +476,13 @@ public final class Engine {
             portfolio.put("gainPct", pfInvested > 0 ? (pfValue / pfInvested - 1) * 100 : 0);
         }
 
+        JSONObject history = null;
+        try {
+            history = history(sp, m, out, market, portfolio, mkCfg.optString("yahoo", us ? "^GSPC" : "^NSEI"), today);
+        } catch (Exception e) {
+            // the chart is optional; never let it break the refresh
+        }
+
         JSONObject state = new JSONObject();
         state.put("id", m);
         state.put("label", label);
@@ -492,10 +499,185 @@ public final class Engine {
         state.put("portfolio", portfolio);
         state.put("market", market);
         state.put("holdings", out);
+        if (history != null) state.put("history", history);
         state.put("errors", errors);
         state.put("source", yahooOk[0] ? "Yahoo Finance" : "Google Finance");
         state.put("open", marketHours(m));
         sp.edit().putString("signals_" + m, next.toString()).putString("state_" + m, state.toString()).apply();
+    }
+
+    static final int HISTORY_DAYS = 14;
+
+    /** Daily closes (date in the market's time zone -> close) for the last month, from Yahoo Finance. */
+    static java.util.TreeMap<String, Double> dailyCloses(String symbol, String tz) throws Exception {
+        String path = "/v8/finance/chart/" + URLEncoder.encode(symbol, "UTF-8") + "?interval=1d&range=1mo";
+        String body;
+        try {
+            body = get("https://query1.finance.yahoo.com" + path);
+        } catch (Exception e) {
+            body = get("https://query2.finance.yahoo.com" + path);
+        }
+        JSONObject r = new JSONObject(body).getJSONObject("chart").getJSONArray("result").getJSONObject(0);
+        JSONArray ts = r.getJSONArray("timestamp");
+        JSONArray cl = r.getJSONObject("indicators").getJSONArray("quote").getJSONObject(0).getJSONArray("close");
+        SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        f.setTimeZone(TimeZone.getTimeZone(tz));
+        java.util.TreeMap<String, Double> outMap = new java.util.TreeMap<>();
+        for (int i = 0; i < ts.length() && i < cl.length(); i++) {
+            if (!cl.isNull(i)) outMap.put(f.format(new Date(ts.getLong(i) * 1000L)), cl.getDouble(i));
+        }
+        return outMap;
+    }
+
+    static JSONObject mapToJson(java.util.Map<String, Double> map) throws Exception {
+        JSONObject o = new JSONObject();
+        for (java.util.Map.Entry<String, Double> e : map.entrySet()) o.put(e.getKey(), e.getValue());
+        return o;
+    }
+
+    static java.util.TreeMap<String, Double> jsonToMap(JSONObject o) {
+        java.util.TreeMap<String, Double> map = new java.util.TreeMap<>();
+        if (o == null) return map;
+        java.util.Iterator<String> it = o.keys();
+        while (it.hasNext()) {
+            String k = it.next();
+            map.put(k, o.optDouble(k));
+        }
+        return map;
+    }
+
+    /**
+     * Day-over-day % change of the index and of the holdings you own now (current share counts),
+     * for the last 14 trading days. Daily closes come from Yahoo (re-fetched at most every 2 hours,
+     * a few KB per stock); today's point uses the live prices. If Yahoo is unreachable, falls back
+     * to the daily changes the app has recorded itself.
+     */
+    static JSONObject history(SharedPreferences sp, String m, JSONArray holdings, JSONObject market,
+                              JSONObject portfolio, String indexSymbol, String today) throws Exception {
+        String tz = isUs(m) ? "America/New_York" : "Asia/Kolkata";
+
+        // The app's own record, one point per day (used if Yahoo fails, and kept for the future).
+        JSONObject snaps = new JSONObject(sp.getString("snaps_" + m, "{}"));
+        if (market.has("changePct") && portfolio.has("dayPct") && marketHours(m)) {
+            snaps.put(today, new JSONArray().put(market.getDouble("changePct")).put(portfolio.getDouble("dayPct")));
+            java.util.TreeMap<String, Double> keys = jsonToMap(new JSONObject());
+            java.util.Iterator<String> it = snaps.keys();
+            while (it.hasNext()) keys.put(it.next(), 0.0);
+            while (keys.size() > 40) snaps.remove(keys.pollFirstEntry().getKey());
+            sp.edit().putString("snaps_" + m, snaps.toString()).apply();
+        }
+
+        // Owned holdings: Yahoo symbol, shares, live price.
+        java.util.List<JSONObject> owned = new java.util.ArrayList<>();
+        StringBuilder key = new StringBuilder(indexSymbol);
+        for (int i = 0; i < holdings.length(); i++) {
+            JSONObject h = holdings.getJSONObject(i);
+            if (h.optDouble("boughtShares", 0) > 1e-6) {
+                owned.add(h);
+                key.append('|').append(h.optString("yahoo", h.optString("symbol")));
+            }
+        }
+
+        JSONObject cache = new JSONObject(sp.getString("hist_" + m, "{}"));
+        long now = System.currentTimeMillis();
+        boolean stale = !key.toString().equals(cache.optString("key")) || now - cache.optLong("fetchedAt", 0) > 2 * HOUR;
+        if (stale) {
+            try {
+                JSONObject fresh = new JSONObject();
+                fresh.put("key", key.toString());
+                fresh.put("fetchedAt", now);
+                fresh.put("index", mapToJson(dailyCloses(indexSymbol, tz)));
+                JSONObject syms = new JSONObject();
+                for (JSONObject h : owned) {
+                    String y = h.optString("yahoo", h.optString("symbol"));
+                    try {
+                        syms.put(y, mapToJson(dailyCloses(y, tz)));
+                    } catch (Exception e) {
+                        String alt = h.optString("yahooAlt", "");
+                        if (!alt.isEmpty()) syms.put(y, mapToJson(dailyCloses(alt, tz)));
+                    }
+                }
+                fresh.put("syms", syms);
+                cache = fresh;
+                sp.edit().putString("hist_" + m, cache.toString()).apply();
+            } catch (Exception e) {
+                // keep the old cache, if any
+            }
+        }
+
+        JSONObject res = new JSONObject();
+        JSONArray dates = new JSONArray(), idx = new JSONArray(), mine = new JSONArray();
+        java.util.TreeMap<String, Double> index = jsonToMap(cache.optJSONObject("index"));
+        if (index.size() >= 2) {
+            if (market.has("price") && marketHours(m)) index.put(today, market.getDouble("price"));
+            JSONObject syms = cache.optJSONObject("syms");
+            java.util.List<java.util.TreeMap<String, Double>> series = new java.util.ArrayList<>();
+            java.util.List<Double> shares = new java.util.ArrayList<>();
+            boolean partial = false;
+            for (JSONObject h : owned) {
+                JSONObject one = syms == null ? null : syms.optJSONObject(h.optString("yahoo", h.optString("symbol")));
+                if (one == null) {
+                    partial = true;
+                    continue;
+                }
+                java.util.TreeMap<String, Double> map = jsonToMap(one);
+                if (h.has("price") && marketHours(m)) map.put(today, h.getDouble("price"));
+                series.add(map);
+                shares.add(h.optDouble("boughtShares", 0));
+            }
+            java.util.List<String> days = new java.util.ArrayList<>(index.keySet());
+            int from = Math.max(1, days.size() - HISTORY_DAYS);
+            double idxTotal = 1, mineTotal = 1;
+            for (int d = from; d < days.size(); d++) {
+                String day = days.get(d), prevDay = days.get(d - 1);
+                double ip = (index.get(day) / index.get(prevDay) - 1) * 100;
+                dates.put(day);
+                idx.put(ip);
+                idxTotal *= 1 + ip / 100;
+                double v = 0, pv = 0;
+                for (int k = 0; k < series.size(); k++) {
+                    java.util.Map.Entry<String, Double> c = series.get(k).floorEntry(day);
+                    java.util.Map.Entry<String, Double> p = series.get(k).floorEntry(prevDay);
+                    if (c == null || p == null) continue;
+                    v += shares.get(k) * c.getValue();
+                    pv += shares.get(k) * p.getValue();
+                }
+                if (pv > 0) {
+                    double mp = (v / pv - 1) * 100;
+                    mine.put(mp);
+                    mineTotal *= 1 + mp / 100;
+                } else {
+                    mine.put(JSONObject.NULL);
+                }
+            }
+            res.put("source", "Yahoo Finance daily closes");
+            res.put("partial", partial);
+            res.put("idxTotal", (idxTotal - 1) * 100);
+            if (!series.isEmpty()) res.put("mineTotal", (mineTotal - 1) * 100);
+        } else {
+            java.util.TreeMap<String, Double> order = new java.util.TreeMap<>();
+            java.util.Iterator<String> it = snaps.keys();
+            while (it.hasNext()) order.put(it.next(), 0.0);
+            java.util.List<String> days = new java.util.ArrayList<>(order.keySet());
+            double idxTotal = 1, mineTotal = 1;
+            for (int d = Math.max(0, days.size() - HISTORY_DAYS); d < days.size(); d++) {
+                JSONArray p = snaps.getJSONArray(days.get(d));
+                dates.put(days.get(d));
+                idx.put(p.getDouble(0));
+                mine.put(p.getDouble(1));
+                idxTotal *= 1 + p.getDouble(0) / 100;
+                mineTotal *= 1 + p.getDouble(1) / 100;
+            }
+            if (dates.length() == 0) return null;
+            res.put("source", "the app's own daily record (Yahoo unavailable)");
+            res.put("idxTotal", (idxTotal - 1) * 100);
+            res.put("mineTotal", (mineTotal - 1) * 100);
+        }
+        res.put("dates", dates);
+        res.put("index", idx);
+        res.put("mine", mine);
+        res.put("owned", owned.size());
+        return res;
     }
 
     /** Whole days from a to b (yyyy-MM-dd); negative if b is earlier. */

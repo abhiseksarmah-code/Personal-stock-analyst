@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-27T09:20:00+05:30",
- "summary": "Bought: Pricol, Premier Energies, Eternal (1 of 3 tranches). RBI policy 4 Dec.",
+ "updated": "2026-12-01T09:20:00+05:30",
+ "summary": "Bought: Max Healthcare, M&M, Pricol, Premier Energies, Eternal (1 of 3 tranches). RBI policy 4 Dec.",
  "docUrl": "https://claude.ai/artifact/D15FMVE46EVX8ic73Qcp1p",
  "capital": 700000,
- "reserve": 37921,
+ "reserve": 39013,
  "rules": {
   "buyBand": 0.02,
   "buyMoreDrop": 0.07,
@@ -155,12 +155,12 @@
    "cap": "Mid",
    "entry": 1050,
    "plannedShares": 42,
-   "boughtShares": 0,
-   "avgCost": null,
+   "boughtShares": 42,
+   "avgCost": 1050,
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Premium hospitals; rich at ~74x"
+   "note": "Bought 42 @ ₹1,050 on 1 Dec (full position). Premium hospitals; rich at ~74x"
   },
   {
    "name": "Premier Energies",

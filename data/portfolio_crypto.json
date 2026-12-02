@@ -1,0 +1,97 @@
+{
+ "updated": "2026-12-02T10:40:00+04:00",
+ "summary": "3-year crypto plan: Bitcoin, Solana, Hyperliquid. Tranche 1 open until 15 Dec; Fed 9 Dec.",
+ "docUrl": "https://claude.ai/artifact/FaMTjEH1cHfruhG6oSfXLN",
+ "currencySymbol": "$",
+ "fractional": true,
+ "fx": 3.6725,
+ "localCurrency": "AED",
+ "capital": 80,
+ "reserve": 8,
+ "market": {
+  "name": "Bitcoin",
+  "coingecko": "bitcoin",
+  "yahoo": "BTC-USD",
+  "google": ""
+ },
+ "rules": {
+  "buyBand": 0.02,
+  "buyMoreDrop": 0.15,
+  "dayDrop": 0.1,
+  "marketDayDrop": 0.1,
+  "marketFromHigh": 0.6,
+  "maxWeight": 0.5,
+  "firstLot": 0.5,
+  "nextLot": 0.25,
+  "chaseBand": 0.1,
+  "ceiling": 0.15,
+  "deadlineDays": 2
+ },
+ "tranches": [
+  {
+   "name": "Tranche 1 (50%)",
+   "from": "2026-12-02",
+   "to": "2026-12-15"
+  },
+  {
+   "name": "Tranche 2 (25%)",
+   "from": "2026-12-16",
+   "to": "2027-01-15"
+  },
+  {
+   "name": "Tranche 3 (25%)",
+   "from": "2027-01-16",
+   "to": "2027-02-15"
+  }
+ ],
+ "holdings": [
+  {
+   "name": "Bitcoin",
+   "symbol": "BTC",
+   "coingecko": "bitcoin",
+   "yahoo": "BTC-USD",
+   "google": "",
+   "cap": "Anchor",
+   "entry": 60000,
+   "plannedShares": 0.000467,
+   "boughtShares": 0,
+   "avgCost": null,
+   "analystTag": null,
+   "thesisOk": true,
+   "nextBuyFrom": "",
+   "note": "Anchor: ~52% below its $126k peak, at its 200-week average"
+  },
+  {
+   "name": "Solana",
+   "symbol": "SOL",
+   "coingecko": "solana",
+   "yahoo": "SOL-USD",
+   "google": "",
+   "cap": "High upside",
+   "entry": 72,
+   "plannedShares": 0.3333,
+   "boughtShares": 0,
+   "avgCost": null,
+   "analystTag": null,
+   "thesisOk": true,
+   "nextBuyFrom": "",
+   "note": "~75% below its $295 peak; network revenue +48% in Q3"
+  },
+  {
+   "name": "Hyperliquid",
+   "symbol": "HYPE",
+   "coingecko": "hyperliquid",
+   "yahoo": "HYPE32196-USD",
+   "google": "",
+   "cap": "Cash flow",
+   "entry": 64,
+   "plannedShares": 0.3125,
+   "boughtShares": 0,
+   "avgCost": null,
+   "analystTag": null,
+   "thesisOk": true,
+   "nextBuyFrom": "",
+   "note": "Fees buy back HYPE; watch monthly team unlocks (6th of each month)"
+  }
+ ]
+}

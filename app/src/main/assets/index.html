@@ -29,7 +29,7 @@
   button.refresh { border: 1px solid var(--line); background: var(--card); color: var(--ink);
     border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; }
   button.refresh.busy { opacity: 0.55; }
-  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 12px; padding: 4px;
+  .seg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin-top: 12px; padding: 4px;
     background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
   .seg button { border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 15px;
     font-weight: 600; padding: 8px 0; border-radius: 9px; }
@@ -102,6 +102,7 @@
   <div class="seg" id="seg">
     <button id="seg-india" onclick="openMarket('india')">India<span class="badge" id="badge-india" style="display:none"></span></button>
     <button id="seg-us" onclick="openMarket('us')">US<span class="badge" id="badge-us" style="display:none"></span></button>
+    <button id="seg-crypto" onclick="openMarket('crypto')">Crypto<span class="badge" id="badge-crypto" style="display:none"></span></button>
   </div>
 </header>
 <div class="tiles" id="tiles" style="display:none">
@@ -135,7 +136,13 @@
   }
   function signed(s, n) { return (n >= 0 ? "+" : "−") + money(s, Math.abs(n), 0); }
   function pct(n) { return (n == null || isNaN(n)) ? "" : (n > 0 ? "+" : "") + n.toFixed(1) + "%"; }
-  function shares(s, n) { return s && s.fractional ? Number(n).toFixed(2) : String(Math.round(n)); }
+  function shares(s, n) {
+    if (!(s && s.fractional)) return String(Math.round(n));
+    var a = Math.abs(n), d = a >= 10 || a === 0 ? 2 : a >= 1 ? 3 : a >= 0.01 ? 4 : 6;
+    var t = Number(n).toFixed(d);
+    return a < 10 ? t.replace(/0+$/, "").replace(/\.$/, "") : t;
+  }
+  function unit() { return current === "crypto" ? " coins" : " shares"; }
   function cls(sig) { return "s-" + String(sig).replace(/\s/g, ""); }
   function isAction(h) { return h.signal === "Buy" || h.signal === "Buy more" || h.signal === "Sell"; }
   function time(ms) {
@@ -184,7 +191,7 @@
 
   window.openMarket = function (m) {
     histSel = null;
-    current = m === "us" ? "us" : "india";
+    current = m === "us" || m === "crypto" ? m : "india";
     filter = "Action";
     try { localStorage.setItem("market", current); } catch (e) {}
     renderAll();
@@ -223,7 +230,7 @@
     var mid = (top + bottom) / 2, sc = (bottom - top) / 2 / max;
     var y = function (v) { return mid - v * sc; };
     var gw = (W - left - right) / n, bw = Math.min(10, (gw - 6) / (hasMine ? 2 : 1));
-    var svg = "<svg viewBox='0 0 " + W + " " + Ht + "' role='img' aria-label='Daily % change, last " + n + " trading days'>";
+    var svg = "<svg viewBox='0 0 " + W + " " + Ht + "' role='img' aria-label='Daily % change, last " + n + " days'>";
     svg += "<line class='grid' x1='" + left + "' x2='" + W + "' y1='" + y(max) + "' y2='" + y(max) + "'/>";
     svg += "<line class='grid' x1='" + left + "' x2='" + W + "' y1='" + y(-max) + "' y2='" + y(-max) + "'/>";
     svg += "<text class='axis' x='" + (left - 4) + "' y='" + (y(max) + 3) + "' text-anchor='end'>+" + max + "%</text>";
@@ -251,12 +258,12 @@
       (hasMine ? "You " + sgn(H.mine[sel]) + " · " : "") + esc(idxName) + " " + sgn(H.index[sel]) + "</div>";
     var note = "<div class='note'>" + (hasMine ? "Your holdings at today's share counts, including days before you bought. " : "Nothing bought yet. ") +
       (H.partial ? "Some holdings had no history. " : "") + "Tap a day for its numbers. Source: " + esc(H.source || "") + ".</div>";
-    box.innerHTML = "<div class='lbl'>Daily change · last " + n + " trading days</div>" + legend + svg + cap + note;
+    box.innerHTML = "<div class='lbl'>Daily change · last " + n + (current === "crypto" ? " days" : " trading days") + "</div>" + legend + svg + cap + note;
   }
   window.pickDay = function (i) { histSel = i; renderHistory(all[current] || {}); };
 
   function renderAll() {
-    ["india", "us"].forEach(function (m) {
+    ["india", "us", "crypto"].forEach(function (m) {
       document.getElementById("seg-" + m).className = m === current ? "on" : "";
       var st = all[m], n = 0;
       if (st && st.holdings) st.holdings.forEach(function (h) { if (isAction(h)) n++; });
@@ -292,7 +299,7 @@
       var vsN = (m.changePct != null && pf.dayPct != null) ? pf.dayPct - m.changePct : null;
       var local = (s.fx && s.localCurrency) ? "<div class='meta'>≈ " + esc(s.localCurrency) + " " +
         num(pf.value * s.fx, 0) + "</div>" : "";
-      mine.innerHTML = "<div class='lbl'>My holdings · " + pf.owned + " stocks</div>" +
+      mine.innerHTML = "<div class='lbl'>My holdings · " + pf.owned + (current === "crypto" ? " coins" : " stocks") + "</div>" +
         "<b>" + money(s, pf.value, 0) + "</b>" +
         "<span class='chg " + (pf.dayChange >= 0 ? "up" : "down") + "'>" + pct(pf.dayPct) + " today (" +
         signed(s, pf.dayChange) + ")</span>" +
@@ -309,7 +316,7 @@
       mk.innerHTML = "<div class='lbl'>" + (m.dip ? "Market dip · use reserve" : esc(m.name || "Index")) + "</div>" +
         "<b>" + num(m.price, 0) + "</b>" +
         "<span class='chg " + (m.changePct >= 0 ? "up" : "down") + "'>" + pct(m.changePct) + " today</span>" +
-        (m.fromHighPct != null ? "<div class='meta'>" + Math.abs(m.fromHighPct).toFixed(1) + "% below 52-wk high</div>" : "");
+        (m.fromHighPct != null ? "<div class='meta'>" + Math.abs(m.fromHighPct).toFixed(1) + (current === "crypto" ? "% below all-time high</div>" : "% below 52-wk high</div>") : "");
     } else {
       mk.className = "tile";
       mk.innerHTML = "<div class='lbl'>" + esc(m.name || "Index") + "</div><b>—</b>";
@@ -344,8 +351,8 @@
     list.innerHTML = shown.length ? shown.map(function (h) {
       var cost = h.boughtShares > 0 && h.avgCost
         ? " · Your cost " + money(s, h.avgCost) + (h.gainPct != null ? " (" + pct(h.gainPct) + ")" : "") : "";
-      var owned = h.boughtShares > 0 ? "Owned " + shares(s, h.boughtShares) + " of " + shares(s, h.plannedShares) + " shares"
-        : "Plan: " + shares(s, h.plannedShares) + " shares";
+      var owned = h.boughtShares > 0 ? "Owned " + shares(s, h.boughtShares) + " of " + shares(s, h.plannedShares) + unit()
+        : "Plan: " + shares(s, h.plannedShares) + unit();
       return "<div class='card'>" +
         "<div class='row'><div class='name'>" + esc(h.name) + "<span class='cap'>" + esc(h.cap || "") + "</span></div>" +
         "<span class='chip " + cls(h.signal) + "'>" + esc(h.signal) + "</span></div>" +
@@ -365,7 +372,7 @@
     if (s.docUrl) foot += "<br><a href='#' onclick='Android.open(\"" + esc(s.docUrl) + "\");return false;'>Open the " +
       esc(s.label || "") + " portfolio doc</a>";
     foot += "<br>Prices from " + esc(s.source || "Yahoo Finance") + ", may be delayed. Hourly checks run while each market is open: " +
-      "India 9 am–4:45 pm IST, US 9:30 am–4:15 pm New York time; plan changes are picked up hourly at any time. " +
+      "India 9 am–4:45 pm IST, US 9:30 am–4:15 pm New York time, crypto around the clock; plan changes are picked up hourly at any time. " +
       "Research, not financial advice.<br><span id='ver'></span>";
     document.getElementById("foot").innerHTML = foot;
     var v = document.getElementById("ver");

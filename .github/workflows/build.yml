@@ -28,7 +28,7 @@ jobs:
         run: |
           BASE="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/data"
           F=app/src/main/java/com/abhisek/portfolioalerts/Engine.java
-          sed -i "s|__FEED_URL_US__|${BASE}/portfolio_us.json|; s|__FEED_URL__|${BASE}/portfolio.json|" "$F"
+          sed -i "s|__FEED_URL_CRYPTO__|${BASE}/portfolio_crypto.json|; s|__FEED_URL_US__|${BASE}/portfolio_us.json|; s|__FEED_URL__|${BASE}/portfolio.json|" "$F"
           sed -i "s|__REPO__|${GITHUB_REPOSITORY}|" "$F"
           grep -q "\"${GITHUB_REPOSITORY}\"" "$F"
           grep -q "${BASE}/portfolio_us.json" "$F"

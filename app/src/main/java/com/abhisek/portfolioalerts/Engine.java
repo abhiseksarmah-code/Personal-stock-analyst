@@ -35,10 +35,11 @@ import java.util.regex.Pattern;
 public final class Engine {
     static final String FEED_URL = "__FEED_URL__";
     static final String FEED_URL_US = "__FEED_URL_US__";
+    static final String FEED_URL_CRYPTO = "__FEED_URL_CRYPTO__";
     /** owner/repo whose "latest" release holds the app (replaced at build time). */
     static final String REPO = "__REPO__";
     static final int UPDATE_ID = 900;
-    static final String[] MARKETS = {"india", "us"};
+    static final String[] MARKETS = {"india", "us", "crypto"};
     static final String PREFS = "portfolio";
     static final String CHANNEL = "signals";
     static final int JOB_ID = 1001;
@@ -50,8 +51,63 @@ public final class Engine {
         return "us".equals(m);
     }
 
+    static boolean isCrypto(String m) {
+        return "crypto".equals(m);
+    }
+
     static String feedUrl(String m) {
-        return isUs(m) ? FEED_URL_US : FEED_URL;
+        return isCrypto(m) ? FEED_URL_CRYPTO : isUs(m) ? FEED_URL_US : FEED_URL;
+    }
+
+    /** Time zone a market's days are counted in (crypto trades 24/7; its days follow Dubai). */
+    static String zone(String m) {
+        return isCrypto(m) ? "Asia/Dubai" : isUs(m) ? "America/New_York" : "Asia/Kolkata";
+    }
+
+    static String label(String m) {
+        return isCrypto(m) ? "Crypto" : isUs(m) ? "US" : "India";
+    }
+
+    static int idBase(String m) {
+        return isCrypto(m) ? 500 : isUs(m) ? 300 : 100;
+    }
+
+    /** Price, 24h change and all-time high for several coins in one CoinGecko call (no key needed). */
+    static java.util.Map<String, JSONObject> coingecko(java.util.Collection<String> ids) throws Exception {
+        java.util.Map<String, JSONObject> map = new java.util.HashMap<>();
+        if (ids.isEmpty()) return map;
+        String url = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids="
+                + URLEncoder.encode(String.join(",", ids), "UTF-8");
+        JSONArray a = new JSONArray(get(url));
+        for (int i = 0; i < a.length(); i++) {
+            JSONObject o = a.getJSONObject(i);
+            double price = o.getDouble("current_price");
+            double chg = o.isNull("price_change_percentage_24h") ? 0 : o.optDouble("price_change_percentage_24h", 0);
+            JSONObject q = new JSONObject();
+            q.put("price", price);
+            q.put("prevClose", price / (1 + chg / 100));
+            q.put("changePct", chg);
+            q.put("high52", o.optDouble("ath", 0));
+            q.put("low52", o.optDouble("atl", 0));
+            q.put("time", System.currentTimeMillis());
+            q.put("src", "CoinGecko");
+            map.put(o.getString("id"), q);
+        }
+        return map;
+    }
+
+    /** Daily closes (UTC date -> price) for the last few weeks, from CoinGecko. */
+    static java.util.TreeMap<String, Double> dailyClosesCg(String id) throws Exception {
+        JSONArray prices = new JSONObject(get("https://api.coingecko.com/api/v3/coins/" + URLEncoder.encode(id, "UTF-8")
+                + "/market_chart?vs_currency=usd&days=20&interval=daily")).getJSONArray("prices");
+        SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        f.setTimeZone(TimeZone.getTimeZone("UTC"));
+        java.util.TreeMap<String, Double> map = new java.util.TreeMap<>();
+        for (int i = 0; i < prices.length(); i++) {
+            JSONArray p = prices.getJSONArray(i);
+            map.put(f.format(new Date(p.getLong(0))), p.getDouble(1));
+        }
+        return map;
     }
 
     /** Hourly background refresh, kept across reboots. */
@@ -171,7 +227,8 @@ public final class Engine {
 
     /** India: weekdays 9:00 am to 4:45 pm IST. US: weekdays 9:30 am to 4:15 pm New York time. */
     static boolean marketHours(String m) {
-        Calendar c = Calendar.getInstance(TimeZone.getTimeZone(isUs(m) ? "America/New_York" : "Asia/Kolkata"));
+        if (isCrypto(m)) return true;
+        Calendar c = Calendar.getInstance(TimeZone.getTimeZone(zone(m)));
         int dow = c.get(Calendar.DAY_OF_WEEK);
         if (dow == Calendar.SATURDAY || dow == Calendar.SUNDAY) return false;
         int mins = c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE);
@@ -187,7 +244,7 @@ public final class Engine {
 
     static String today(String m) {
         SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
-        f.setTimeZone(TimeZone.getTimeZone(isUs(m) ? "America/New_York" : "Asia/Kolkata"));
+        f.setTimeZone(TimeZone.getTimeZone(zone(m)));
         return f.format(new Date());
     }
 
@@ -196,7 +253,11 @@ public final class Engine {
     }
 
     static String shares(double s, boolean fractional) {
-        return fractional ? String.format(Locale.US, "%.2f", s) : String.valueOf(Math.round(s));
+        if (!fractional) return String.valueOf(Math.round(s));
+        double a = Math.abs(s);
+        String t = String.format(Locale.US, a >= 10 || a == 0 ? "%.2f" : a >= 1 ? "%.3f" : a >= 0.01 ? "%.4f" : "%.6f", s);
+        if (t.contains(".") && a < 10) t = t.replaceAll("0+$", "").replaceAll("\\.$", "");
+        return t;
     }
 
     /** Refreshes every market (or only those open now) and returns the combined state. */
@@ -235,7 +296,8 @@ public final class Engine {
     static void runMarket(Context ctx, String m, boolean notify) throws Exception {
         SharedPreferences sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         boolean us = isUs(m);
-        String label = us ? "US" : "India";
+        boolean crypto = isCrypto(m);
+        String label = label(m);
         JSONArray errors = new JSONArray();
 
         JSONObject feed;
@@ -246,7 +308,7 @@ public final class Engine {
                 try {
                     String changes = planChanges(new JSONObject(old), feed);
                     if (!changes.isEmpty()) {
-                        notifyUser(ctx, (us ? 300 : 100) - 2, label + " \u00B7 Plan updated", changes + ".");
+                        notifyUser(ctx, idBase(m) - 2, label + " \u00B7 Plan updated", changes + ".");
                     }
                 } catch (Exception ignored) {
                     // a malformed old copy: just take the new plan
@@ -293,12 +355,28 @@ public final class Engine {
         }
         boolean deadline = windowIdx >= 0 && daysBetween(today, windowEnd) < deadlineDays;
         double capital = feed.optDouble("capital", us ? 10892 : 700000);
-        int idBase = us ? 300 : 100;
+        int idBase = idBase(m);
 
         String savedSignals = sp.getString("signals_" + m, us ? "{}" : sp.getString("signals", "{}"));
         JSONObject prev = new JSONObject(savedSignals);
         JSONObject next = new JSONObject();
         boolean[] yahooOk = {true};
+        JSONObject mkCfgEarly = feed.optJSONObject("market");
+        java.util.Map<String, JSONObject> cg = new java.util.HashMap<>();
+        if (crypto) {
+            java.util.Set<String> ids = new java.util.LinkedHashSet<>();
+            JSONArray hs = feed.optJSONArray("holdings");
+            for (int i = 0; hs != null && i < hs.length(); i++) {
+                String id = hs.getJSONObject(i).optString("coingecko", "");
+                if (!id.isEmpty()) ids.add(id);
+            }
+            if (mkCfgEarly != null && !mkCfgEarly.optString("coingecko", "").isEmpty()) ids.add(mkCfgEarly.optString("coingecko"));
+            try {
+                cg = coingecko(ids);
+            } catch (Exception e) {
+                errors.put("CoinGecko unavailable (" + e.getMessage() + "); trying Yahoo");
+            }
+        }
         double pfInvested = 0;
         double pfValue = 0;
         double pfPrevValue = 0;
@@ -324,8 +402,11 @@ public final class Engine {
 
             JSONObject q = null;
             try {
-                q = quoteAny(h.optString("yahoo", us ? sym : sym + ".NS"), h.optString("yahooAlt", ""),
-                        h.optString("google", us ? sym + ":NASDAQ" : sym + ":NSE"), yahooOk);
+                q = cg.get(h.optString("coingecko", "-"));
+                if (q == null) {
+                    q = quoteAny(h.optString("yahoo", us || crypto ? sym : sym + ".NS"), h.optString("yahooAlt", ""),
+                            h.optString("google", us ? sym + ":NASDAQ" : sym + ":NSE"), yahooOk);
+                }
             } catch (Exception e) {
                 errors.put(name + ": live price unavailable");
             }
@@ -425,6 +506,7 @@ public final class Engine {
                 }
             }
             h.put("signal", signal);
+            if (crypto) reason = reason.replace(" shares", " coins").replace("shares)", "coins)");
             h.put("reason", reason);
             next.put(name, signal);
 
@@ -443,8 +525,11 @@ public final class Engine {
         String mkName = mkCfg.optString("name", us ? "S&P 500" : "Nifty 50");
         JSONObject market = new JSONObject();
         try {
-            JSONObject n = quoteAny(mkCfg.optString("yahoo", us ? "^GSPC" : "^NSEI"), "",
-                    mkCfg.optString("google", feed.optString("marketGoogle", us ? ".INX:INDEXSP" : "NIFTY_50:INDEXNSE")), yahooOk);
+            JSONObject n = cg.get(mkCfg.optString("coingecko", "-"));
+            if (n == null) {
+                n = quoteAny(mkCfg.optString("yahoo", us ? "^GSPC" : "^NSEI"), "",
+                        mkCfg.optString("google", feed.optString("marketGoogle", us ? ".INX:INDEXSP" : "NIFTY_50:INDEXNSE")), yahooOk);
+            }
             double p = n.getDouble("price");
             double hi = n.getDouble("high52");
             double day = n.getDouble("changePct") / 100.0;
@@ -478,7 +563,8 @@ public final class Engine {
 
         JSONObject history = null;
         try {
-            history = history(sp, m, out, market, portfolio, mkCfg.optString("yahoo", us ? "^GSPC" : "^NSEI"), today);
+            history = history(sp, m, out, market, portfolio, crypto ? mkCfg.optString("coingecko", "bitcoin")
+                    : mkCfg.optString("yahoo", us ? "^GSPC" : "^NSEI"), today);
         } catch (Exception e) {
             // the chart is optional; never let it break the refresh
         }
@@ -501,7 +587,7 @@ public final class Engine {
         state.put("holdings", out);
         if (history != null) state.put("history", history);
         state.put("errors", errors);
-        state.put("source", yahooOk[0] ? "Yahoo Finance" : "Google Finance");
+        state.put("source", crypto && !cg.isEmpty() ? "CoinGecko" : yahooOk[0] ? "Yahoo Finance" : "Google Finance");
         state.put("open", marketHours(m));
         sp.edit().putString("signals_" + m, next.toString()).putString("state_" + m, state.toString()).apply();
     }
@@ -529,6 +615,10 @@ public final class Engine {
         return outMap;
     }
 
+    static String histId(JSONObject h, boolean crypto) {
+        return crypto ? h.optString("coingecko", h.optString("symbol")) : h.optString("yahoo", h.optString("symbol"));
+    }
+
     static JSONObject mapToJson(java.util.Map<String, Double> map) throws Exception {
         JSONObject o = new JSONObject();
         for (java.util.Map.Entry<String, Double> e : map.entrySet()) o.put(e.getKey(), e.getValue());
@@ -554,7 +644,8 @@ public final class Engine {
      */
     static JSONObject history(SharedPreferences sp, String m, JSONArray holdings, JSONObject market,
                               JSONObject portfolio, String indexSymbol, String today) throws Exception {
-        String tz = isUs(m) ? "America/New_York" : "Asia/Kolkata";
+        String tz = zone(m);
+        boolean crypto = isCrypto(m);
 
         // The app's own record, one point per day (used if Yahoo fails, and kept for the future).
         JSONObject snaps = new JSONObject(sp.getString("snaps_" + m, "{}"));
@@ -574,7 +665,7 @@ public final class Engine {
             JSONObject h = holdings.getJSONObject(i);
             if (h.optDouble("boughtShares", 0) > 1e-6) {
                 owned.add(h);
-                key.append('|').append(h.optString("yahoo", h.optString("symbol")));
+                key.append('|').append(histId(h, crypto));
             }
         }
 
@@ -586,12 +677,12 @@ public final class Engine {
                 JSONObject fresh = new JSONObject();
                 fresh.put("key", key.toString());
                 fresh.put("fetchedAt", now);
-                fresh.put("index", mapToJson(dailyCloses(indexSymbol, tz)));
+                fresh.put("index", mapToJson(crypto ? dailyClosesCg(indexSymbol) : dailyCloses(indexSymbol, tz)));
                 JSONObject syms = new JSONObject();
                 for (JSONObject h : owned) {
-                    String y = h.optString("yahoo", h.optString("symbol"));
+                    String y = histId(h, crypto);
                     try {
-                        syms.put(y, mapToJson(dailyCloses(y, tz)));
+                        syms.put(y, mapToJson(crypto ? dailyClosesCg(y) : dailyCloses(y, tz)));
                     } catch (Exception e) {
                         String alt = h.optString("yahooAlt", "");
                         if (!alt.isEmpty()) syms.put(y, mapToJson(dailyCloses(alt, tz)));
@@ -615,7 +706,7 @@ public final class Engine {
             java.util.List<Double> shares = new java.util.ArrayList<>();
             boolean partial = false;
             for (JSONObject h : owned) {
-                JSONObject one = syms == null ? null : syms.optJSONObject(h.optString("yahoo", h.optString("symbol")));
+                JSONObject one = syms == null ? null : syms.optJSONObject(histId(h, crypto));
                 if (one == null) {
                     partial = true;
                     continue;
@@ -650,7 +741,7 @@ public final class Engine {
                     mine.put(JSONObject.NULL);
                 }
             }
-            res.put("source", "Yahoo Finance daily closes");
+            res.put("source", crypto ? "CoinGecko daily prices" : "Yahoo Finance daily closes");
             res.put("partial", partial);
             res.put("idxTotal", (idxTotal - 1) * 100);
             if (!series.isEmpty()) res.put("mineTotal", (mineTotal - 1) * 100);
@@ -770,7 +861,7 @@ public final class Engine {
     static void notifyUser(Context ctx, int id, String title, String text) {
         Intent i = new Intent(ctx, MainActivity.class);
         i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        i.putExtra("market", title.startsWith("US") ? "us" : "india");
+        i.putExtra("market", title.startsWith("US") ? "us" : title.startsWith("Crypto") ? "crypto" : "india");
         PendingIntent pi = PendingIntent.getActivity(ctx, id, i,
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         notifyUser(ctx, id, title, text, pi);

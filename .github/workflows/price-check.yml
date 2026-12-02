@@ -44,3 +44,17 @@ jobs:
               except Exception as e:
                   print(g, "-> ERROR", e)
           PY
+      - name: Check crypto prices on CoinGecko (the Crypto tab's source)
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36"
+          d = json.load(open("data/portfolio_crypto.json"))
+          ids = [h["coingecko"] for h in d["holdings"]] + [d["market"]["coingecko"]]
+          url = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=" + "%2C".join(dict.fromkeys(ids))
+          a = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"}), timeout=30).read())
+          for o in a:
+              print("%-12s $%-12s 24h %+.2f%%  ATH $%s" % (o["id"], o["current_price"], o["price_change_percentage_24h"] or 0, o["ath"]))
+          h = json.loads(urllib.request.urlopen(urllib.request.Request("https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=20&interval=daily", headers={"User-Agent": UA}), timeout=30).read())
+          print("bitcoin daily points:", len(h["prices"]))
+          PY

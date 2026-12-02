@@ -1,7 +1,7 @@
 {
  "id": "us",
- "updated": "2026-12-01T07:45:00+04:00",
- "summary": "Alphabet jumped 7% to above its buy limit (now Wait); no stock in its buy range. Nvidia hearings 1 and 3 Dec; Credo reports 1 Dec.",
+ "updated": "2026-12-02T08:10:00+04:00",
+ "summary": "S&P +0.8% to 7,404 on a chip rally; Credo beat but fell ~12% after hours on margin guidance; no stock in its buy range, no action.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
  "fractional": true,
@@ -59,7 +59,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Huang reinstated as CEO 23 Nov: full weight allowed. Buy at or below $149.94, ideally after the 1 Dec House briefing and 3 Dec Senate hearing"
+   "note": "Huang testified 1 Dec (closed-door), Senate hearing 3 Dec; Trump floated a US stake. ~$157, above the $149.94 limit: wait"
   },
   {
    "name": "Broadcom",
@@ -75,7 +75,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Custom AI chips and networking; EPS forecast +66% next year at ~15x"
+   "note": "Rallied ~6% on 1 Dec to ~$343, at its $342.70 ceiling (Entry +15%): don't chase. Earnings due ~9-11 Dec"
   },
   {
    "name": "TSMC (ADR)",
@@ -91,7 +91,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Makes almost every advanced AI chip; ~15x next year's EPS"
+   "note": "Up 3.3% on 1 Dec with the chip rally; above its $345.78 limit: wait. ~15x next year's EPS"
   },
   {
    "name": "Credo Technology",
@@ -106,7 +106,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 4 @ $105 on 30 Nov (full 4% position). Q2 results after the close 1 Dec. AI data-centre cables; very volatile"
+   "note": "Bought 4 @ $105 (full 4% position). Q2 beat (revenue $540M, +101%), Q3 guide $645-655M, but lighter margin guide and one customer ~50% of sales: -12% after hours to ~$103 (1 Dec close $117.02). Thesis intact"
   },
   {
    "name": "MercadoLibre",
@@ -170,7 +170,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "~17x next year's EPS, growing 22%"
+   "note": "Closed $647.97 on 1 Dec after a Scotiabank upgrade, 8% above Entry: wait"
   },
   {
    "name": "Alphabet",
@@ -186,7 +186,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Jumped 7% on 30 Nov (AI search plans) to ~$295, above the $275.40 buy limit: wait. ~19x next year's EPS"
+   "note": "Closed $299.98 on 1 Dec, 11% above Entry (half-tranche band to $297, ceiling $310.50): wait"
   },
   {
    "name": "Amazon",

@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-01T09:20:00+05:30",
- "summary": "Bought: Max Healthcare, M&M, Pricol, Premier Energies, Eternal (1 of 3 tranches). RBI policy 4 Dec.",
+ "updated": "2026-12-02T15:15:00+05:30",
+ "summary": "Bought: Airtel, Max Healthcare, M&M, Pricol, Premier Energies, Eternal (1 of 3 tranches). RBI policy 4 Dec.",
  "docUrl": "https://claude.ai/artifact/D15FMVE46EVX8ic73Qcp1p",
  "capital": 700000,
- "reserve": 39013,
+ "reserve": 40781,
  "rules": {
   "buyBand": 0.02,
   "buyMoreDrop": 0.07,
@@ -56,12 +56,12 @@
    "cap": "Large",
    "entry": 2050,
    "plannedShares": 26,
-   "boughtShares": 0,
-   "avgCost": null,
+   "boughtShares": 26,
+   "avgCost": 2050,
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Telecom duopoly with pricing power"
+   "note": "Bought 26 @ ₹2,050 on 2 Dec (full position). Telecom duopoly with pricing power"
   },
   {
    "name": "Bharat Electronics",

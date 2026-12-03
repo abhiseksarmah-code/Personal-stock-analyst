@@ -1,7 +1,7 @@
 {
  "id": "us",
- "updated": "2026-12-02T08:10:00+04:00",
- "summary": "S&P +0.8% to 7,404 on a chip rally; Credo beat but fell ~12% after hours on margin guidance; no stock in its buy range, no action.",
+ "updated": "2026-12-03T08:30:00+04:00",
+ "summary": "S&P -0.04% to 7,401 as chips fell (Nvidia -3% after its House hearing); Credo recovered to $113 after its post-earnings drop; no stock in its buy range, no action.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
  "fractional": true,
@@ -59,7 +59,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Huang testified 1 Dec (closed-door), Senate hearing 3 Dec; Trump floated a US stake. ~$157, above the $149.94 limit: wait"
+   "note": "$151.72 on 2 Dec (-3%): lawmakers accused Huang of 'willful blindness'; DOJ says Nvidia is not a target. Senate hearing 3 Dec. Above the $149.94 limit: wait"
   },
   {
    "name": "Broadcom",
@@ -75,7 +75,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Rallied ~6% on 1 Dec to ~$343, at its $342.70 ceiling (Entry +15%): don't chase. Earnings due ~9-11 Dec"
+   "note": "About $336, 13% above Entry and just under its $342.70 ceiling: don't chase. Earnings 9 Dec after the close"
   },
   {
    "name": "TSMC (ADR)",
@@ -91,7 +91,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Up 3.3% on 1 Dec with the chip rally; above its $345.78 limit: wait. ~15x next year's EPS"
+   "note": "Fell about 2% on 2 Dec to roughly $370 (export-licence worries), 9% above Entry: wait"
   },
   {
    "name": "Credo Technology",
@@ -106,7 +106,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 4 @ $105 (full 4% position). Q2 beat (revenue $540M, +101%), Q3 guide $645-655M, but lighter margin guide and one customer ~50% of sales: -12% after hours to ~$103 (1 Dec close $117.02). Thesis intact"
+   "note": "Bought 4 @ $105 (full 4% position). After its Q2 beat, closed $113.02 on 2 Dec (-3.4%; after-hours drop to ~$105 recovered). Margin guide 65-67%, one customer ~50% of sales; analysts cut targets but kept Buy. Thesis intact"
   },
   {
    "name": "MercadoLibre",
@@ -122,7 +122,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "EPS forecast +44% next year; watch Q4 margins (Feb)"
+   "note": "$1,551 on 1 Dec, 7% above Entry: wait. Mercado Pago won an Argentine banking licence; watch Q4 margins (Feb)"
   },
   {
    "name": "Nu Holdings",
@@ -138,7 +138,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "~12x next year's EPS, ROE 32%; BofA cut target to $11 (Underperform) 30 Nov. Investor Day 8 Dec"
+   "note": "2 Dec close not verified; BofA target $11 (Underperform), small insider sale by the risk chief. Investor Day 8 Dec"
   },
   {
    "name": "Uber",
@@ -154,7 +154,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 14 @ $65.70 on 30 Nov (full position). Robotaxi competition is the key risk"
+   "note": "Bought 14 @ $65.70 on 30 Nov (full position). Driverless Motional robotaxis launched on Uber in Las Vegas on 2 Dec. Robotaxi competition is the key risk"
   },
   {
    "name": "Meta Platforms",
@@ -170,7 +170,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Closed $647.97 on 1 Dec after a Scotiabank upgrade, 8% above Entry: wait"
+   "note": "$646.30 on 2 Dec, 8% above Entry: wait"
   },
   {
    "name": "Alphabet",
@@ -186,7 +186,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Closed $299.98 on 1 Dec, 11% above Entry (half-tranche band to $297, ceiling $310.50): wait"
+   "note": "Fell ~2.8% on 2 Dec to about $292, 8% above Entry (half-tranche band to $297, ceiling $310.50): wait"
   },
   {
    "name": "Amazon",
@@ -202,7 +202,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Steady compounder but least upside on the numbers; small weight"
+   "note": "$262.47 on 2 Dec, 9% above Entry; launched Trainium 3SR and the Ergo model at re:Invent: wait"
   },
   {
    "name": "Eli Lilly",
@@ -218,7 +218,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "GLP-1 leader; analysts see little upside, so wait for a pullback"
+   "note": "$1,410.55 on 2 Dec (+2.4%) after UBS raised its target to $1,720; 5.5% above Entry: wait. Investor meeting 7 Dec"
   }
  ]
 }

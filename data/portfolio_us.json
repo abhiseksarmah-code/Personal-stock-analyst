@@ -1,6 +1,6 @@
 {
  "id": "us",
- "updated": "2026-12-03T08:30:00+04:00",
+ "updated": "2026-12-03T18:45:00+04:00",
  "summary": "S&P -0.04% to 7,401 as chips fell (Nvidia -3% after its House hearing); Credo recovered to $113 after its post-earnings drop; no stock in its buy range, no action.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
@@ -8,7 +8,7 @@
  "fx": 3.6725,
  "localCurrency": "AED",
  "capital": 10892,
- "reserve": 621,
+ "reserve": 635,
  "market": {
   "name": "S&P 500",
   "yahoo": "^GSPC",
@@ -132,13 +132,13 @@
    "cap": "Large cap",
    "entry": 12.24,
    "entryEps": 1.07,
-   "plannedShares": 79.31,
-   "boughtShares": 0,
-   "avgCost": null,
+   "plannedShares": 79,
+   "boughtShares": 79,
+   "avgCost": 12.23,
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "2 Dec close not verified; BofA target $11 (Underperform), small insider sale by the risk chief. Investor Day 8 Dec"
+   "note": "Bought 79 @ $12.23 on 3 Dec (full position). Investor Day 8 Dec; BofA Underperform ($11 target)"
   },
   {
    "name": "Uber",

@@ -1,7 +1,7 @@
 {
  "id": "us",
- "updated": "2026-12-03T18:45:00+04:00",
- "summary": "S&P -0.04% to 7,401 as chips fell (Nvidia -3% after its House hearing); Credo recovered to $113 after its post-earnings drop; no stock in its buy range, no action.",
+ "updated": "2026-12-04T09:30:00+04:00",
+ "summary": "S&P +0.06% to 7,406 (5.6% below its high) as Huang's Senate hearing passed without sanction; Meta -2.9%, MercadoLibre -1.8%; Nvidia $0.63 above its buy limit; no action.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
  "fractional": true,
@@ -59,7 +59,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$151.72 on 2 Dec (-3%): lawmakers accused Huang of 'willful blindness'; DOJ says Nvidia is not a target. Senate hearing 3 Dec. Above the $149.94 limit: wait"
+   "note": "$150.57 on 3 Dec (-0.8%) after Huang's Senate Banking hearing (no sanction; he admitted chips were smuggled). $0.63 above the $149.94 limit: wait. Fell to ~$146 overnight"
   },
   {
    "name": "Broadcom",
@@ -75,7 +75,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $336, 13% above Entry and just under its $342.70 ceiling: don't chase. Earnings 9 Dec after the close"
+   "note": "About $344 midday 3 Dec (+1.1%), above its $342.70 ceiling: don't chase. Earnings 9 Dec after the close"
   },
   {
    "name": "TSMC (ADR)",
@@ -91,7 +91,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Fell about 2% on 2 Dec to roughly $370 (export-licence worries), 9% above Entry: wait"
+   "note": "About $375 midday 3 Dec (+1.3%), 11% above Entry: wait"
   },
   {
    "name": "Credo Technology",
@@ -122,7 +122,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$1,551 on 1 Dec, 7% above Entry: wait. Mercado Pago won an Argentine banking licence; watch Q4 margins (Feb)"
+   "note": "$1,496.49 on 3 Dec (-1.8%), 3% above Entry (buy limit $1,482): wait. Watch Q4 margins (Feb)"
   },
   {
    "name": "Nu Holdings",
@@ -154,7 +154,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 14 @ $65.70 on 30 Nov (full position). Driverless Motional robotaxis launched on Uber in Las Vegas on 2 Dec. Robotaxi competition is the key risk"
+   "note": "Bought 14 @ $65.70 on 30 Nov (full position). $65.34 on 3 Dec (-1.2%). Robotaxi competition is the key risk"
   },
   {
    "name": "Meta Platforms",
@@ -170,7 +170,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$646.30 on 2 Dec, 8% above Entry: wait"
+   "note": "$627.51 on 3 Dec (-2.9%), 5% above Entry (buy limit $609.96): wait"
   },
   {
    "name": "Alphabet",
@@ -186,7 +186,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Fell ~2.8% on 2 Dec to about $292, 8% above Entry (half-tranche band to $297, ceiling $310.50): wait"
+   "note": "$291.71 on 3 Dec (flat), 8% above Entry (half-tranche band to $297, ceiling $310.50): wait"
   },
   {
    "name": "Amazon",
@@ -202,7 +202,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$262.47 on 2 Dec, 9% above Entry; launched Trainium 3SR and the Ergo model at re:Invent: wait"
+   "note": "$258.78 on 3 Dec (-1.4%), 8% above Entry; JPMorgan reiterated Overweight ($365), sees AWS +42% in Q4: wait"
   },
   {
    "name": "Eli Lilly",
@@ -218,7 +218,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$1,410.55 on 2 Dec (+2.4%) after UBS raised its target to $1,720; 5.5% above Entry: wait. Investor meeting 7 Dec"
+   "note": "$1,390.95 on 3 Dec (-1.4%), 4% above Entry (buy limit $1,363.74): wait. Investor meeting 7 Dec"
   }
  ]
 }

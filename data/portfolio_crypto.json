@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-02T10:40:00+04:00",
- "summary": "3-year crypto plan: Bitcoin, Solana, Hyperliquid. Tranche 1 open until 15 Dec; Fed 9 Dec.",
+ "updated": "2026-12-05T16:30:00+04:00",
+ "summary": "Paused: Bitcoin crashed to ~$43k on AI/quantum cryptography fears. Wait for clarity before buying.",
  "docUrl": "https://claude.ai/artifact/FaMTjEH1cHfruhG6oSfXLN",
  "currencySymbol": "$",
  "fractional": true,
@@ -56,10 +56,10 @@
    "plannedShares": 0.000467,
    "boughtShares": 0,
    "avgCost": null,
-   "analystTag": null,
-   "thesisOk": true,
+   "analystTag": "Wait",
+   "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "Anchor: ~52% below its $126k peak, at its 200-week average"
+   "note": "Paused 5 Dec: unclear whether the AI cryptography findings affect elliptic-curve signatures"
   },
   {
    "name": "Solana",
@@ -72,10 +72,10 @@
    "plannedShares": 0.3333,
    "boughtShares": 0,
    "avgCost": null,
-   "analystTag": null,
-   "thesisOk": true,
+   "analystTag": "Wait",
+   "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "~75% below its $295 peak; network revenue +48% in Q3"
+   "note": "Paused 5 Dec: unclear whether the AI cryptography findings affect elliptic-curve signatures"
   },
   {
    "name": "Hyperliquid",
@@ -88,10 +88,10 @@
    "plannedShares": 0.3125,
    "boughtShares": 0,
    "avgCost": null,
-   "analystTag": null,
-   "thesisOk": true,
+   "analystTag": "Wait",
+   "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "Fees buy back HYPE; watch monthly team unlocks (6th of each month)"
+   "note": "Paused 5 Dec: unclear whether the AI cryptography findings affect elliptic-curve signatures"
   }
  ]
 }

@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-04T12:25:00+05:30",
- "summary": "Bought: CDSL, Airtel, Max Healthcare, M&M, Pricol, Premier Energies, Eternal (1 of 3 tranches). RBI policy today.",
+ "updated": "2026-12-07T09:25:00+05:30",
+ "summary": "Bought: Polycab, CDSL, Airtel, Max Healthcare, M&M, Pricol, Premier Energies, Eternal (1 of 3). Tranche 2 window 7–18 Dec.",
  "docUrl": "https://claude.ai/artifact/D15FMVE46EVX8ic73Qcp1p",
  "capital": 700000,
- "reserve": 41106,
+ "reserve": 41659,
  "rules": {
   "buyBand": 0.02,
   "buyMoreDrop": 0.07,
@@ -113,12 +113,12 @@
    "cap": "Mid",
    "entry": 7300,
    "plannedShares": 7,
-   "boughtShares": 0,
-   "avgCost": null,
+   "boughtShares": 7,
+   "avgCost": 7300,
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "No. 1 in wires and cables; sales +53%"
+   "note": "Bought 7 @ ₹7,300 on 7 Dec (full position). No. 1 in wires and cables"
   },
   {
    "name": "MCX",

@@ -1,7 +1,7 @@
 {
  "id": "us",
- "updated": "2026-12-05T09:30:00+04:00",
- "summary": "S&P -1.47% to 7,297 (7.0% below its high): Nvidia -7.8% on a delayed 10-Q with control weaknesses (don't buy it), chips -6% on an OpenAI revenue miss; tranche 1 closes 8 Dec with half-tranche buys for names within Entry +10%.",
+ "updated": "2026-12-08T09:30:00+04:00",
+ "summary": "S&P -1.02% to 7,222.54 (7.9% below its high): chips -4% (Nvidia -5.7%, Credo -7.1%), Meta +4%. Last day of tranche 1: half-tranche buys in Broadcom, Meta, Alphabet, Amazon, Lilly, TSMC, MercadoLibre; buy 1 more Credo; Nvidia still on hold.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
  "fractional": true,
@@ -59,7 +59,7 @@
    "analystTag": "Wait",
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "$138.81 on 4 Dec (-7.8%): 10-Q delayed after material weaknesses in internal controls (partly tied to the Huang probe). Below Entry but thesis in doubt: don't buy until the 10-Q is filed with no restatement"
+   "note": "$130.87 on 7 Dec (-5.7%): 10-Q still delayed after material control weaknesses; Citi cut target to $190. Below Entry but thesis in doubt: don't buy until the 10-Q is filed with no restatement; tranche-1 money rolls to tranche 2"
   },
   {
    "name": "Broadcom",
@@ -75,7 +75,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$316.92 on 4 Dec (-7.8%, OpenAI revenue worries), 6% above Entry. Half-tranche band to $327.80 on 7-8 Dec. Earnings 9 Dec after the close"
+   "note": "$306.14 on 7 Dec (-3.5%), 3% above Entry. Half tranche today ($272, limit $327.80); other half rolls to tranche 2. Earnings 9 Dec after the close"
   },
   {
    "name": "TSMC (ADR)",
@@ -91,7 +91,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$358.41 on 4 Dec (-4.7%), 6% above Entry. Half-tranche band to $372.90 on 7-8 Dec"
+   "note": "$358.41 on 4 Dec; 7 Dec close not verified (chips -4%). Half tranche today ($300, limit $372.90), full $599 if at or below $345.78"
   },
   {
    "name": "Credo Technology",
@@ -106,7 +106,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 4 @ $105 (full 4% position). About -11% intraday on 4 Dec ($101.45) in the chip selloff, no company news; close not verified. Thesis intact"
+   "note": "Bought 4 @ $105. $94.99 on 7 Dec (-7.1%, chip selloff, no company news), 9.5% below cost: buy more 1 share, limit $96, from the reserve. Thesis intact"
   },
   {
    "name": "MercadoLibre",
@@ -122,7 +122,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$1,496.49 on 3 Dec; 4 Dec close not verified. Half-tranche band to $1,598.30 on 7-8 Dec. Watch Q4 margins (Feb)"
+   "note": "$1,479.54 on 4 Dec; 7 Dec close not verified. Half tranche today ($300, limit $1,598.30), full $599 if at or below $1,482.06. Watch Q4 margins (Feb)"
   },
   {
    "name": "Nu Holdings",
@@ -138,7 +138,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 79 @ $12.23 on 3 Dec (full position). Investor Day 8 Dec; Monness Buy ($20), BofA Underperform ($11). 4 Dec close not verified"
+   "note": "Bought 79 @ $12.23 on 3 Dec (full position). About $11.99 on 7 Dec (quote date not confirmed). Investor Day 8 Dec"
   },
   {
    "name": "Uber",
@@ -154,7 +154,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 14 @ $65.70 on 30 Nov (full position). 4 Dec close not verified. Robotaxi competition is the key risk"
+   "note": "Bought 14 @ $65.70 on 30 Nov (full position). 7 Dec close not verified. Robotaxi competition is the key risk"
   },
   {
    "name": "Meta Platforms",
@@ -170,7 +170,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $626 on 4 Dec (-0.3%), 5% above Entry. Half-tranche band to $657.80 on 7-8 Dec"
+   "note": "About $650.60 on 7 Dec (+4%, Morgan Stanley Overweight $720), 9% above Entry. Half tranche today ($300, limit $657.80)"
   },
   {
    "name": "Alphabet",
@@ -186,7 +186,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $285 on 4 Dec (-2.2%), 6% above Entry. Half-tranche band to $297 on 7-8 Dec"
+   "note": "About $287.75 on 7 Dec (+0.8%), 7% above Entry. Half tranche today ($272, limit $297)"
   },
   {
    "name": "Amazon",
@@ -202,7 +202,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $254.50 on 4 Dec (-1.7%), 6% above Entry. Half-tranche band to $264 on 7-8 Dec"
+   "note": "About $255 on 7 Dec (+0.3%), 6% above Entry. Half tranche today ($164, limit $264)"
   },
   {
    "name": "Eli Lilly",
@@ -218,7 +218,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $1,424 on 4 Dec (+2.4%), 6.5% above Entry. Half-tranche band to $1,470.70 on 7-8 Dec. Investor meeting 7 Dec"
+   "note": "About $1,428 on 7 Dec (flat): retatrutide beat Zepbound, dividend +15%, $30B buyback. Half tranche today ($136, limit $1,470.70)"
   }
  ]
 }

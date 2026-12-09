@@ -108,6 +108,8 @@
 <div class="tiles" id="tiles" style="display:none">
   <div class="tile" id="mine"></div>
   <div class="tile" id="market"></div>
+  <div class="tile" id="avail"></div>
+  <div class="tile" id="reserve"></div>
 </div>
 <div class="hist" id="hist" style="display:none"></div>
 <div class="upd" id="upd"><span id="updText"></span><button id="updBtn" onclick="installUpdate()">Update</button></div>
@@ -320,6 +322,20 @@
     } else {
       mk.className = "tile";
       mk.innerHTML = "<div class='lbl'>" + esc(m.name || "Index") + "</div><b>—</b>";
+    }
+
+    var c = s.cash || {}, av = document.getElementById("avail"), rs = document.getElementById("reserve");
+    var aed = function (v) { return (s.fx && s.localCurrency) ? "<div class='meta'>≈ " + esc(s.localCurrency) + " " + num(v * s.fx, 0) + "</div>" : ""; };
+    if (c.capital != null) {
+      av.style.display = rs.style.display = "";
+      av.innerHTML = "<div class='lbl'>Available to invest</div><b class='" + (c.available < 0 ? "down" : "") + "'>" + money(s, c.available, 0) + "</b>" +
+        aed(c.available) +
+        "<div class='meta'>" + money(s, c.capital, 0) + " put in · " + money(s, c.invested, 0) + " invested</div>" +
+        "<div class='meta'>" + (c.planned > 0 ? money(s, c.planned, 0) + " lined up in buy calls" : "Nothing lined up to buy") + "</div>";
+      rs.innerHTML = "<div class='lbl'>Reserve · kept aside</div><b>" + money(s, c.reserve, 0) + "</b>" + aed(c.reserve) +
+        "<div class='meta'>" + num(c.reservePct, 0) + "% of money put in, for dips</div>";
+    } else {
+      av.style.display = rs.style.display = "none";
     }
 
     renderHistory(s);

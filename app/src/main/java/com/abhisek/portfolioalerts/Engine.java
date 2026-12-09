@@ -386,14 +386,70 @@ public final class Engine {
         JSONArray holdings = feed.optJSONArray("holdings");
         if (holdings == null) holdings = new JSONArray();
 
+        // Cash: what has been put in, what is invested, the reserve kept aside, and what is left to invest.
+        double reservePct = rules.optDouble("reservePct", 0.05);
+        double minBuy = rules.optDouble("minBuy", 0);
+        double reserveAmt = rules.has("reservePct") ? capital * reservePct : feed.optDouble("reserve", 0);
+        double investedCost = 0;
+        int nH = holdings.length();
+        double[] cost = new double[nH], gap = new double[nH];
+        for (int i = 0; i < nH; i++) {
+            JSONObject h = holdings.getJSONObject(i);
+            double b = h.optDouble("boughtShares", 0);
+            double av = h.isNull("avgCost") ? 0 : h.optDouble("avgCost", 0);
+            cost[i] = b * (av > 0 ? av : h.optDouble("entry", 0));
+            investedCost += cost[i];
+            double target = h.has("targetWeight") ? h.optDouble("targetWeight") * capital
+                    : h.optDouble("plannedShares", 0) * h.optDouble("entry", 0);
+            gap[i] = Math.max(0, target - cost[i]);
+        }
+        double available = capital - investedCost - reserveAmt;
+        // Group caps (for example AI chips at 35%): shrink that group's buys to what the cap still allows.
+        JSONObject groupCaps = rules.optJSONObject("groupCaps");
+        if (groupCaps != null) {
+            java.util.Iterator<String> it = groupCaps.keys();
+            while (it.hasNext()) {
+                String g = it.next();
+                double allowed = groupCaps.optDouble(g) * capital, held = 0, want = 0;
+                for (int i = 0; i < nH; i++) {
+                    if (!g.equals(holdings.getJSONObject(i).optString("group"))) continue;
+                    held += cost[i];
+                    want += gap[i];
+                }
+                double room = Math.max(0, allowed - held);
+                if (want > room && want > 0) {
+                    for (int i = 0; i < nH; i++) {
+                        if (g.equals(holdings.getJSONObject(i).optString("group"))) gap[i] *= room / want;
+                    }
+                }
+            }
+        }
+        // Not enough cash for every planned buy: scale them all down in proportion.
+        double wanted = 0;
+        for (int i = 0; i < nH; i++) {
+            if (gap[i] < minBuy) gap[i] = 0;
+            wanted += gap[i];
+        }
+        double scale = wanted > 0 ? Math.max(0, Math.min(1, available / wanted)) : 0;
+        double toDeploy = 0;
+        for (int i = 0; i < nH; i++) {
+            gap[i] *= scale;
+            if (gap[i] < minBuy) gap[i] = 0;
+            toDeploy += gap[i];
+        }
+
         for (int i = 0; i < holdings.length(); i++) {
             JSONObject h = new JSONObject(holdings.getJSONObject(i).toString());
             String name = h.optString("name");
             String sym = h.optString("symbol");
             double entry = h.optDouble("entry", 0);
             double avg = h.isNull("avgCost") ? 0 : h.optDouble("avgCost", 0);
-            double planned = h.optDouble("plannedShares", 0);
             double bought = h.optDouble("boughtShares", 0);
+            // Planned size follows the cash: shares owned + what the available balance funds at the entry price.
+            double planned = h.has("targetWeight") || rules.has("reservePct")
+                    ? bought + (entry > 0 ? gap[i] / entry : 0) : h.optDouble("plannedShares", 0);
+            h.put("plannedShares", planned);
+            h.put("toBuy", gap[i]);
             String tag = h.isNull("analystTag") ? "" : h.optString("analystTag", "");
             boolean thesisOk = h.optBoolean("thesisOk", true);
             String nextBuyFrom = h.optString("nextBuyFrom", "");
@@ -451,6 +507,9 @@ public final class Engine {
                     if (!thesisOk || "Wait".equals(tag)) {
                         signal = "Wait";
                         reason = "Paused by the latest review";
+                    } else if (planned <= 1e-9) {
+                        signal = "Wait";
+                        reason = "No cash left in the plan for it; it gets a share of the next money you add";
                     } else if (entry > 0 && p <= entry * (1 + buyBand)) {
                         signal = "Buy";
                         reason = "Within " + Math.round(buyBand * 100) + "% of entry " + money(cs, entry) + ". "
@@ -540,7 +599,7 @@ public final class Engine {
             if (dip && notify && !today.equals(sp.getString("lastDip_" + m, ""))) {
                 String text = String.format(Locale.US, "%s %,.0f (%+.1f%% today, %.1f%% below its 52-week high). ",
                         mkName, p, day * 100, hi > 0 ? (1 - p / hi) * 100 : 0)
-                        + "Deploy the " + money(cs, feed.optDouble("reserve", 0)) + " reserve, value names first.";
+                        + "Deploy the " + money(cs, reserveAmt) + " reserve, value names first.";
                 notifyUser(ctx, idBase - 1, label + " \u00B7 MARKET DIP: deploy reserve", text);
                 sp.edit().putString("lastDip_" + m, today).apply();
             }
@@ -580,8 +639,16 @@ public final class Engine {
         state.put("planUpdated", feed.optString("updated", ""));
         state.put("summary", feed.optString("summary", ""));
         state.put("docUrl", feed.optString("docUrl", ""));
-        state.put("reserve", feed.optDouble("reserve", 0));
+        state.put("reserve", reserveAmt);
         state.put("capital", capital);
+        JSONObject cash = new JSONObject();
+        cash.put("capital", capital);
+        cash.put("invested", investedCost);
+        cash.put("reserve", reserveAmt);
+        cash.put("available", available);
+        cash.put("planned", toDeploy);
+        cash.put("reservePct", reservePct * 100);
+        state.put("cash", cash);
         state.put("portfolio", portfolio);
         state.put("market", market);
         state.put("holdings", out);

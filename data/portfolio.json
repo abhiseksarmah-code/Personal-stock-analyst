@@ -15,7 +15,9 @@
   "nextLot": 0.3,
   "chaseBand": 0.1,
   "ceiling": 0.15,
-  "deadlineDays": 2
+  "deadlineDays": 2,
+  "reservePct": 0.05,
+  "minBuy": 5000
  },
  "tranches": [
   {
@@ -47,7 +49,8 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Best-run large private bank; 20x earnings"
+   "note": "Best-run large private bank; 20x earnings",
+   "targetWeight": 0.084
   },
   {
    "name": "Bharti Airtel",
@@ -61,7 +64,8 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 26 @ ₹2,050 on 2 Dec (full position). Telecom duopoly with pricing power"
+   "note": "Bought 26 @ ₹2,050 on 2 Dec (full position). Telecom duopoly with pricing power",
+   "targetWeight": 0.0761
   },
   {
    "name": "Bharat Electronics",
@@ -75,7 +79,8 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Defence electronics; ROE 27.5%, debt-free"
+   "note": "Defence electronics; ROE 27.5%, debt-free",
+   "targetWeight": 0.0777
   },
   {
    "name": "Mahindra & Mahindra",
@@ -89,7 +94,8 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 16 @ ₹3,470 on 27 Nov (full position). SUVs, tractors and EVs at ~22x earnings"
+   "note": "Bought 16 @ ₹3,470 on 27 Nov (full position). SUVs, tractors and EVs at ~22x earnings",
+   "targetWeight": 0.0793
   },
   {
    "name": "Eternal",
@@ -104,7 +110,8 @@
    "thesisOk": true,
    "nextBuyFrom": "2026-12-07",
    "note": "Blinkit quick commerce; most speculative holding. Tranche 2 from 7 Dec",
-   "yahooAlt": "ZOMATO.NS"
+   "yahooAlt": "ZOMATO.NS",
+   "targetWeight": 0.0485
   },
   {
    "name": "Polycab India",
@@ -118,7 +125,8 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 7 @ ₹7,300 on 7 Dec (full position). No. 1 in wires and cables"
+   "note": "Bought 7 @ ₹7,300 on 7 Dec (full position). No. 1 in wires and cables",
+   "targetWeight": 0.073
   },
   {
    "name": "MCX",
@@ -132,7 +140,8 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Commodity exchange; profit +130%"
+   "note": "Commodity exchange; profit +130%",
+   "targetWeight": 0.0643
   },
   {
    "name": "Navin Fluorine",
@@ -146,7 +155,8 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Specialty fluorochemicals; profit +81%"
+   "note": "Specialty fluorochemicals; profit +81%",
+   "targetWeight": 0.0689
   },
   {
    "name": "Max Healthcare",
@@ -160,7 +170,8 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 42 @ ₹1,050 on 1 Dec (full position). Premium hospitals; rich at ~74x"
+   "note": "Bought 42 @ ₹1,050 on 1 Dec (full position). Premium hospitals; rich at ~74x",
+   "targetWeight": 0.063
   },
   {
    "name": "Premier Energies",
@@ -174,7 +185,8 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Solar cells; ROE 41% at ~21x"
+   "note": "Solar cells; ROE 41% at ~21x",
+   "targetWeight": 0.0633
   },
   {
    "name": "Pricol",
@@ -188,7 +200,8 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Electronics arm to demerge as Pricol Autotech (~Apr 2027); promoters selling that stake to Warburg Pincus. Re-check when the open-offer price is out"
+   "note": "Electronics arm to demerge as Pricol Autotech (~Apr 2027); promoters selling that stake to Warburg Pincus. Re-check when the open-offer price is out",
+   "targetWeight": 0.0636
   },
   {
    "name": "Transformers & Rectifiers",
@@ -202,7 +215,8 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Power transformers; profit more than doubled"
+   "note": "Power transformers; profit more than doubled",
+   "targetWeight": 0.0635
   },
   {
    "name": "Acutaas Chemicals",
@@ -217,7 +231,8 @@
    "thesisOk": true,
    "nextBuyFrom": "",
    "note": "Pharma CDMO; buy only on an 8-10% pullback",
-   "yahooAlt": "AMIORG.NS"
+   "yahooAlt": "AMIORG.NS",
+   "targetWeight": 0.0519
   },
   {
    "name": "CDSL",
@@ -231,7 +246,15 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 25 @ ₹1,400 on 4 Dec (full position). Depository near-duopoly"
+   "note": "Bought 25 @ ₹1,400 on 4 Dec (full position). Depository near-duopoly",
+   "targetWeight": 0.05
+  }
+ ],
+ "contributions": [
+  {
+   "date": "2026-11-26",
+   "amount": 700000,
+   "note": "Initial ₹7 lakh"
   }
  ]
 }

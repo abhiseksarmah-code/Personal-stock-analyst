@@ -25,7 +25,9 @@
   "nextLot": 0.25,
   "chaseBand": 0.1,
   "ceiling": 0.15,
-  "deadlineDays": 2
+  "deadlineDays": 2,
+  "reservePct": 0.1,
+  "minBuy": 4
  },
  "tranches": [
   {
@@ -59,7 +61,8 @@
    "analystTag": "Wait",
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "Paused 5 Dec: unclear whether the AI cryptography findings affect elliptic-curve signatures"
+   "note": "Paused 5 Dec: unclear whether the AI cryptography findings affect elliptic-curve signatures",
+   "targetWeight": 0.35
   },
   {
    "name": "Solana",
@@ -75,7 +78,8 @@
    "analystTag": "Wait",
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "Paused 5 Dec: unclear whether the AI cryptography findings affect elliptic-curve signatures"
+   "note": "Paused 5 Dec: unclear whether the AI cryptography findings affect elliptic-curve signatures",
+   "targetWeight": 0.3
   },
   {
    "name": "Hyperliquid",
@@ -91,7 +95,15 @@
    "analystTag": "Wait",
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "Paused 5 Dec: unclear whether the AI cryptography findings affect elliptic-curve signatures"
+   "note": "Paused 5 Dec: unclear whether the AI cryptography findings affect elliptic-curve signatures",
+   "targetWeight": 0.25
+  }
+ ],
+ "contributions": [
+  {
+   "date": "2026-12-02",
+   "amount": 80,
+   "note": "Initial $80"
   }
  ]
 }

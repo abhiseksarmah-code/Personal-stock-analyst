@@ -25,7 +25,12 @@
   "nextLot": 0.25,
   "chaseBand": 0.1,
   "ceiling": 0.15,
-  "deadlineDays": 2
+  "deadlineDays": 2,
+  "reservePct": 0.05,
+  "minBuy": 100,
+  "groupCaps": {
+   "AI chips": 0.35
+  }
  },
  "tranches": [
   {
@@ -59,7 +64,9 @@
    "analystTag": null,
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "Bought 5 @ $130 on 9 Dec. Plan closed at 5 shares (AI-chip cap). 10-Q still pending: no buy-more until it is filed with no restatement"
+   "note": "Bought 5 @ $130 on 9 Dec. Plan closed at 5 shares (AI-chip cap). 10-Q still pending: no buy-more until it is filed with no restatement",
+   "targetWeight": 0.06,
+   "group": "AI chips"
   },
   {
    "name": "Broadcom",
@@ -75,7 +82,9 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$312.04 on 8 Dec (+0.6%), 4.7% above Entry. Wait for $303.96; half tranche on 22-23 Dec if still within +10%. Earnings 9 Dec after the close. Plan cut to 3.0 shares to keep AI chips at the 35% cap"
+   "note": "$312.04 on 8 Dec (+0.6%), 4.7% above Entry. Wait for $303.96; half tranche on 22-23 Dec if still within +10%. Earnings 9 Dec after the close. Plan cut to 3.0 shares to keep AI chips at the 35% cap",
+   "targetWeight": 0.082,
+   "group": "AI chips"
   },
   {
    "name": "TSMC (ADR)",
@@ -91,7 +100,9 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 4 @ $339 on 9 Dec (full position, 12.4% at cost). No more TSMC buys"
+   "note": "Bought 4 @ $339 on 9 Dec (full position, 12.4% at cost). No more TSMC buys",
+   "targetWeight": 0.11,
+   "group": "AI chips"
   },
   {
    "name": "Credo Technology",
@@ -106,7 +117,9 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Holding 9 @ $101.11 avg (4 @ $105 + 5 @ $98). 8.4% vs 4% planned: no more Credo buys. Watch Marvell's rival cables"
+   "note": "Holding 9 @ $101.11 avg (4 @ $105 + 5 @ $98). 8.4% vs 4% planned: no more Credo buys. Watch Marvell's rival cables",
+   "targetWeight": 0.04,
+   "group": "AI chips"
   },
   {
    "name": "MercadoLibre",
@@ -122,7 +135,8 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$1,479.54 on 4 Dec (inside its buy range); later closes not verified. Tranche 2 from 10 Dec: full buy if at or below $1,482.06. Watch Q4 margins (Feb)"
+   "note": "$1,479.54 on 4 Dec (inside its buy range); later closes not verified. Tranche 2 from 10 Dec: full buy if at or below $1,482.06. Watch Q4 margins (Feb)",
+   "targetWeight": 0.11
   },
   {
    "name": "Nu Holdings",
@@ -138,7 +152,8 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 79 @ $12.23 on 3 Dec (full position). Investor Day held 8 Dec; price reaction not verified"
+   "note": "Bought 79 @ $12.23 on 3 Dec (full position). Investor Day held 8 Dec; price reaction not verified",
+   "targetWeight": 0.09
   },
   {
    "name": "Uber",
@@ -154,7 +169,8 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 14 @ $65.70 (full position). About $61.90 on 8 Dec (intraday, 52-week low) after a MoffettNathanson downgrade to Neutral ($82 target): 5.8% below cost. Hold"
+   "note": "Bought 14 @ $65.70 (full position). About $61.90 on 8 Dec (intraday, 52-week low) after a MoffettNathanson downgrade to Neutral ($82 target): 5.8% below cost. Hold",
+   "targetWeight": 0.09
   },
   {
    "name": "Meta Platforms",
@@ -170,7 +186,8 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $660 on 8 Dec (+1.5%), 10% above Entry. Wait for $609.96; half tranche on 22-23 Dec if within +10% ($657.80)"
+   "note": "About $660 on 8 Dec (+1.5%), 10% above Entry. Wait for $609.96; half tranche on 22-23 Dec if within +10% ($657.80)",
+   "targetWeight": 0.11
   },
   {
    "name": "Alphabet",
@@ -186,7 +203,8 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $284.55 on 8 Dec (-1.1%), 5% above Entry. Wait for $275.40; half tranche on 22-23 Dec if still within +10%"
+   "note": "About $284.55 on 8 Dec (-1.1%), 5% above Entry. Wait for $275.40; half tranche on 22-23 Dec if still within +10%",
+   "targetWeight": 0.1
   },
   {
    "name": "Amazon",
@@ -202,7 +220,8 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $259 on 8 Dec (+1.7%), 8% above Entry. Wait for $244.80; half tranche on 22-23 Dec if still within +10%"
+   "note": "About $259 on 8 Dec (+1.7%), 8% above Entry. Wait for $244.80; half tranche on 22-23 Dec if still within +10%",
+   "targetWeight": 0.06
   },
   {
    "name": "Eli Lilly",
@@ -218,7 +237,15 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$1,428.54 on 7 Dec, 7% above Entry; 8 Dec close not verified. Retatrutide beat Zepbound; $30B buyback. Wait for $1,363.74"
+   "note": "$1,428.54 on 7 Dec, 7% above Entry; 8 Dec close not verified. Retatrutide beat Zepbound; $30B buyback. Wait for $1,363.74",
+   "targetWeight": 0.05
+  }
+ ],
+ "contributions": [
+  {
+   "date": "2026-11-26",
+   "amount": 10892,
+   "note": "Initial AED 40,000"
   }
  ]
 }

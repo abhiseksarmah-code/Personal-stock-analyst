@@ -450,6 +450,8 @@ public final class Engine {
                     ? bought + (entry > 0 ? gap[i] / entry : 0) : h.optDouble("plannedShares", 0);
             h.put("plannedShares", planned);
             h.put("toBuy", gap[i]);
+            // Already well above its target size: dips are not a reason to add more.
+            boolean overTarget = h.has("targetWeight") && cost[i] > h.optDouble("targetWeight") * capital * 1.25;
             String tag = h.isNull("analystTag") ? "" : h.optString("analystTag", "");
             boolean thesisOk = h.optBoolean("thesisOk", true);
             String nextBuyFrom = h.optString("nextBuyFrom", "");
@@ -535,6 +537,12 @@ public final class Engine {
                     if (weight > maxWeight) {
                         signal = "Sell";
                         reason = String.format(Locale.US, "Trim: %.1f%% of portfolio, above the %.0f%% cap", weight * 100, maxWeight * 100);
+                    } else if (overTarget && (avg > 0 && p <= avg * (1 - buyMoreDrop) || day <= -dayDrop)) {
+                        signal = "Hold";
+                        reason = (avg > 0 && p < avg ? String.format(Locale.US, "%.1f%% below your cost ", (1 - p / avg) * 100) + money(cs, avg)
+                                : String.format(Locale.US, "Down %.1f%% today", -day * 100))
+                                + String.format(Locale.US, ", but it is already %.1f%% of the plan vs a %.1f%% target, so no more buys",
+                                cost[i] / capital * 100, h.optDouble("targetWeight") * 100);
                     } else if (thesisOk && avg > 0 && p <= avg * (1 - buyMoreDrop)) {
                         signal = "Buy more";
                         reason = String.format(Locale.US, "%.1f%% below your cost ", (1 - p / avg) * 100) + money(cs, avg) + "; thesis intact";

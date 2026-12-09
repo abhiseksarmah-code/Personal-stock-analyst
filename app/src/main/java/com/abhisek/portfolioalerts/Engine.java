@@ -332,6 +332,7 @@ public final class Engine {
         double mktDay = rules.optDouble("marketDayDrop", 0.03);
         double mktHigh = rules.optDouble("marketFromHigh", us ? 0.12 : 0.08);
         double maxWeight = rules.optDouble("maxWeight", 0.12);
+        double trimAt = rules.optDouble("trimAt", maxWeight);
         double firstLotShare = rules.optDouble("firstLot", 0.4);
         double nextLotShare = rules.optDouble("nextLot", 0.3);
         String firstPct = Math.round(firstLotShare * 100) + "%";
@@ -534,9 +535,14 @@ public final class Engine {
                                 + windowEnd + "), buy half the tranche" : "");
                     }
                 } else {
-                    if (weight > maxWeight) {
+                    if (weight > trimAt) {
                         signal = "Sell";
-                        reason = String.format(Locale.US, "Trim: %.1f%% of portfolio, above the %.0f%% cap", weight * 100, maxWeight * 100);
+                        reason = String.format(Locale.US, "Trim: %.1f%% of portfolio, above the %.0f%% trim line; sell back to about its target",
+                                weight * 100, trimAt * 100);
+                    } else if (weight > maxWeight) {
+                        signal = "Hold";
+                        reason = String.format(Locale.US, "%.1f%% of portfolio, above the %.0f%% cap: no more buys", weight * 100, maxWeight * 100)
+                                + (trimAt > maxWeight ? String.format(Locale.US, "; trim only above %.0f%%", trimAt * 100) : "");
                     } else if (overTarget && (avg > 0 && p <= avg * (1 - buyMoreDrop) || day <= -dayDrop)) {
                         signal = "Hold";
                         reason = (avg > 0 && p < avg ? String.format(Locale.US, "%.1f%% below your cost ", (1 - p / avg) * 100) + money(cs, avg)

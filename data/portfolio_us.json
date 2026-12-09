@@ -30,7 +30,8 @@
   "minBuy": 100,
   "groupCaps": {
    "AI chips": 0.35
-  }
+  },
+  "trimAt": 0.15
  },
  "tranches": [
   {

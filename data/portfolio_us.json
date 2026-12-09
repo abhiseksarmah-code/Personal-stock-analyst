@@ -1,6 +1,6 @@
 {
  "id": "us",
- "updated": "2026-12-09T14:55:00+04:00",
+ "updated": "2026-12-10T00:00:00+04:00",
  "summary": "S&P +0.48% to 7,257.08 (7.5% below its high) before the 9 Dec Fed hike. Tranche 2 opens 10 Dec: TSMC full (limit $345.78), MercadoLibre full if at or below $1,482; Nvidia none until its 10-Q is clean; others wait. Broadcom reports tonight.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
@@ -131,12 +131,12 @@
    "entry": 1453,
    "entryEps": 52.96,
    "plannedShares": 0.82,
-   "boughtShares": 0,
-   "avgCost": null,
+   "boughtShares": 0.4345,
+   "avgCost": 1450.0,
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$1,479.54 on 4 Dec (inside its buy range); later closes not verified. Tranche 2 from 10 Dec: full buy if at or below $1,482.06. Watch Q4 margins (Feb)",
+   "note": "Bought 0.4345 @ $1,450 on 10 Dec (about half its 11% target). About $300 more this window at or below $1,482; rest in tranche 3. Watch Q4 margins (Feb)",
    "targetWeight": 0.11
   },
   {

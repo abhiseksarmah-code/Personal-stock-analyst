@@ -1,14 +1,14 @@
 {
  "id": "us",
- "updated": "2026-12-10T00:00:00+04:00",
- "summary": "S&P +0.48% to 7,257.08 (7.5% below its high) before the 9 Dec Fed hike. Tranche 2 opens 10 Dec: TSMC full (limit $345.78), MercadoLibre full if at or below $1,482; Nvidia none until its 10-Q is clean; others wait. Broadcom reports tonight.",
+ "updated": "2026-12-10T07:28:28+04:00",
+ "summary": "S&P flat at 7,258.07 (7.5% below its high) after the Fed hiked to 4.00-4.25%. Nvidia filed its 10-Q with no restatement; Broadcom beat and raised (+2.9% after hours); Nu +8.1% on a $2B buyback. No tag or Entry changes; MercadoLibre still Buy more at or below $1,482.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
  "fractional": true,
  "fx": 3.6725,
  "localCurrency": "AED",
  "capital": 10892,
- "reserve": 593,
+ "reserve": 545,
  "market": {
   "name": "S&P 500",
   "yahoo": "^GSPC",
@@ -63,9 +63,9 @@
    "boughtShares": 5,
    "avgCost": 130.0,
    "analystTag": null,
-   "thesisOk": false,
+   "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 5 @ $130 on 9 Dec. Plan closed at 5 shares (AI-chip cap). 10-Q still pending: no buy-more until it is filed with no restatement",
+   "note": "$132.82 on 9 Dec (+2.3%), 2% above cost. 10-Q filed 9 Dec with no restatement; governance weaknesses and probes remain. Hold: plan closed at 5 shares (AI-chip cap)",
    "targetWeight": 0.06,
    "group": "AI chips"
   },
@@ -83,7 +83,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$312.04 on 8 Dec (+0.6%), 4.7% above Entry. Wait for $303.96; half tranche on 22-23 Dec if still within +10%. Earnings 9 Dec after the close. Plan cut to 3.0 shares to keep AI chips at the 35% cap",
+   "note": "About $317 on 9 Dec, 6.5% above Entry. Q4 beat, Q1 guide $38.7B, FY27 AI raised to $125B; +2.9% after hours. Wait for $303.96; half tranche 22-23 Dec if at or below $327.80. Entry to follow EPS revisions",
    "targetWeight": 0.082,
    "group": "AI chips"
   },
@@ -101,7 +101,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 4 @ $339 on 9 Dec (full position, 12.4% at cost). No more TSMC buys",
+   "note": "Holding 4 @ $339 (12.4% at cost, in the 12-15% band): no more TSMC buys. 9 Dec close not verified; chip stocks firm",
    "targetWeight": 0.11,
    "group": "AI chips"
   },
@@ -118,7 +118,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Holding 9 @ $101.11 avg (4 @ $105 + 5 @ $98). 8.4% vs 4% planned: no more Credo buys. Watch Marvell's rival cables",
+   "note": "Holding 9 @ $101.11 avg (8.4% vs 4% planned): no more Credo buys. 9 Dec close not verified. Watch Marvell's rival cables",
    "targetWeight": 0.04,
    "group": "AI chips"
   },
@@ -136,7 +136,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 0.4345 @ $1,450 on 10 Dec (about half its 11% target). About $300 more this window at or below $1,482; rest in tranche 3. Watch Q4 margins (Feb)",
+   "note": "Holding 0.4345 @ $1,450. About $1,462 intraday on 9 Dec, inside its buy range: about $300 more this window at or below $1,482; rest in tranche 3",
    "targetWeight": 0.11
   },
   {
@@ -153,7 +153,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 79 @ $12.23 on 3 Dec (full position). Investor Day held 8 Dec; price reaction not verified",
+   "note": "$12.99 on 9 Dec (+8.1%) after Investor Day doubled the buyback to $2B; 6% above cost. Hold",
    "targetWeight": 0.09
   },
   {
@@ -170,7 +170,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 14 @ $65.70 (full position). About $61.90 on 8 Dec (intraday, 52-week low) after a MoffettNathanson downgrade to Neutral ($82 target): 5.8% below cost. Hold",
+   "note": "Holding 14 @ $65.70. 9 Dec close not verified (about $61.90 low on 8 Dec). Robotaxi fears are the debate; thesis intact. Buy more only at or below $61.10",
    "targetWeight": 0.09
   },
   {
@@ -187,7 +187,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $660 on 8 Dec (+1.5%), 10% above Entry. Wait for $609.96; half tranche on 22-23 Dec if within +10% ($657.80)",
+   "note": "$651.17 on 9 Dec (-1.4%), 8.9% above Entry; lost an EU court case on targeted ads, UK probe on WhatsApp AI. Wait for $609.96; half tranche 22-23 Dec if at or below $657.80",
    "targetWeight": 0.11
   },
   {
@@ -204,7 +204,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $284.55 on 8 Dec (-1.1%), 5% above Entry. Wait for $275.40; half tranche on 22-23 Dec if still within +10%",
+   "note": "$282.54 on 9 Dec (-0.7%), 4.6% above Entry. Wait for $275.40; half tranche 22-23 Dec if still within +10% ($297)",
    "targetWeight": 0.1
   },
   {
@@ -221,7 +221,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $259 on 8 Dec (+1.7%), 8% above Entry. Wait for $244.80; half tranche on 22-23 Dec if still within +10%",
+   "note": "$257.55 on 9 Dec (-0.7%), 7.3% above Entry. Wait for $244.80; half tranche 22-23 Dec if still within +10% ($264)",
    "targetWeight": 0.06
   },
   {
@@ -238,7 +238,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$1,428.54 on 7 Dec, 7% above Entry; 8 Dec close not verified. Retatrutide beat Zepbound; $30B buyback. Wait for $1,363.74",
+   "note": "9 Dec close not verified (about $1,428 on 7 Dec), about 7% above Entry. Innovation Day set out pipeline beyond obesity. Wait for $1,363.74",
    "targetWeight": 0.05
   }
  ],

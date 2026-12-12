@@ -1,7 +1,7 @@
 {
  "id": "us",
- "updated": "2026-12-11T08:15:00+04:00",
- "summary": "S&P -2.91% to 7,046.57 (10.2% below its high) on a hawkish Fed and AI-funding worries. Alphabet fell into its buy range: BUY about $812, limit $275.40. Uber closed 7.9% below cost after two downgrades: BUY MORE 2 shares, limit $61.10. No Entry changes; MercadoLibre still Buy more at or below $1,482.",
+ "updated": "2026-12-12T07:28:00+04:00",
+ "summary": "S&P +0.28% to 7,066.17 (9.9% below its high; -3.2% for the week) as chips rebounded and oil fell 6%. No tag or Entry changes: Alphabet still BUY (about $812, limit $275.40), Uber BUY MORE (2 shares, limit $61.10) despite a fourth downgrade, MercadoLibre Buy more at or below $1,482. Broadcom ran 17.7% above Entry after its beat: not chasing.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
  "fractional": true,
@@ -65,7 +65,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $125.57 on 10 Dec (-5.5%), 3.4% below cost, as Huang testified in a closed House session; the 10-Q's material weaknesses and possible fines were already known. Hold: plan closed at 5 shares (AI-chip cap)",
+   "note": "$127.53 on 11 Dec (+1.6%), 1.9% below cost; the clean 10-Q (no restatement) keeps the thesis intact. Hold: plan closed at 5 shares (AI-chip cap)",
    "targetWeight": 0.06,
    "group": "AI chips"
   },
@@ -83,7 +83,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $322.66 on 10 Dec (+2.0%) after its beat, 8.3% above Entry. Wait for $303.96; half tranche 22-23 Dec if at or below $327.80. Entry to follow post-earnings EPS revisions once verified",
+   "note": "$350.80 on 11 Dec (+8.7%) after its beat and raised AI outlook: 17.7% above Entry, past the 15% ceiling, so no chasing. Wait for $303.96; Entry to follow post-earnings EPS revisions once verified",
    "targetWeight": 0.082,
    "group": "AI chips"
   },
@@ -101,7 +101,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $326 intraday on 10 Dec (about -4%, ex-dividend day), about 4% below cost; close not verified. Holding 4 @ $339 (12.4% at cost, in the 12-15% band): no more TSMC buys",
+   "note": "November revenue +63.5% y/y (-4.3% m/m); 11 Dec close not verified, about 3-4% below cost. Holding 4 @ $339 (12.4% at cost, in the 12-15% band): no more TSMC buys",
    "targetWeight": 0.11,
    "group": "AI chips"
   },
@@ -119,7 +119,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $86.78 intraday on 10 Dec (-7.9%), 14% below cost in the AI sell-off; no company news. Already above its target size (8.4% vs 4%): Hold, no dip buys",
+   "note": "Hit a 52-week low of $86.41 this week; 11 Dec close not verified, about 10-14% below cost. Already above its target size (8.4% vs 4%): Hold, no dip buys",
    "targetWeight": 0.04,
    "group": "AI chips"
   },
@@ -137,7 +137,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$1,420 on 10 Dec (-2.9%), 2% below cost and inside its buy range: about $300 more this window at or below $1,482; rest in tranche 3",
+   "note": "About $1,456 on 11 Dec (+2.6%, not fully verified), inside its buy range; a director bought $5.0M of stock at about $1,437 on 8 Dec. Buy about $299 more this window at or below $1,482; rest in tranche 3",
    "targetWeight": 0.11
   },
   {
@@ -154,7 +154,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $12.26 intraday on 10 Dec (-5.9%) after the 8.5% buyback jump; close not verified, still about at cost. Hold",
+   "note": "11 Dec close not verified; about at cost after the Investor Day buyback jump. Hold",
    "targetWeight": 0.09
   },
   {
@@ -171,7 +171,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$60.49-60.54 on 10 Dec, 7.9% below cost, after MoffettNathanson (Neutral, $82) and Arete (Sell, $46) downgrades over self-driving rivals; no EPS cuts. Buy more: 2 shares, limit $61.10, from the reserve",
+   "note": "52-week low $59.80 on 11 Dec (about $60.17 late), 8% below cost, after Wells Fargo cut it to Equal Weight ($64) on robotaxi share: fourth downgrade this week, no EPS cuts. Buy more: 2 shares, limit $61.10",
    "targetWeight": 0.09
   },
   {
@@ -188,7 +188,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$649.34 on 10 Dec (-0.3%), 8.6% above Entry; more EU court losses. 2-for-1 split (Class C dividend) on 19 Jan. Wait for $609.96; half tranche 22-23 Dec if at or below $657.80",
+   "note": "$687.34 on 11 Dec (+5.85%) as JPMorgan named it a top 2027 pick and Muse topped EU app charts: 14.9% above Entry, at the ceiling. Wait for $609.96; half tranche 22-23 Dec only if at or below $657.80",
    "targetWeight": 0.11
   },
   {
@@ -205,7 +205,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $271.98 on 10 Dec (-3.7%) in the AI sell-off, inside its buy range; no estimate cuts or regulatory action. Buy about $812 (3 shares, tranche 1 + 2 amounts), limit $275.40",
+   "note": "About $268.85 on 11 Dec (-1.2%) after Piper Sandler's ad-buyer survey (target $342, still Overweight); no estimate cuts or regulatory action. Buy about $812 (3 shares), limit $275.40",
    "targetWeight": 0.1
   },
   {
@@ -222,7 +222,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $249.90 on 10 Dec (-3.0%), 4.1% above Entry. Wait for $244.80; half tranche 22-23 Dec if still within +10% ($264)",
+   "note": "11 Dec close not verified (about $250-252), about 4-5% above Entry; JPMorgan top 2027 pick. Wait for $244.80; half tranche 22-23 Dec if still within +10% ($264)",
    "targetWeight": 0.06
   },
   {
@@ -239,7 +239,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $1,370 on 10 Dec (-2.7%, no company news), 2.5% above Entry. Wait for $1,363.74; half tranche 22-23 Dec if at or below $1,470.70",
+   "note": "11 Dec close not verified (about $1,370 on 10 Dec), about 2.5% above Entry; HSBC kept Reduce ($1,100). Wait for $1,363.74; half tranche 22-23 Dec if at or below $1,470.70",
    "targetWeight": 0.05
   }
  ],

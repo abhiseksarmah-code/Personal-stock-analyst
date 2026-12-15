@@ -1,7 +1,7 @@
 {
  "id": "us",
- "updated": "2026-12-12T07:28:00+04:00",
- "summary": "S&P +0.28% to 7,066.17 (9.9% below its high; -3.2% for the week) as chips rebounded and oil fell 6%. No tag or Entry changes: Alphabet still BUY (about $812, limit $275.40), Uber BUY MORE (2 shares, limit $61.10) despite a fourth downgrade, MercadoLibre Buy more at or below $1,482. Broadcom ran 17.7% above Entry after its beat: not chasing.",
+ "updated": "2026-12-15T07:29:27+04:00",
+ "summary": "S&P -1.15% to 6,984.58 (11.0% below its high; dip alert at about 6,903) as AI chips slid again. Eli Lilly BUY: about $408, limit $1,363.74. MercadoLibre Entry cut to $1,380 on Brazil's proposed platform tax: Hold, buy again at or below $1,407.60. Alphabet stays Buy (about $812, limit $275.40), Uber Buy more (2 shares, limit $61.10). Broadcom Entry up to $305 with its EPS forecast; still Wait.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
  "fractional": true,
@@ -65,7 +65,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$127.53 on 11 Dec (+1.6%), 1.9% below cost; the clean 10-Q (no restatement) keeps the thesis intact. Hold: plan closed at 5 shares (AI-chip cap)",
+   "note": "$123.62 on 14 Dec (-3.1%), 4.9% below cost and at a 52-week low on AI-financing fears; next-year EPS forecast steady at $16.65. Hold: plan closed at 5 shares (AI-chip cap)",
    "targetWeight": 0.06,
    "group": "AI chips"
   },
@@ -75,15 +75,15 @@
    "yahoo": "AVGO",
    "google": "AVGO:NASDAQ",
    "cap": "Mega cap",
-   "entry": 298,
-   "entryEps": 19.33,
+   "entry": 305,
+   "entryEps": 19.76,
    "plannedShares": 3.0,
    "boughtShares": 0,
    "avgCost": null,
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$350.80 on 11 Dec (+8.7%) after its beat and raised AI outlook: 17.7% above Entry, past the 15% ceiling, so no chasing. Wait for $303.96; Entry to follow post-earnings EPS revisions once verified",
+   "note": "$348.12 on 14 Dec (-0.8%). Entry raised from $298 to $305 as the next-year EPS forecast rose 2.2% to $19.76 after earnings. Still 14.1% above Entry: wait for $311.10, no chasing",
    "targetWeight": 0.082,
    "group": "AI chips"
   },
@@ -101,7 +101,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "November revenue +63.5% y/y (-4.3% m/m); 11 Dec close not verified, about 3-4% below cost. Holding 4 @ $339 (12.4% at cost, in the 12-15% band): no more TSMC buys",
+   "note": "About $323.20 on 14 Dec (-2.35%), 4.7% below cost; next-year EPS forecast unchanged. Holding 4 @ $339 (12.4% at cost, in the 12-15% band): no more TSMC buys",
    "targetWeight": 0.11,
    "group": "AI chips"
   },
@@ -119,7 +119,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Hit a 52-week low of $86.41 this week; 11 Dec close not verified, about 10-14% below cost. Already above its target size (8.4% vs 4%): Hold, no dip buys",
+   "note": "$83.70 intraday on 14 Dec (-5.3%, close not verified), a new 52-week low and 17% below cost; no company news. Already above its target size (8.4% vs 4%): Hold, no dip buys",
    "targetWeight": 0.04,
    "group": "AI chips"
   },
@@ -129,7 +129,7 @@
    "yahoo": "MELI",
    "google": "MELI:NASDAQ",
    "cap": "Large cap",
-   "entry": 1453,
+   "entry": 1380,
    "entryEps": 52.96,
    "plannedShares": 0.82,
    "boughtShares": 0.4345,
@@ -137,7 +137,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $1,456 on 11 Dec (+2.6%, not fully verified), inside its buy range; a director bought $5.0M of stock at about $1,437 on 8 Dec. Buy about $299 more this window at or below $1,482; rest in tranche 3",
+   "note": "About $1,433 on 14 Dec. Entry cut 5% from $1,453 to $1,380: Brazil's proposed 5% platform-revenue tax could take 7-14% off 2028 EPS (Itau BBA); it still needs Congress. Hold; buy again at or below $1,407.60",
    "targetWeight": 0.11
   },
   {
@@ -154,7 +154,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "11 Dec close not verified; about at cost after the Investor Day buyback jump. Hold",
+   "note": "14 Dec close not verified ($12.61 at the last check before Monday's open), about 3% above cost; no new company news found. Hold",
    "targetWeight": 0.09
   },
   {
@@ -171,7 +171,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "52-week low $59.80 on 11 Dec (about $60.17 late), 8% below cost, after Wells Fargo cut it to Equal Weight ($64) on robotaxi share: fourth downgrade this week, no EPS cuts. Buy more: 2 shares, limit $61.10",
+   "note": "About $60.32 on 14 Dec, 8.2% below cost; Jefferies cut its target to $90 but kept Buy. No EPS cuts seen. Buy more: 2 shares, limit $61.10",
    "targetWeight": 0.09
   },
   {
@@ -188,7 +188,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$687.34 on 11 Dec (+5.85%) as JPMorgan named it a top 2027 pick and Muse topped EU app charts: 14.9% above Entry, at the ceiling. Wait for $609.96; half tranche 22-23 Dec only if at or below $657.80",
+   "note": "$659.14 on 14 Dec (-4.1%) after a service outage and a Wells Fargo target cut ($900, still Overweight): 10.2% above Entry. Wait for $609.96; half tranche 22-23 Dec only if at or below $657.80",
    "targetWeight": 0.11
   },
   {
@@ -205,7 +205,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $268.85 on 11 Dec (-1.2%) after Piper Sandler's ad-buyer survey (target $342, still Overweight); no estimate cuts or regulatory action. Buy about $812 (3 shares), limit $275.40",
+   "note": "$266.59 on 14 Dec (-0.8%), 1.3% below Entry; Wells Fargo raised its target to $375. Buy about $812 (3 shares), limit $275.40",
    "targetWeight": 0.1
   },
   {
@@ -222,7 +222,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "11 Dec close not verified (about $250-252), about 4-5% above Entry; JPMorgan top 2027 pick. Wait for $244.80; half tranche 22-23 Dec if still within +10% ($264)",
+   "note": "$253.28 on 14 Dec (+0.35%), 5.5% above Entry; New York City votes on a delivery-worker bill on 17 Dec. Wait for $244.80; half tranche 22-23 Dec if at or below $264",
    "targetWeight": 0.06
   },
   {
@@ -239,7 +239,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "11 Dec close not verified (about $1,370 on 10 Dec), about 2.5% above Entry; HSBC kept Reduce ($1,100). Wait for $1,363.74; half tranche 22-23 Dec if at or below $1,470.70",
+   "note": "$1,363.35 on 14 Dec (-0.8%), just inside its buy range; Wells Fargo raised its target to $1,700. Buy about $408 (0.30 shares), limit $1,363.74; the rest in tranche 3",
    "targetWeight": 0.05
   }
  ],

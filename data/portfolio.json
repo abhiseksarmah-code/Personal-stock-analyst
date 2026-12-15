@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-07T09:25:00+05:30",
- "summary": "Bought: Polycab, CDSL, Airtel, Max Healthcare, M&M, Pricol, Premier Energies, Eternal (1 of 3). Tranche 2 window 7–18 Dec.",
+ "updated": "2026-12-15T10:05:00+05:30",
+ "summary": "Bought: TARIL, Polycab, CDSL, Airtel, Max Healthcare, M&M, Pricol, Premier Energies, Eternal (1 of 3). Tranche 2 window to 18 Dec.",
  "docUrl": "https://claude.ai/artifact/D15FMVE46EVX8ic73Qcp1p",
  "capital": 700000,
- "reserve": 41659,
+ "reserve": 35000,
  "rules": {
   "buyBand": 0.02,
   "buyMoreDrop": 0.07,
@@ -210,12 +210,12 @@
    "cap": "Small",
    "entry": 285,
    "plannedShares": 156,
-   "boughtShares": 0,
-   "avgCost": null,
+   "boughtShares": 156,
+   "avgCost": 285,
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Power transformers; profit more than doubled",
+   "note": "Bought 156 @ ₹285 on 15 Dec (full position). Power transformers; profit more than doubled",
    "targetWeight": 0.0635
   },
   {

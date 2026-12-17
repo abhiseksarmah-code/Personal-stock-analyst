@@ -1,7 +1,7 @@
 {
  "id": "us",
- "updated": "2026-12-16T07:29:17+04:00",
- "summary": "S&P -1.30% to 6,893.46, 12.1% below its high: market dip, deploy the $545 reserve. Alphabet about $1,065 (limit $275.40), Uber 3 shares ($58.70), Nvidia 1 share ($121). MercadoLibre Buy more again: about $291, limit $1,407.60. Eli Lilly stays Buy (about $408, limit $1,363.74). Nvidia Entry cut to $140 after it halted some China chip shipments.",
+ "updated": "2026-12-17T07:30:18+04:00",
+ "summary": "S&P +1.17% to 6,974.08, 11.1% below its high, so the market-dip call is off: keep the $545 reserve apart from Uber 2 shares ($58.70). Nvidia and MercadoLibre back to Hold. Alphabet stays Buy (about $812, limit $275.40) and Eli Lilly stays Buy (about $408, limit $1,363.74). No Entry changes.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
  "fractional": true,
@@ -65,7 +65,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $119.20 on 15 Dec (-3.6%), 8.3% below cost: Reuters says it halted four China chips, reason unknown. Entry cut 5% to $140 (assumes half of China/HK sales lost). Buy more: 1 share, limit $121, then stop",
+   "note": "About $123.28 on 16 Dec (+3.4%), 5.2% below cost, so the 7% dip rule no longer applies: Hold, cancel any open $121 order. Next-year EPS forecast steady at $16.65 after the China halt; Entry stays $140",
    "targetWeight": 0.06,
    "group": "AI chips"
   },
@@ -83,7 +83,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$349.95 on 15 Dec (+0.5%), 14.7% above Entry and just under the 15% ceiling; next-year EPS forecast steady at $19.76. Wait for $311.10, no chasing",
+   "note": "Roughly $360-364 on 16 Dec (close not verified), past the $350.75 ceiling; Bernstein cut its target to $475 but kept Outperform. Wait for $311.10, no chasing",
    "targetWeight": 0.082,
    "group": "AI chips"
   },
@@ -101,7 +101,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "15 Dec close not verified (about $323.20 on 14 Dec); next-year EPS forecast unchanged. Holding 4 @ $339 (12.4% at cost, in the 12-15% band): no more TSMC buys",
+   "note": "$333.40 on 16 Dec (+5.0%), 1.7% below cost; Goldman raised its target to $700. Holding 4 @ $339 (12.2% of the plan, in the 12-15% band): no more TSMC buys",
    "targetWeight": 0.11,
    "group": "AI chips"
   },
@@ -119,7 +119,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$86.73 intraday on 15 Dec (close not verified), 14% below cost; no company news. Already above its target size (8.4% vs 4%): Hold, no dip buys",
+   "note": "$92.63 on 16 Dec (+9.9%) after Piper Sandler started coverage at Overweight; 8.4% below cost. Already above its target size (8.4% vs 4%): Hold, no dip buys",
    "targetWeight": 0.04,
    "group": "AI chips"
   },
@@ -137,7 +137,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$1,394.98 on 15 Dec (-2.0%), back in its buy range; the Brazil tax risk is already in the $1,380 Entry. Buy more: about $291 (0.21 shares), limit $1,407.60; the rest in tranche 3",
+   "note": "$1,418.38 on 16 Dec (+1.7%), 2.8% above Entry and just over its $1,407.60 buy line. Hold; buy more (about $291) only at or below $1,407.60",
    "targetWeight": 0.11
   },
   {
@@ -154,7 +154,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "15 Dec close not verified (about $12.58 on 14 Dec), about 3% above cost; no new company news found. Hold",
+   "note": "About $12.32 on 16 Dec (-1.8%, close not verified), 0.7% above cost; no new company news found, Zacks cut its rank to Strong Sell. Hold",
    "targetWeight": 0.09
   },
   {
@@ -171,7 +171,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $57.51 on 15 Dec, 12.5% below cost and a 52-week low on Tesla Cybercab pricing fears; next-year EPS forecast steady at $4.39. Buy more: 3 shares, limit $58.70 (from the reserve)",
+   "note": "Rose on 16 Dec after nine falls (exact close not verified; about $57.51 on 15 Dec), still near its lowest since Aug 2024; no EPS cut found. Buy more: 2 shares, limit $58.70",
    "targetWeight": 0.09
   },
   {
@@ -188,7 +188,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $659.98 on 15 Dec (+0.1%), 10.4% above Entry; fined nearly $300M in France, sued by Michigan over scam ads. Wait for $609.96; half tranche 22-23 Dec only if at or below $657.80",
+   "note": "About $678 on 16 Dec (+3.0%, close not verified), 13% above Entry and above the $657.80 half-tranche limit. Wait for $609.96",
    "targetWeight": 0.11
   },
   {
@@ -205,7 +205,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$262.57 on 15 Dec (-1.5%), 2.8% below Entry; next-year EPS forecast up 0.8%. Buy about $1,065 (4 shares, including $253 of the reserve), limit $275.40",
+   "note": "About $266 on 16 Dec (+1.3%, close not verified), 1.5% below Entry; no estimate cuts found. Buy about $812 (3 shares), limit $275.40; the rest in tranche 3",
    "targetWeight": 0.1
   },
   {
@@ -222,7 +222,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "15 Dec close not verified ($253.28 on 14 Dec, 5.5% above Entry); New York City votes on a delivery-worker bill on 17 Dec. Wait for $244.80; half tranche 22-23 Dec if at or below $264",
+   "note": "About $250 on 16 Dec (-0.3%, close not verified), 4.2% above Entry; New York City votes on its delivery bill on 17 Dec. Wait for $244.80; half tranche 22-23 Dec if at or below $264",
    "targetWeight": 0.06
   },
   {
@@ -239,7 +239,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $1,347 on 15 Dec (-1.2%), inside its buy range; Morgan Stanley raised its target to $1,795. Buy about $408 (0.30 shares), limit $1,363.74; the rest in tranche 3",
+   "note": "$1,331.11 on 16 Dec (-1.2%), just below Entry; it withdrew a release saying the EU had approved its Foundayo pill, so treat that as pending. Buy about $408 (0.30 shares), limit $1,363.74",
    "targetWeight": 0.05
   }
  ],

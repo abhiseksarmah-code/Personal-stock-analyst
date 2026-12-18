@@ -915,13 +915,22 @@ public final class Engine {
             res.put("source", "the app's own daily record (Yahoo daily closes unavailable)");
             return res;
         }
-        if (market.has("price") && live) index.put(today, market.getDouble("price"));
+        // Today's session: live price while open; after the close, the closing quote fills the day
+        // if Yahoo's daily series doesn't have it yet.
+        String sess = sessionDate(m);
+        boolean fill = false;
+        if (market.has("price") && !live && !index.containsKey(sess) && market.optLong("time", 0) > 0) {
+            SimpleDateFormat qf = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+            qf.setTimeZone(TimeZone.getTimeZone(tz));
+            fill = sess.equals(qf.format(new Date(market.optLong("time"))));  // the quote is from that session (not a holiday)
+        }
+        if (market.has("price") && (live || fill)) index.put(live ? today : sess, market.getDouble("price"));
         JSONObject syms = cache.optJSONObject("syms");
         java.util.List<java.util.TreeMap<String, Double>> series = new java.util.ArrayList<>();
         boolean partial = false;
         for (JSONObject h : owned) {
             java.util.TreeMap<String, Double> map = jsonToMap(syms == null ? null : syms.optJSONObject(histId(h, crypto)));
-            if (h.has("price") && live) map.put(today, h.getDouble("price"));
+            if (h.has("price") && (live || (fill && !map.isEmpty() && !map.containsKey(sess)))) map.put(live ? today : sess, h.getDouble("price"));
             if (map.isEmpty()) {
                 partial = true;
                 series.add(null);
@@ -1000,6 +1009,21 @@ public final class Engine {
         }
         res.put("partial", partial);
         return res;
+    }
+
+    /** Date of the latest trading session: today once the market has opened, else the previous weekday. */
+    static String sessionDate(String m) {
+        if (isCrypto(m)) return today(m);
+        Calendar c = Calendar.getInstance(TimeZone.getTimeZone(zone(m)));
+        int mins = c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE);
+        int open = isUs(m) ? 9 * 60 + 30 : 9 * 60 + 15;
+        if (mins < open) c.add(Calendar.DAY_OF_MONTH, -1);
+        while (c.get(Calendar.DAY_OF_WEEK) == Calendar.SATURDAY || c.get(Calendar.DAY_OF_WEEK) == Calendar.SUNDAY) {
+            c.add(Calendar.DAY_OF_MONTH, -1);
+        }
+        SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        f.setTimeZone(c.getTimeZone());
+        return f.format(c.getTime());
     }
 
     /** Whole days from a to b (yyyy-MM-dd); negative if b is earlier. */

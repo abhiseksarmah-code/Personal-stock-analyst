@@ -58,3 +58,52 @@ jobs:
           h = json.loads(urllib.request.urlopen(urllib.request.Request("https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=20&interval=daily", headers={"User-Agent": UA}), timeout=30).read())
           print("bitcoin daily points:", len(h["prices"]))
           PY
+      - name: Chart check (daily change vs index, lifetime vs index) from Yahoo daily closes
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, datetime, bisect
+          UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36"
+          def closes(sym, rng, tz):
+              u = "https://query1.finance.yahoo.com/v8/finance/chart/%s?interval=1d&range=%s" % (urllib.request.quote(sym, safe=""), rng)
+              r = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=30).read())["chart"]["result"][0]
+              off = datetime.timedelta(hours=5.5 if tz == "in" else -5)
+              out = {}
+              for t, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]):
+                  if c is not None:
+                      out[(datetime.datetime.utcfromtimestamp(t) + off).strftime("%Y-%m-%d")] = c
+              return out, r["meta"]["regularMarketPrice"]
+          def floor(m, d):
+              ks = sorted(m); i = bisect.bisect_right(ks, d) - 1
+              return m[ks[i]] if i >= 0 else None
+          for f, idxsym, tz in [("data/portfolio.json", "^NSEI", "in"), ("data/portfolio_us.json", "^GSPC", "us")]:
+              d = json.load(open(f))
+              print("=====", f, idxsym)
+              idx, idxNow = closes(idxsym, "3mo", tz)
+              days = sorted(idx)
+              owned = []
+              for h in d["holdings"]:
+                  if h.get("boughtShares", 0) > 0 and h.get("lots"):
+                      y = h.get("yahoo") or (h["symbol"] + (".NS" if tz == "in" else ""))
+                      try:
+                          m, now = closes(y, "1mo", tz)
+                      except Exception as e:
+                          print("  no history", y, e); continue
+                      owned.append((h, m, now))
+              for k in range(max(1, len(days) - 7), len(days)):
+                  dd, dp = days[k], days[k - 1]
+                  num = den = 0
+                  for h, m, _ in owned:
+                      c, p = floor(m, dd), floor(m, dp)
+                      for l in h["lots"]:
+                          if l["date"] <= dp and c and p:
+                              num += l["shares"] * (c - p); den += l["shares"] * p
+                          elif dp < l["date"] <= dd and c:
+                              num += l["shares"] * (c - l["price"]); den += l["shares"] * l["price"]
+                  print("  %s  index %+.2f%%  you %s" % (dd, (idx[dd] / idx[dp] - 1) * 100, "%+.2f%%" % (num / den * 100) if den else "—"))
+              cost = val = iv = 0
+              for h, m, now in owned:
+                  for l in h["lots"]:
+                      c = l["shares"] * l["price"]; cost += c; val += l["shares"] * now
+                      iv += c * idxNow / (floor(idx, l["date"]) or idx[days[0]])
+              print("  lifetime: you %+.2f%% (%+.0f)   index same days %+.2f%% (%+.0f)   cost %.0f" % ((val / cost - 1) * 100, val - cost, (iv / cost - 1) * 100, iv - cost, cost))
+          PY

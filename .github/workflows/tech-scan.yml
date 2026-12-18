@@ -59,3 +59,22 @@ jobs:
               else: print("%-14s NO DATA (%s)" % (name, y))
               time.sleep(1.2)
           PY
+      - name: Analyst targets and fundamentals
+        run: |
+          python3 - <<'PY'
+          import json, time
+          import yfinance as yf
+          keys = ["currentPrice","targetMeanPrice","targetMedianPrice","targetLowPrice","targetHighPrice","numberOfAnalystOpinions","recommendationMean","recommendationKey","trailingPE","forwardPE","pegRatio","priceToBook","returnOnEquity","revenueGrowth","earningsGrowth","earningsQuarterlyGrowth","grossMargins","operatingMargins","profitMargins","debtToEquity","trailingEps","forwardEps","marketCap"]
+          for f, sfx in [("data/portfolio.json", ".NS"), ("data/portfolio_us.json", "")]:
+              d = json.load(open(f))
+              for h in d["holdings"]:
+                  y = h.get("yahoo") or h["symbol"] + sfx
+                  try:
+                      i = yf.Ticker(y).info
+                      o = {k: i.get(k) for k in keys}
+                      up = (o["targetMeanPrice"] / o["currentPrice"] - 1) * 100 if o.get("targetMeanPrice") and o.get("currentPrice") else None
+                      print("FUND", h["name"], "|", json.dumps(o), "| upside_to_mean %s" % (("%.1f%%" % up) if up is not None else "n/a"))
+                  except Exception as e:
+                      print("FUND", h["name"], "| ERROR", str(e)[:100])
+                  time.sleep(1.5)
+          PY

@@ -27,6 +27,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         web = new WebView(this);
+        applyTheme(Updater.prefs(this).getString("theme", "dark"));
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -49,7 +50,7 @@ public class MainActivity extends Activity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         String m = intent.getStringExtra("market");
-        if (m != null && web != null) web.evaluateJavascript("window.openMarket && window.openMarket('" + ("us".equals(m) ? "us" : "india") + "')", null);
+        if (m != null && web != null) web.evaluateJavascript("window.openMarket && window.openMarket('" + ("us".equals(m) || "crypto".equals(m) ? m : "india") + "')", null);
     }
 
     @Override
@@ -71,6 +72,25 @@ public class MainActivity extends Activity {
             return;
         }
         if (web != null) web.evaluateJavascript("window.refresh && window.refresh()", null);
+    }
+
+    /** Paints the window, status bar and page background to match the app theme (no white flash in dark mode). */
+    void applyTheme(String theme) {
+        boolean dark = !"light".equals(theme);
+        int bg = dark ? 0xFF151513 : 0xFFF7F6F2;
+        if (web != null) web.setBackgroundColor(bg);
+        getWindow().setStatusBarColor(bg);
+        getWindow().setNavigationBarColor(bg);
+        if (Build.VERSION.SDK_INT >= 23) {
+            int flags = getWindow().getDecorView().getSystemUiVisibility();
+            flags = dark ? flags & ~android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                    : flags | android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            if (Build.VERSION.SDK_INT >= 26) {
+                flags = dark ? flags & ~android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+                        : flags | android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            }
+            getWindow().getDecorView().setSystemUiVisibility(flags);
+        }
     }
 
     boolean canInstall() {
@@ -117,6 +137,12 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public String state() {
             return Engine.combinedState(getApplicationContext()).toString();
+        }
+
+        @JavascriptInterface
+        public void setTheme(String theme) {
+            Updater.prefs(getApplicationContext()).edit().putString("theme", theme).apply();
+            runOnUiThread(() -> applyTheme(theme));
         }
 
         @JavascriptInterface

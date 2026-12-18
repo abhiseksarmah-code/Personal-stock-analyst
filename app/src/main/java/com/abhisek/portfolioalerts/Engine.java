@@ -24,6 +24,10 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 import java.util.TimeZone;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -44,6 +48,12 @@ public final class Engine {
     static final String CHANNEL = "signals";
     static final int JOB_ID = 1001;
     static final long HOUR = 60L * 60L * 1000L;
+    /** Price downloads run side by side (8 at a time) instead of one after another. */
+    static final ExecutorService NET = Executors.newFixedThreadPool(8, r -> {
+        Thread t = new Thread(r, "net");
+        t.setDaemon(true);
+        return t;
+    });
 
     private Engine() {}
 
@@ -127,8 +137,8 @@ public final class Engine {
 
     static String get(String url) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
-        c.setConnectTimeout(15000);
-        c.setReadTimeout(20000);
+        c.setConnectTimeout(6000);
+        c.setReadTimeout(10000);
         c.setRequestProperty("User-Agent",
                 "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36");
         c.setRequestProperty("Accept", "application/json,text/html,*/*");
@@ -263,18 +273,31 @@ public final class Engine {
     /** Refreshes every market (or only those open now) and returns the combined state. */
     static synchronized JSONObject runAll(Context ctx, boolean notify, boolean onlyOpen) {
         SharedPreferences sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        // The three markets refresh at the same time, each on its own thread.
+        java.util.List<Thread> workers = new java.util.ArrayList<>();
         for (String m : MARKETS) {
             if (onlyOpen && !marketHours(m) && !planChanged(ctx, m)) continue;
-            try {
-                runMarket(ctx, m, notify);
-            } catch (Exception e) {
+            Thread t = new Thread(() -> {
                 try {
-                    JSONObject prev = new JSONObject(sp.getString("state_" + m, "{}"));
-                    prev.put("error", String.valueOf(e.getMessage()));
-                    sp.edit().putString("state_" + m, prev.toString()).apply();
-                } catch (Exception ignored) {
-                    // keep going with the other market
+                    runMarket(ctx, m, notify);
+                } catch (Exception e) {
+                    try {
+                        JSONObject prev = new JSONObject(sp.getString("state_" + m, "{}"));
+                        prev.put("error", String.valueOf(e.getMessage()));
+                        sp.edit().putString("state_" + m, prev.toString()).apply();
+                    } catch (Exception ignored) {
+                        // keep going with the other markets
+                    }
                 }
+            }, "market-" + m);
+            t.start();
+            workers.add(t);
+        }
+        for (Thread t : workers) {
+            try {
+                t.join(90000);
+            } catch (InterruptedException ignored) {
+                Thread.currentThread().interrupt();
             }
         }
         return combinedState(ctx);
@@ -439,6 +462,29 @@ public final class Engine {
             toDeploy += gap[i];
         }
 
+        // Start every price download now, in parallel; the loop below picks each one up.
+        final boolean usF = us, cryptoF = crypto;
+        final java.util.Map<String, JSONObject> cgF = cg;
+        java.util.List<Future<JSONObject>> quotes = new java.util.ArrayList<>();
+        for (int i = 0; i < nH; i++) {
+            final JSONObject hq = holdings.getJSONObject(i);
+            quotes.add(NET.submit(() -> {
+                String s = hq.optString("symbol");
+                JSONObject r = cgF.get(hq.optString("coingecko", "-"));
+                if (r != null) return r;
+                return quoteAny(hq.optString("yahoo", usF || cryptoF ? s : s + ".NS"), hq.optString("yahooAlt", ""),
+                        hq.optString("google", usF ? s + ":NASDAQ" : s + ":NSE"), yahooOk);
+            }));
+        }
+        final JSONObject mkCfgQ = mkCfgEarly == null ? new JSONObject() : mkCfgEarly;
+        final JSONObject feedQ = feed;
+        Future<JSONObject> indexQuote = NET.submit(() -> {
+            JSONObject r = cgF.get(mkCfgQ.optString("coingecko", "-"));
+            if (r != null) return r;
+            return quoteAny(mkCfgQ.optString("yahoo", usF ? "^GSPC" : "^NSEI"), "",
+                    mkCfgQ.optString("google", feedQ.optString("marketGoogle", usF ? ".INX:INDEXSP" : "NIFTY_50:INDEXNSE")), yahooOk);
+        });
+
         for (int i = 0; i < holdings.length(); i++) {
             JSONObject h = new JSONObject(holdings.getJSONObject(i).toString());
             String name = h.optString("name");
@@ -461,11 +507,7 @@ public final class Engine {
 
             JSONObject q = null;
             try {
-                q = cg.get(h.optString("coingecko", "-"));
-                if (q == null) {
-                    q = quoteAny(h.optString("yahoo", us || crypto ? sym : sym + ".NS"), h.optString("yahooAlt", ""),
-                            h.optString("google", us ? sym + ":NASDAQ" : sym + ":NSE"), yahooOk);
-                }
+                q = quotes.get(i).get(40, TimeUnit.SECONDS);
             } catch (Exception e) {
                 errors.put(name + ": live price unavailable");
             }
@@ -598,11 +640,7 @@ public final class Engine {
         String mkName = mkCfg.optString("name", us ? "S&P 500" : "Nifty 50");
         JSONObject market = new JSONObject();
         try {
-            JSONObject n = cg.get(mkCfg.optString("coingecko", "-"));
-            if (n == null) {
-                n = quoteAny(mkCfg.optString("yahoo", us ? "^GSPC" : "^NSEI"), "",
-                        mkCfg.optString("google", feed.optString("marketGoogle", us ? ".INX:INDEXSP" : "NIFTY_50:INDEXNSE")), yahooOk);
-            }
+            JSONObject n = indexQuote.get(40, TimeUnit.SECONDS);
             double p = n.getDouble("price");
             double hi = n.getDouble("high52");
             double day = n.getDouble("changePct") / 100.0;
@@ -758,15 +796,28 @@ public final class Engine {
                 JSONObject fresh = new JSONObject();
                 fresh.put("key", key.toString());
                 fresh.put("fetchedAt", now);
-                fresh.put("index", mapToJson(crypto ? dailyClosesCg(indexSymbol) : dailyCloses(indexSymbol, tz)));
-                JSONObject syms = new JSONObject();
+                Future<java.util.TreeMap<String, Double>> idxF = NET.submit(() ->
+                        crypto ? dailyClosesCg(indexSymbol) : dailyCloses(indexSymbol, tz));
+                java.util.Map<String, Future<java.util.TreeMap<String, Double>>> futs = new java.util.LinkedHashMap<>();
                 for (JSONObject h : owned) {
-                    String y = histId(h, crypto);
+                    final String y = histId(h, crypto);
+                    final String alt = h.optString("yahooAlt", "");
+                    futs.put(y, NET.submit(() -> {
+                        try {
+                            return crypto ? dailyClosesCg(y) : dailyCloses(y, tz);
+                        } catch (Exception e) {
+                            if (alt.isEmpty()) throw e;
+                            return dailyCloses(alt, tz);
+                        }
+                    }));
+                }
+                fresh.put("index", mapToJson(idxF.get(40, TimeUnit.SECONDS)));
+                JSONObject syms = new JSONObject();
+                for (java.util.Map.Entry<String, Future<java.util.TreeMap<String, Double>>> e : futs.entrySet()) {
                     try {
-                        syms.put(y, mapToJson(crypto ? dailyClosesCg(y) : dailyCloses(y, tz)));
-                    } catch (Exception e) {
-                        String alt = h.optString("yahooAlt", "");
-                        if (!alt.isEmpty()) syms.put(y, mapToJson(dailyCloses(alt, tz)));
+                        syms.put(e.getKey(), mapToJson(e.getValue().get(40, TimeUnit.SECONDS)));
+                    } catch (Exception ignored) {
+                        // that stock's line is left out of the chart
                     }
                 }
                 fresh.put("syms", syms);

@@ -4,24 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Portfolio Alerts</title>
+<script>
+  // Theme: dark unless switched to light (saved on the phone).
+  (function () {
+    var t = "dark";
+    try { t = localStorage.getItem("theme") || "dark"; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
 <style>
+  @font-face { font-family: "AppCalibri"; src: local("Calibri"), url("fonts/Carlito-Regular.ttf") format("truetype"); font-weight: 400; }
+  @font-face { font-family: "AppCalibri"; src: local("Calibri Bold"), local("Calibri-Bold"), url("fonts/Carlito-Bold.ttf") format("truetype"); font-weight: 600 800; }
   :root {
     --bg: #F7F6F2; --card: #FFFFFF; --ink: #1C1B18; --muted: #6B6A64; --line: #E6E4DC;
     --buy: #15803D; --buy-bg: #DCFCE7; --more: #1D4ED8; --more-bg: #DBEAFE;
     --sell: #B91C1C; --sell-bg: #FEE2E2; --hold: #44403C; --hold-bg: #EEECE6;
     --wait: #92400E; --wait-bg: #FEF3C7; --up: #15803D; --down: #B91C1C;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #151513; --card: #1F1F1C; --ink: #F2F1EC; --muted: #A3A29B; --line: #2E2E2A;
-      --buy: #4ADE80; --buy-bg: #14361F; --more: #93C5FD; --more-bg: #172A4D;
-      --sell: #FCA5A5; --sell-bg: #3F1717; --hold: #D6D3CD; --hold-bg: #2C2B27;
-      --wait: #FCD34D; --wait-bg: #3A2D0E; --up: #4ADE80; --down: #FCA5A5;
-    }
+    :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #151513; --card: #1F1F1C; --ink: #F2F1EC; --muted: #A3A29B; --line: #2E2E2A;
+    --buy: #4ADE80; --buy-bg: #14361F; --more: #93C5FD; --more-bg: #172A4D;
+    --sell: #FCA5A5; --sell-bg: #3F1717; --hold: #D6D3CD; --hold-bg: #2C2B27;
+    --wait: #FCD34D; --wait-bg: #3A2D0E; --up: #4ADE80; --down: #FCA5A5;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { margin: 0; background: var(--bg); color: var(--ink);
-    font: 15px/1.4 -apple-system, "Segoe UI", Roboto, system-ui, sans-serif; }
+    font: 16px/1.4 "AppCalibri", Calibri, Carlito, sans-serif; }
   header { padding: 18px 16px 8px; position: sticky; top: 0; background: var(--bg); z-index: 2; }
   .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   h1 { font-size: 22px; margin: 0; letter-spacing: -0.2px; }
@@ -29,6 +38,9 @@
   button.refresh { border: 1px solid var(--line); background: var(--card); color: var(--ink);
     border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; }
   button.refresh.busy { opacity: 0.55; }
+  .acts { display: flex; gap: 8px; align-items: center; }
+  button.theme { border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 999px; width: 38px; height: 38px; padding: 0; font-size: 17px; line-height: 1; }
   .seg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin-top: 12px; padding: 4px;
     background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
   .seg button { border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 15px;
@@ -73,7 +85,7 @@
   .empty { color: var(--muted); text-align: center; padding: 40px 0; }
   .hist { margin: 10px 16px 0; padding: 12px 14px 10px; background: var(--card); border: 1px solid var(--line);
     border-radius: 14px; --s-mine: #257de0; --s-idx: #f47230; }
-  @media (prefers-color-scheme: dark) { .hist { --s-mine: #338ced; --s-idx: #e76624; } }
+  :root[data-theme="dark"] .hist { --s-mine: #338ced; --s-idx: #e76624; }
   .hist .lbl { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.3px; }
   .hist .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: 13px; }
   .hist .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
@@ -97,7 +109,10 @@
       <h1>Portfolio Alerts</h1>
       <div class="sub" id="when">Loading…</div>
     </div>
-    <button class="refresh" id="btn" onclick="refresh()">Refresh</button>
+    <div class="acts">
+      <button class="theme" id="themeBtn" onclick="toggleTheme()" aria-label="Switch light or dark theme"></button>
+      <button class="refresh" id="btn" onclick="refresh()">Refresh</button>
+    </div>
   </div>
   <div class="seg" id="seg">
     <button id="seg-india" onclick="openMarket('india')">India<span class="badge" id="badge-india" style="display:none"></span></button>
@@ -159,6 +174,18 @@
   }
 
   window.refresh = function () { busy(true); Android.refresh(); };
+  function themeIcon() {
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    var b = document.getElementById("themeBtn");
+    if (b) b.textContent = dark ? "\u2600" : "\u263E";
+  }
+  window.toggleTheme = function () {
+    var t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+    try { localStorage.setItem("theme", t); } catch (e) {}
+    try { Android.setTheme(t); } catch (e) {}
+    themeIcon();
+  };
 
   var upd = {};
   window.onUpdate = function (str) {
@@ -396,6 +423,8 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    themeIcon();
+    try { Android.setTheme(document.documentElement.getAttribute("data-theme")); } catch (e) {}
     try {
       var start = Android.startMarket();
       if (start) current = start;

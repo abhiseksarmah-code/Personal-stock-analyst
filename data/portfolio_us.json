@@ -1,6 +1,6 @@
 {
  "id": "us",
- "updated": "2026-12-18T07:34:26+04:00",
+ "updated": "2026-12-19T09:00:00+04:00",
  "summary": "S&P +3.19% to 7,196.60, 8.3% below its high, led by chips. Alphabet jumped 5.2% out of its buy range: now Wait, do not chase above $275.40. Eli Lilly stays Buy (about $408, limit $1,363.74) and Uber Buy more (2 shares, limit $58.70). MercadoLibre: Brazil's platform levy is now law; Entry stays $1,380. Half-tranche days 22-23 Dec.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
@@ -65,7 +65,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$137.77 on 17 Dec (+11.75%), 6% above cost, after Lutnick's Senate testimony was read as less damaging than feared; the probes continue. Plan full at 5 shares: Hold. EPS forecast not rechecked today",
+   "note": "Bought 5 @ $130. 19 Dec: ~$140, 8x next-year earnings, analyst average $232 (+66%); 10-Q filed 9 Dec with revenue +103%. Leadership/legal overhang remains. Hold",
    "targetWeight": 0.06,
    "group": "AI chips",
    "lots": [
@@ -133,7 +133,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $107.14 on 17 Dec (+15.7%, close not verified), 6% above cost, with the chip rally. 8.9% of the plan vs a 4% target: Hold, no more buys",
+   "note": "Bought 9 (avg $101.11). 19 Dec: ~$102, 10x forward earnings, analyst average $197; margins easing. Already above its 4% plan share: Hold, no adds",
    "targetWeight": 0.04,
    "group": "AI chips",
    "lots": [
@@ -209,9 +209,9 @@
    "boughtShares": 14,
    "avgCost": 65.7,
    "analystTag": null,
-   "thesisOk": true,
+   "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "$58.69 late on 17 Dec (close not verified), 10.7% below cost; next-year EPS forecast steady at $4.39, robotaxi fears unchanged. Buy more: 2 shares, limit $58.70",
+   "note": "Bought 14 @ $65.70. 19 Dec deep review: ~$59.90, 9% below cost. MoffettNathanson (8 Dec) and Wells Fargo (11 Dec) downgraded on Waymo/Tesla robotaxi share gains; bookings still +20%. No more buys until Q4 results (early Feb) show US mobility holding; Hold",
    "targetWeight": 0.09,
    "lots": [
     {

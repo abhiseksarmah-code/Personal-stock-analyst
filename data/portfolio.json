@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-18T10:45:00+05:30",
-  "summary": "Bought: Premier Energies (topped up to 85), TARIL, Polycab, CDSL, Airtel, Max Healthcare, M&M, Pricol, Eternal (1 of 3). Tranche 2 window ends 18 Dec.",
+  "updated": "2026-12-19T09:00:00+04:00",
+  "summary": "19 Dec deep review: Navin, MCX, Acutaas halved (above analyst targets); Polycab raised to 10%, Airtel, BEL, M&M to 9%. Premier on watch after the solar sell-off. Tranche 3 opens 11 Jan.",
   "docUrl": "https://claude.ai/artifact/D15FMVE46EVX8ic73Qcp1p",
   "capital": 700000,
   "reserve": 35000,
@@ -49,7 +49,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Best-run large private bank; 20x earnings",
+      "note": "19 Dec deep review: ~₹1,636, analyst average ₹1,797 (+10%), 41 analysts Strong Buy. Quality anchor; buy at or below ₹1,622 from tranche 3",
       "targetWeight": 0.084
     },
     {
@@ -58,14 +58,14 @@
       "yahoo": "BHARTIARTL.NS",
       "cap": "Large",
       "entry": 2050,
-      "plannedShares": 26,
+      "plannedShares": 31,
       "boughtShares": 26,
       "avgCost": 2050,
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Bought 26 @ ₹2,050 on 2 Dec (full position). Telecom duopoly with pricing power",
-      "targetWeight": 0.0761,
+      "note": "Bought 26 @ ₹2,050 on 2 Dec. 19 Dec deep review: analyst average ₹2,380 (+19%). Plan raised to 9%: add at or below ₹2,050 from tranche 3",
+      "targetWeight": 0.09,
       "lots": [
         {
           "date": "2026-12-02",
@@ -80,14 +80,14 @@
       "yahoo": "BEL.NS",
       "cap": "Large",
       "entry": 400,
-      "plannedShares": 136,
+      "plannedShares": 158,
       "boughtShares": 0,
       "avgCost": null,
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Defence electronics; ROE 27.5%, debt-free",
-      "targetWeight": 0.0777
+      "note": "19 Dec deep review: analyst average ₹497 (+18.5%); orders down 42% this year after the AMCA loss, but order book intact. Plan 9%; buy at or below ₹408 from tranche 3",
+      "targetWeight": 0.09
     },
     {
       "name": "Mahindra & Mahindra",
@@ -95,14 +95,14 @@
       "yahoo": "M&M.NS",
       "cap": "Large",
       "entry": 3470,
-      "plannedShares": 16,
+      "plannedShares": 18,
       "boughtShares": 16,
       "avgCost": 3470,
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Bought 16 @ ₹3,470 on 27 Nov (full position). SUVs, tractors and EVs at ~22x earnings",
-      "targetWeight": 0.0793,
+      "note": "Bought 16 @ ₹3,470 on 27 Nov. 19 Dec deep review: analyst average ₹3,999 (+15.5%), profit +26%. Plan raised to 9%: add at or below ₹3,470 from tranche 3",
+      "targetWeight": 0.09,
       "lots": [
         {
           "date": "2026-11-27",
@@ -123,7 +123,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "2026-12-07",
-      "note": "Blinkit quick commerce; most speculative holding. Tranche 2 from 7 Dec",
+      "note": "Bought 38 @ ₹363.3. 19 Dec: ~₹410 at a record, above the ₹395 analyst average. Next lot only at or below ₹368",
       "yahooAlt": "ZOMATO.NS",
       "targetWeight": 0.0485,
       "lots": [
@@ -140,14 +140,14 @@
       "yahoo": "POLYCAB.NS",
       "cap": "Mid",
       "entry": 7300,
-      "plannedShares": 7,
+      "plannedShares": 10,
       "boughtShares": 7,
       "avgCost": 7300,
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Bought 7 @ ₹7,300 on 7 Dec (full position). No. 1 in wires and cables",
-      "targetWeight": 0.073,
+      "note": "Bought 7 @ ₹7,300 on 7 Dec. 19 Dec deep review: Q2 revenue +53%, profit +43%; analyst average ₹9,791 (+33%); 26% below its high. Plan raised to 10%: add at or below ₹7,300 from tranche 3 (11 Jan)",
+      "targetWeight": 0.1,
       "lots": [
         {
           "date": "2026-12-07",
@@ -162,14 +162,14 @@
       "yahoo": "MCX.NS",
       "cap": "Mid",
       "entry": 3460,
-      "plannedShares": 13,
+      "plannedShares": 6,
       "boughtShares": 0,
       "avgCost": null,
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Commodity exchange; profit +130%",
-      "targetWeight": 0.0643
+      "note": "19 Dec deep review: ~₹4,140, 20% above Entry and above the ₹4,075 analyst average. Plan halved; buy only back near ₹3,460",
+      "targetWeight": 0.0321
     },
     {
       "name": "Navin Fluorine",
@@ -177,14 +177,14 @@
       "yahoo": "NAVINFLUOR.NS",
       "cap": "Mid",
       "entry": 9650,
-      "plannedShares": 5,
+      "plannedShares": 3,
       "boughtShares": 0,
       "avgCost": null,
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Specialty fluorochemicals; profit +81%",
-      "targetWeight": 0.0689
+      "note": "19 Dec deep review: at a record ~₹12,090, 25% above Entry and 23% above the ₹9,250 analyst average target (RSI ~78). Plan halved; buy only back near ₹9,650",
+      "targetWeight": 0.0345
     },
     {
       "name": "Max Healthcare",
@@ -198,7 +198,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Bought 42 @ ₹1,050 on 1 Dec (full position). Premium hospitals; rich at ~74x",
+      "note": "Bought 42 @ ₹1,050 on 1 Dec. 19 Dec: ~₹1,143 (+9%), at the analyst average ₹1,142. Hold, no adds",
       "targetWeight": 0.063,
       "lots": [
         {
@@ -220,7 +220,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Solar cells; ROE 41% at ~21x",
+      "note": "Bought 55 @ ₹803 and 30 @ ₹708.15 (avg ₹769.52). 18 Dec: −12% intraday after the PM Surya Ghar portal paused sign-ups; JM Financial cut its target to ₹710, warning cell capacity may reach 90 GW by Jun 2027 vs 45–50 GW demand. Hold, no more buys; sell if Q3 results (late Jan) show cell margins or guidance cut",
       "targetWeight": 0.0978,
       "lots": [
         {
@@ -247,7 +247,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Electronics arm to demerge as Pricol Autotech (~Apr 2027); promoters selling that stake to Warburg Pincus. Re-check when the open-offer price is out",
+      "note": "Bought 73 @ ₹597 on 26 Nov. Electronics arm to demerge as Pricol Autotech (~Apr 2027). 19 Dec: ~₹632, analyst average ₹895 (only 2 analysts). Hold",
       "targetWeight": 0.0636,
       "lots": [
         {
@@ -269,7 +269,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Bought 156 @ ₹285 on 15 Dec (full position). Power transformers; profit more than doubled",
+      "note": "Bought 156 @ ₹285 on 15 Dec. Record order book; analyst average ₹345 (+22%, 3 analysts). Still no reply found to the exchange's 1 Dec query on its Q2 filing. Hold",
       "targetWeight": 0.0635,
       "lots": [
         {
@@ -284,16 +284,16 @@
       "symbol": "ACUTAAS",
       "yahoo": "ACUTAAS.NS",
       "cap": "Small",
-      "entry": 3630,
-      "plannedShares": 10,
+      "entry": 3545,
+      "plannedShares": 5,
       "boughtShares": 0,
       "avgCost": null,
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Pharma CDMO; buy only on an 8-10% pullback",
+      "note": "19 Dec deep review: ~₹4,254, above the ₹4,045 analyst average. Entry ₹3,545 (cut 15 Dec on a 2.3% EPS cut). Plan halved",
       "yahooAlt": "AMIORG.NS",
-      "targetWeight": 0.0519
+      "targetWeight": 0.026
     },
     {
       "name": "CDSL",
@@ -307,7 +307,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Bought 25 @ ₹1,400 on 4 Dec (full position). Depository near-duopoly",
+      "note": "Bought 25 @ ₹1,400 on 4 Dec. 19 Dec: analyst average ₹1,363 (Hold consensus). Hold, no adds",
       "targetWeight": 0.05,
       "lots": [
         {

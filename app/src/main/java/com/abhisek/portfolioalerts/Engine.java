@@ -810,7 +810,7 @@ public final class Engine {
     }
 
     /**
-     * Line chart data for the last 7 trading days (cumulative %, both lines start at 0) and a lifetime
+     * Line chart data for the last 7 trading days (day-over-day %) and a lifetime
      * comparison. Each purchase counts only from the day it was registered: on its first day it moves from
      * the price paid to that day's close. Lifetime compares your gain with what the same money would have
      * made in the index if each purchase had bought the index on the same day.
@@ -898,21 +898,15 @@ public final class Engine {
             }
         }
 
-        // Last 7 trading days, cumulative from the day before.
+        // Day-over-day % change for the last 7 trading days. A purchase counts from its buy day:
+        // that day it moves from the price paid to the close; days before it, it is left out.
         java.util.List<String> days = new java.util.ArrayList<>(index.keySet());
         int n = days.size();
-        int base = Math.max(0, n - 1 - CHART_DAYS);
-        double b0 = index.get(days.get(base));
         JSONArray dates = new JSONArray(), idx = new JSONArray(), mine = new JSONArray();
-        dates.put(days.get(base));
-        idx.put(0);
-        mine.put(JSONObject.NULL);
-        double cum = 1;
-        boolean started = false;
-        for (int k = base + 1; k < n; k++) {
+        for (int k = Math.max(1, n - CHART_DAYS); k < n; k++) {
             String d = days.get(k), dp = days.get(k - 1);
             dates.put(d);
-            idx.put((index.get(d) / b0 - 1) * 100);
+            idx.put((index.get(d) / index.get(dp) - 1) * 100);
             double num = 0, den = 0;
             for (int j = 0; j < owned.size(); j++) {
                 java.util.TreeMap<String, Double> map = series.get(j);
@@ -930,14 +924,7 @@ public final class Engine {
                     }
                 }
             }
-            if (den > 0) {
-                if (!started) {
-                    started = true;
-                    mine.put(k - 1 - base, 0);
-                }
-                cum *= 1 + num / den;
-            }
-            if (started) mine.put((cum - 1) * 100);
+            if (den > 0) mine.put(num / den * 100);
             else mine.put(JSONObject.NULL);
         }
 

@@ -251,9 +251,9 @@
     var step = (hi - lo) > 8 ? 2 : (hi - lo) > 3 ? 1 : 0.5;
     hi = Math.max(step, Math.ceil(hi / step) * step); lo = Math.min(-step, Math.floor(lo / step) * step);
     var y = function (v) { return top + (hi - v) / (hi - lo) * (bottom - top); };
-    var x = function (i) { return left + i * (W - left - right) / (n - 1); };
+    var x = function (i) { return left + 8 + i * (W - left - right - 16) / (n - 1); };
     var sel = histSel == null || histSel >= n ? n - 1 : histSel;
-    var svg = "<svg viewBox='0 0 " + W + " " + Ht + "' role='img' aria-label='" + esc(idxName) + " vs your holdings, last " + (n - 1) + " days'>";
+    var svg = "<svg viewBox='0 0 " + W + " " + Ht + "' role='img' aria-label='Daily % change, " + esc(idxName) + " vs your portfolio, last " + n + " days'>";
     [hi, lo].forEach(function (v) {
       svg += "<line class='grid' x1='" + left + "' x2='" + (W - right) + "' y1='" + y(v) + "' y2='" + y(v) + "'/>";
       svg += "<text class='axis' x='" + (left - 5) + "' y='" + (y(v) + 3) + "' text-anchor='end'>" + sgn1(v).replace(".0%", "%") + "</text>";
@@ -274,7 +274,7 @@
     svg += line(H.index, "var(--s-idx)");
     if (hasMine) svg += line(H.mine, "var(--s-mine)");
     for (var i = 0; i < n; i++) {
-      var w = (W - left - right) / (n - 1);
+      var w = (W - left - right - 16) / (n - 1);
       svg += "<rect x='" + (x(i) - w / 2) + "' y='0' width='" + w + "' height='" + Ht + "' fill='transparent' onclick='pickDay(" + i + ")'/>";
     }
     [0, Math.floor((n - 1) / 2), n - 1].forEach(function (i, k) {
@@ -282,13 +282,11 @@
       svg += "<text class='axis' x='" + (k === 0 ? left : k === 2 ? W - right : x(i)) + "' y='" + (Ht - 4) + "' text-anchor='" + anchor + "'>" + shortDate(H.dates[i]) + "</text>";
     });
     svg += "</svg>";
-    var lastMine = hasMine ? H.mine[n - 1] : null, lastIdx = H.index[n - 1];
     var legend = "<div class='legend'>" +
-      (hasMine ? "<span><i class='sw' style='background:var(--s-mine)'></i>Your portfolio " + sgn1(lastMine) + "</span>" : "") +
-      "<span><i class='sw' style='background:var(--s-idx)'></i>" + esc(idxName) + " " + sgn1(lastIdx) + "</span></div>";
+      (hasMine ? "<span><i class='sw' style='background:var(--s-mine)'></i>Your portfolio</span>" : "") +
+      "<span><i class='sw' style='background:var(--s-idx)'></i>" + esc(idxName) + "</span></div>";
     var cap = "<div class='cap'><b>" + shortDate(H.dates[sel]) + ":</b> " +
-      (sel === 0 ? "starting point" : (hasMine ? "You " + sgn(H.mine[sel]) + " · " : "") + esc(idxName) + " " + sgn(H.index[sel]) +
-      " <span style='color:var(--muted)'>since " + shortDate(H.dates[0]) + "</span>") + "</div>";
+      (hasMine ? "You " + sgn(H.mine[sel]) + " · " : "") + esc(idxName) + " " + sgn(H.index[sel]) + "</div>";
 
     var life = "";
     var L = H.lifetime;
@@ -302,9 +300,9 @@
         "<div class='note'>" + (Math.abs(diff) < 0.05 ? "Level with the index." : (diff > 0 ? "Ahead of" : "Behind") + " the index by " + Math.abs(diff).toFixed(1) + " points.") +
         " The index line assumes the same money went into " + esc(idxName) + " on each day you bought, so both count only from your purchases.</div></div>";
     }
-    var note = "<div class='note'>" + (hasMine ? "Each purchase counts from the day you bought it, starting at the price you paid. " : "Nothing bought yet. ") +
+    var note = "<div class='note'>" + (hasMine ? "Each day's change counts only stocks bought by then; on its buy day a purchase moves from the price you paid. " : "Nothing bought yet. ") +
       (H.partial ? "Some holdings had no price history. " : "") + "Tap a day for its numbers. Source: " + esc(H.source || "") + ".</div>";
-    box.innerHTML = "<div class='lbl'>Last " + (n - 1) + (current === "crypto" ? " days" : " trading days") + " · cumulative</div>" +
+    box.innerHTML = "<div class='lbl'>Daily change · last " + n + (current === "crypto" ? " days" : " trading days") + "</div>" +
       legend + svg + cap + note + life;
   }
   window.pickDay = function (i) { histSel = i; renderHistory(all[current] || {}); };

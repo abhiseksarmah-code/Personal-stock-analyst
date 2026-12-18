@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-05T16:30:00+04:00",
- "summary": "Paused: Bitcoin crashed to ~$43k on AI/quantum cryptography fears. Wait for clarity before buying.",
+ "updated": "2026-12-19T00:10:00+04:00",
+ "summary": "Bought: Bitcoin $51, Solana $19 on 18 Dec at market. Hyperliquid not bought ($2 left after the $8 reserve).",
  "docUrl": "https://claude.ai/artifact/FaMTjEH1cHfruhG6oSfXLN",
  "currencySymbol": "$",
  "fractional": true,
@@ -20,14 +20,15 @@
   "dayDrop": 0.1,
   "marketDayDrop": 0.1,
   "marketFromHigh": 0.6,
-  "maxWeight": 0.5,
+  "maxWeight": 0.65,
   "firstLot": 0.5,
   "nextLot": 0.25,
   "chaseBand": 0.1,
   "ceiling": 0.15,
   "deadlineDays": 2,
   "reservePct": 0.1,
-  "minBuy": 4
+  "minBuy": 4,
+  "trimAt": 0.8
  },
  "tranches": [
   {
@@ -55,14 +56,21 @@
    "google": "",
    "cap": "Anchor",
    "entry": 60000,
-   "plannedShares": 0.000467,
-   "boughtShares": 0,
-   "avgCost": null,
-   "analystTag": "Wait",
+   "plannedShares": 0.001116,
+   "boughtShares": 0.001116,
+   "avgCost": 45698,
+   "analystTag": null,
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "Paused 5 Dec: unclear whether the AI cryptography findings affect elliptic-curve signatures",
-   "targetWeight": 0.35
+   "note": "Bought $51 at market (~$45,698) on 18 Dec. No add-ons while the AI-cryptography question is open",
+   "targetWeight": 0.6375,
+   "lots": [
+    {
+     "date": "2026-12-18",
+     "shares": 0.001116,
+     "price": 45698
+    }
+   ]
   },
   {
    "name": "Solana",
@@ -72,14 +80,21 @@
    "google": "",
    "cap": "High upside",
    "entry": 72,
-   "plannedShares": 0.3333,
-   "boughtShares": 0,
-   "avgCost": null,
-   "analystTag": "Wait",
+   "plannedShares": 0.3303,
+   "boughtShares": 0.3303,
+   "avgCost": 57.53,
+   "analystTag": null,
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "Paused 5 Dec: unclear whether the AI cryptography findings affect elliptic-curve signatures",
-   "targetWeight": 0.3
+   "note": "Bought $19 at market (~$57.53) on 18 Dec. No add-ons while the AI-cryptography question is open",
+   "targetWeight": 0.2375,
+   "lots": [
+    {
+     "date": "2026-12-18",
+     "shares": 0.3303,
+     "price": 57.53
+    }
+   ]
   },
   {
    "name": "Hyperliquid",
@@ -95,7 +110,7 @@
    "analystTag": "Wait",
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "Paused 5 Dec: unclear whether the AI cryptography findings affect elliptic-curve signatures",
+   "note": "Not bought. Only $2 left after the reserve; buy from new money once the cryptography question settles",
    "targetWeight": 0.25
   }
  ],

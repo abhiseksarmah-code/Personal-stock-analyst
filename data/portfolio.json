@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T09:00:00+04:00",
+  "updated": "2026-12-19T00:40:00+04:00",
   "summary": "19 Dec deep review: Navin, MCX, Acutaas halved (above analyst targets); Polycab raised to 10%, Airtel, BEL, M&M to 9%. Premier on watch after the solar sell-off. Tranche 3 opens 11 Jan.",
   "docUrl": "https://claude.ai/artifact/D15FMVE46EVX8ic73Qcp1p",
   "capital": 700000,
@@ -218,9 +218,9 @@
       "boughtShares": 85,
       "avgCost": 769.52,
       "analystTag": null,
-      "thesisOk": true,
+      "thesisOk": false,
       "nextBuyFrom": "",
-      "note": "Bought 55 @ ₹803 and 30 @ ₹708.15 (avg ₹769.52). 18 Dec: −12% intraday after the PM Surya Ghar portal paused sign-ups; JM Financial cut its target to ₹710, warning cell capacity may reach 90 GW by Jun 2027 vs 45–50 GW demand. Hold, no more buys; sell if Q3 results (late Jan) show cell margins or guidance cut",
+      "note": "Bought 55 @ ₹803 and 30 @ ₹708.15 (avg ₹769.52). On watch: no more buys, even on dips, until Q3 results (late Jan). 18 Dec −12% intraday after the PM Surya Ghar portal paused sign-ups; JM Financial cut its target to ₹710 on cell overcapacity (90 GW by Jun 2027 vs 45–50 GW demand). Sell if Q3 shows weaker cell margins or a guidance cut",
       "targetWeight": 0.0978,
       "lots": [
         {

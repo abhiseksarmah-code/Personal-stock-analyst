@@ -1,0 +1,61 @@
+name: Technical scan
+
+on:
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prices and technicals for every plan symbol
+        run: |
+          pip install -q yfinance >/dev/null 2>&1 || true
+          python3 - <<'PY'
+          import json, time, urllib.request, csv, io
+          UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+          def yf_hist(sym):
+              try:
+                  import yfinance as yf
+                  h = yf.Ticker(sym).history(period="1y", interval="1d", auto_adjust=False)
+                  if len(h) > 30:
+                      return [(d.strftime("%Y-%m-%d"), float(c)) for d, c in zip(h.index, h["Close"]) if c == c]
+              except Exception as e:
+                  print("   yfinance fail", sym, str(e)[:80])
+              return None
+          def stooq(sym):
+              try:
+                  u = "https://stooq.com/q/d/l/?s=%s&i=d" % sym
+                  t = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=30).read().decode()
+                  rows = list(csv.DictReader(io.StringIO(t)))[-260:]
+                  return [(r["Date"], float(r["Close"])) for r in rows if r.get("Close")]
+              except Exception as e:
+                  print("   stooq fail", sym, str(e)[:80]); return None
+          def rsi(c, n=14):
+              g = l = 0
+              for i in range(1, n + 1):
+                  d = c[i] - c[i - 1]; g += max(d, 0); l += max(-d, 0)
+              g /= n; l /= n
+              for i in range(n + 1, len(c)):
+                  d = c[i] - c[i - 1]; g = (g * (n - 1) + max(d, 0)) / n; l = (l * (n - 1) + max(-d, 0)) / n
+              return 100 - 100 / (1 + g / l) if l else 100
+          def show(name, h):
+              c = [x[1] for x in h]; p = c[-1]
+              ma = lambda n: sum(c[-n:]) / n if len(c) >= n else float("nan")
+              ret = lambda n: (p / c[-n - 1] - 1) * 100 if len(c) > n else float("nan")
+              print("%-14s %s close %-10.2f 50d %-10.2f 200d %-10.2f RSI %4.0f  52wH %-10.2f (%+.0f%%) 52wL %-9.2f 1m %+5.1f%% 3m %+5.1f%% 6m %+5.1f%%" % (
+                  name, h[-1][0], p, ma(50), ma(200), rsi(c), max(c), (p / max(c) - 1) * 100, min(c), ret(21), ret(63), ret(126)))
+          syms = []
+          for f, sfx in [("data/portfolio.json", ".NS"), ("data/portfolio_us.json", ""), ("data/portfolio_crypto.json", "")]:
+              d = json.load(open(f))
+              for h in d["holdings"]:
+                  syms.append((h["name"], h.get("yahoo") or h["symbol"] + sfx, h["symbol"]))
+          syms += [("Nifty 50", "^NSEI", ""), ("Nifty Midcap150", "NIFTYMIDCAP150.NS", ""), ("Nifty Smallcap250", "^CNXSC", ""), ("S&P 500", "^GSPC", ""), ("Nasdaq 100", "^NDX", ""), ("SOX", "^SOX", ""), ("VIX", "^VIX", ""), ("India VIX", "^INDIAVIX", ""), ("USDINR", "INR=X", ""), ("US 10y", "^TNX", ""), ("Brent", "BZ=F", ""), ("Gold", "GC=F", "")]
+          for name, y, s in syms:
+              h = yf_hist(y)
+              if not h and not y.endswith(".NS") and not y.startswith("^") and "-" not in y:
+                  h = stooq(s.lower() + ".us")
+              if h: show(name, h)
+              else: print("%-14s NO DATA (%s)" % (name, y))
+              time.sleep(1.2)
+          PY

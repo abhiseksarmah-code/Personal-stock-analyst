@@ -880,9 +880,41 @@ public final class Engine {
             }
         }
 
-        java.util.TreeMap<String, Double> index = jsonToMap(cache.optJSONObject("index"));
-        if (index.size() < 2) return null;
         boolean live = marketHours(m);
+        // The app's own daily record (index % and portfolio %), used if Yahoo's daily closes can't be reached.
+        JSONObject snaps = new JSONObject(sp.getString("snaps_" + m, "{}"));
+        if (live && market.has("changePct") && portfolio.has("dayPct") && !owned.isEmpty()) {
+            snaps.put(today, new JSONArray().put(market.getDouble("changePct")).put(portfolio.getDouble("dayPct")));
+            java.util.TreeMap<String, Double> order = jsonToMap(new JSONObject());
+            java.util.Iterator<String> it = snaps.keys();
+            while (it.hasNext()) order.put(it.next(), 0.0);
+            while (order.size() > 30) snaps.remove(order.pollFirstEntry().getKey());
+            sp.edit().putString("snaps_" + m, snaps.toString()).apply();
+        }
+
+        java.util.TreeMap<String, Double> index = jsonToMap(cache.optJSONObject("index"));
+        if (index.size() < 2) {
+            java.util.TreeMap<String, Double> order = new java.util.TreeMap<>();
+            java.util.Iterator<String> it = snaps.keys();
+            while (it.hasNext()) order.put(it.next(), 0.0);
+            if (order.size() < 2) return null;
+            java.util.List<String> sd = new java.util.ArrayList<>(order.keySet());
+            JSONArray dates = new JSONArray(), idx = new JSONArray(), mine = new JSONArray();
+            for (int k = Math.max(0, sd.size() - CHART_DAYS); k < sd.size(); k++) {
+                JSONArray v = snaps.getJSONArray(sd.get(k));
+                dates.put(sd.get(k));
+                idx.put(v.getDouble(0));
+                mine.put(v.getDouble(1));
+            }
+            JSONObject res = new JSONObject();
+            res.put("dates", dates);
+            res.put("index", idx);
+            res.put("mine", mine);
+            res.put("owned", owned.size());
+            res.put("partial", false);
+            res.put("source", "the app's own daily record (Yahoo daily closes unavailable)");
+            return res;
+        }
         if (market.has("price") && live) index.put(today, market.getDouble("price"));
         JSONObject syms = cache.optJSONObject("syms");
         java.util.List<java.util.TreeMap<String, Double>> series = new java.util.ArrayList<>();

@@ -108,8 +108,12 @@ public final class Engine {
 
     /** Daily closes (UTC date -> price) for the last few weeks, from CoinGecko. */
     static java.util.TreeMap<String, Double> dailyClosesCg(String id) throws Exception {
+        return dailyClosesCg(id, 20);
+    }
+
+    static java.util.TreeMap<String, Double> dailyClosesCg(String id, int days) throws Exception {
         JSONArray prices = new JSONObject(get("https://api.coingecko.com/api/v3/coins/" + URLEncoder.encode(id, "UTF-8")
-                + "/market_chart?vs_currency=usd&days=20&interval=daily")).getJSONArray("prices");
+                + "/market_chart?vs_currency=usd&days=" + days + "&interval=daily")).getJSONArray("prices");
         SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
         f.setTimeZone(TimeZone.getTimeZone("UTC"));
         java.util.TreeMap<String, Double> map = new java.util.TreeMap<>();
@@ -675,7 +679,7 @@ public final class Engine {
         JSONObject history = null;
         try {
             history = history(sp, m, out, market, portfolio, crypto ? mkCfg.optString("coingecko", "bitcoin")
-                    : mkCfg.optString("yahoo", us ? "^GSPC" : "^NSEI"), today);
+                    : mkCfg.optString("yahoo", us ? "^GSPC" : "^NSEI"), today, firstContribution(feed, today));
         } catch (Exception e) {
             // the chart is optional; never let it break the refresh
         }
@@ -711,11 +715,15 @@ public final class Engine {
         sp.edit().putString("signals_" + m, next.toString()).putString("state_" + m, state.toString()).apply();
     }
 
-    static final int HISTORY_DAYS = 14;
+    static final int CHART_DAYS = 7;
 
     /** Daily closes (date in the market's time zone -> close) for the last month, from Yahoo Finance. */
     static java.util.TreeMap<String, Double> dailyCloses(String symbol, String tz) throws Exception {
-        String path = "/v8/finance/chart/" + URLEncoder.encode(symbol, "UTF-8") + "?interval=1d&range=1mo";
+        return dailyCloses(symbol, tz, "1mo");
+    }
+
+    static java.util.TreeMap<String, Double> dailyCloses(String symbol, String tz, String range) throws Exception {
+        String path = "/v8/finance/chart/" + URLEncoder.encode(symbol, "UTF-8") + "?interval=1d&range=" + range;
         String body;
         try {
             body = get("https://query1.finance.yahoo.com" + path);
@@ -755,40 +763,84 @@ public final class Engine {
         return map;
     }
 
+    static String firstContribution(JSONObject feed, String fallback) {
+        JSONArray c = feed.optJSONArray("contributions");
+        String first = "";
+        for (int i = 0; c != null && i < c.length(); i++) {
+            String d = c.optJSONObject(i) == null ? "" : c.optJSONObject(i).optString("date", "");
+            if (!d.isEmpty() && (first.isEmpty() || d.compareTo(first) < 0)) first = d;
+        }
+        return first.isEmpty() ? fallback : first;
+    }
+
+    /** One purchase: the day it was registered, shares and price paid. */
+    static class Lot {
+        final String date;
+        final double shares, price;
+
+        Lot(String date, double shares, double price) {
+            this.date = date;
+            this.shares = shares;
+            this.price = price;
+        }
+    }
+
+    /** A holding's purchases from its "lots"; any shares without a dated lot count from the plan's start. */
+    static java.util.List<Lot> lots(JSONObject h, String fallbackDate) {
+        java.util.List<Lot> out = new java.util.ArrayList<>();
+        JSONArray a = h.optJSONArray("lots");
+        double counted = 0, countedCost = 0;
+        for (int i = 0; a != null && i < a.length(); i++) {
+            JSONObject l = a.optJSONObject(i);
+            if (l == null) continue;
+            double sh = l.optDouble("shares", 0), pr = l.optDouble("price", 0);
+            if (!(sh > 0) || !(pr > 0)) continue;
+            out.add(new Lot(l.optString("date", fallbackDate), sh, pr));
+            counted += sh;
+            countedCost += sh * pr;
+        }
+        double bought = h.optDouble("boughtShares", 0);
+        double avg = h.isNull("avgCost") ? 0 : h.optDouble("avgCost", 0);
+        if (bought - counted > 1e-6 && avg > 0) {
+            double rest = bought - counted;
+            double pr = (bought * avg - countedCost) / rest;
+            out.add(new Lot(fallbackDate, rest, pr > 0 ? pr : avg));
+        }
+        return out;
+    }
+
     /**
-     * Day-over-day % change of the index and of the holdings you own now (current share counts),
-     * for the last 14 trading days. Daily closes come from Yahoo (re-fetched at most every 2 hours,
-     * a few KB per stock); today's point uses the live prices. If Yahoo is unreachable, falls back
-     * to the daily changes the app has recorded itself.
+     * Line chart data for the last 7 trading days (cumulative %, both lines start at 0) and a lifetime
+     * comparison. Each purchase counts only from the day it was registered: on its first day it moves from
+     * the price paid to that day's close. Lifetime compares your gain with what the same money would have
+     * made in the index if each purchase had bought the index on the same day.
      */
     static JSONObject history(SharedPreferences sp, String m, JSONArray holdings, JSONObject market,
-                              JSONObject portfolio, String indexSymbol, String today) throws Exception {
+                              JSONObject portfolio, String indexSymbol, String today, String startDate) throws Exception {
         String tz = zone(m);
         boolean crypto = isCrypto(m);
 
-        // The app's own record, one point per day (used if Yahoo fails, and kept for the future).
-        JSONObject snaps = new JSONObject(sp.getString("snaps_" + m, "{}"));
-        if (market.has("changePct") && portfolio.has("dayPct") && marketHours(m)) {
-            snaps.put(today, new JSONArray().put(market.getDouble("changePct")).put(portfolio.getDouble("dayPct")));
-            java.util.TreeMap<String, Double> keys = jsonToMap(new JSONObject());
-            java.util.Iterator<String> it = snaps.keys();
-            while (it.hasNext()) keys.put(it.next(), 0.0);
-            while (keys.size() > 40) snaps.remove(keys.pollFirstEntry().getKey());
-            sp.edit().putString("snaps_" + m, snaps.toString()).apply();
-        }
-
-        // Owned holdings: Yahoo symbol, shares, live price.
         java.util.List<JSONObject> owned = new java.util.ArrayList<>();
+        java.util.List<java.util.List<Lot>> ownedLots = new java.util.ArrayList<>();
+        String first = today;
         StringBuilder key = new StringBuilder(indexSymbol);
         for (int i = 0; i < holdings.length(); i++) {
             JSONObject h = holdings.getJSONObject(i);
-            if (h.optDouble("boughtShares", 0) > 1e-6) {
-                owned.add(h);
-                key.append('|').append(histId(h, crypto));
-            }
+            if (h.optDouble("boughtShares", 0) <= 1e-6) continue;
+            java.util.List<Lot> ls = lots(h, startDate);
+            if (ls.isEmpty()) continue;
+            owned.add(h);
+            ownedLots.add(ls);
+            for (Lot l : ls) if (l.date.compareTo(first) < 0) first = l.date;
+            key.append('|').append(histId(h, crypto));
         }
+        long since = Math.max(0, daysBetween(first, today));
+        final String range = since < 20 ? "1mo" : since < 80 ? "3mo" : since < 170 ? "6mo" : since < 350 ? "1y"
+                : since < 710 ? "2y" : since < 1800 ? "5y" : "10y";
+        final int cgDays = (int) Math.max(20, Math.min(3650, since + 10));
+        key.append('#').append(crypto ? String.valueOf(cgDays / 30) : range);
 
-        JSONObject cache = new JSONObject(sp.getString("hist_" + m, "{}"));
+        JSONObject cache = new JSONObject(sp.getString("hist2_" + m, "{}"));
         long now = System.currentTimeMillis();
         boolean stale = !key.toString().equals(cache.optString("key")) || now - cache.optLong("fetchedAt", 0) > 2 * HOUR;
         if (stale) {
@@ -797,7 +849,7 @@ public final class Engine {
                 fresh.put("key", key.toString());
                 fresh.put("fetchedAt", now);
                 Future<java.util.TreeMap<String, Double>> idxF = NET.submit(() ->
-                        crypto ? dailyClosesCg(indexSymbol) : dailyCloses(indexSymbol, tz));
+                        crypto ? dailyClosesCg(indexSymbol, cgDays) : dailyCloses(indexSymbol, tz, range));
                 java.util.Map<String, Future<java.util.TreeMap<String, Double>>> futs = new java.util.LinkedHashMap<>();
                 for (JSONObject h : owned) {
                     final String y = histId(h, crypto);
@@ -817,89 +869,117 @@ public final class Engine {
                     try {
                         syms.put(e.getKey(), mapToJson(e.getValue().get(40, TimeUnit.SECONDS)));
                     } catch (Exception ignored) {
-                        // that stock's line is left out of the chart
+                        // that stock is left out of the chart
                     }
                 }
                 fresh.put("syms", syms);
                 cache = fresh;
-                sp.edit().putString("hist_" + m, cache.toString()).apply();
+                sp.edit().putString("hist2_" + m, cache.toString()).apply();
             } catch (Exception e) {
                 // keep the old cache, if any
             }
         }
 
-        JSONObject res = new JSONObject();
-        JSONArray dates = new JSONArray(), idx = new JSONArray(), mine = new JSONArray();
         java.util.TreeMap<String, Double> index = jsonToMap(cache.optJSONObject("index"));
-        if (index.size() >= 2) {
-            if (market.has("price") && marketHours(m)) index.put(today, market.getDouble("price"));
-            JSONObject syms = cache.optJSONObject("syms");
-            java.util.List<java.util.TreeMap<String, Double>> series = new java.util.ArrayList<>();
-            java.util.List<Double> shares = new java.util.ArrayList<>();
-            boolean partial = false;
-            for (JSONObject h : owned) {
-                JSONObject one = syms == null ? null : syms.optJSONObject(histId(h, crypto));
-                if (one == null) {
-                    partial = true;
-                    continue;
-                }
-                java.util.TreeMap<String, Double> map = jsonToMap(one);
-                if (h.has("price") && marketHours(m)) map.put(today, h.getDouble("price"));
+        if (index.size() < 2) return null;
+        boolean live = marketHours(m);
+        if (market.has("price") && live) index.put(today, market.getDouble("price"));
+        JSONObject syms = cache.optJSONObject("syms");
+        java.util.List<java.util.TreeMap<String, Double>> series = new java.util.ArrayList<>();
+        boolean partial = false;
+        for (JSONObject h : owned) {
+            java.util.TreeMap<String, Double> map = jsonToMap(syms == null ? null : syms.optJSONObject(histId(h, crypto)));
+            if (h.has("price") && live) map.put(today, h.getDouble("price"));
+            if (map.isEmpty()) {
+                partial = true;
+                series.add(null);
+            } else {
                 series.add(map);
-                shares.add(h.optDouble("boughtShares", 0));
             }
-            java.util.List<String> days = new java.util.ArrayList<>(index.keySet());
-            int from = Math.max(1, days.size() - HISTORY_DAYS);
-            double idxTotal = 1, mineTotal = 1;
-            for (int d = from; d < days.size(); d++) {
-                String day = days.get(d), prevDay = days.get(d - 1);
-                double ip = (index.get(day) / index.get(prevDay) - 1) * 100;
-                dates.put(day);
-                idx.put(ip);
-                idxTotal *= 1 + ip / 100;
-                double v = 0, pv = 0;
-                for (int k = 0; k < series.size(); k++) {
-                    java.util.Map.Entry<String, Double> c = series.get(k).floorEntry(day);
-                    java.util.Map.Entry<String, Double> p = series.get(k).floorEntry(prevDay);
-                    if (c == null || p == null) continue;
-                    v += shares.get(k) * c.getValue();
-                    pv += shares.get(k) * p.getValue();
-                }
-                if (pv > 0) {
-                    double mp = (v / pv - 1) * 100;
-                    mine.put(mp);
-                    mineTotal *= 1 + mp / 100;
-                } else {
-                    mine.put(JSONObject.NULL);
-                }
-            }
-            res.put("source", crypto ? "CoinGecko daily prices" : "Yahoo Finance daily closes");
-            res.put("partial", partial);
-            res.put("idxTotal", (idxTotal - 1) * 100);
-            if (!series.isEmpty()) res.put("mineTotal", (mineTotal - 1) * 100);
-        } else {
-            java.util.TreeMap<String, Double> order = new java.util.TreeMap<>();
-            java.util.Iterator<String> it = snaps.keys();
-            while (it.hasNext()) order.put(it.next(), 0.0);
-            java.util.List<String> days = new java.util.ArrayList<>(order.keySet());
-            double idxTotal = 1, mineTotal = 1;
-            for (int d = Math.max(0, days.size() - HISTORY_DAYS); d < days.size(); d++) {
-                JSONArray p = snaps.getJSONArray(days.get(d));
-                dates.put(days.get(d));
-                idx.put(p.getDouble(0));
-                mine.put(p.getDouble(1));
-                idxTotal *= 1 + p.getDouble(0) / 100;
-                mineTotal *= 1 + p.getDouble(1) / 100;
-            }
-            if (dates.length() == 0) return null;
-            res.put("source", "the app's own daily record (Yahoo unavailable)");
-            res.put("idxTotal", (idxTotal - 1) * 100);
-            res.put("mineTotal", (mineTotal - 1) * 100);
         }
+
+        // Last 7 trading days, cumulative from the day before.
+        java.util.List<String> days = new java.util.ArrayList<>(index.keySet());
+        int n = days.size();
+        int base = Math.max(0, n - 1 - CHART_DAYS);
+        double b0 = index.get(days.get(base));
+        JSONArray dates = new JSONArray(), idx = new JSONArray(), mine = new JSONArray();
+        dates.put(days.get(base));
+        idx.put(0);
+        mine.put(JSONObject.NULL);
+        double cum = 1;
+        boolean started = false;
+        for (int k = base + 1; k < n; k++) {
+            String d = days.get(k), dp = days.get(k - 1);
+            dates.put(d);
+            idx.put((index.get(d) / b0 - 1) * 100);
+            double num = 0, den = 0;
+            for (int j = 0; j < owned.size(); j++) {
+                java.util.TreeMap<String, Double> map = series.get(j);
+                if (map == null) continue;
+                java.util.Map.Entry<String, Double> ce = map.floorEntry(d), pe = map.floorEntry(dp);
+                for (Lot l : ownedLots.get(j)) {
+                    if (l.date.compareTo(dp) <= 0) {
+                        if (ce == null || pe == null) continue;
+                        num += l.shares * (ce.getValue() - pe.getValue());
+                        den += l.shares * pe.getValue();
+                    } else if (l.date.compareTo(d) <= 0) {
+                        if (ce == null) continue;
+                        num += l.shares * (ce.getValue() - l.price);
+                        den += l.shares * l.price;
+                    }
+                }
+            }
+            if (den > 0) {
+                if (!started) {
+                    started = true;
+                    mine.put(k - 1 - base, 0);
+                }
+                cum *= 1 + num / den;
+            }
+            if (started) mine.put((cum - 1) * 100);
+            else mine.put(JSONObject.NULL);
+        }
+
+        JSONObject res = new JSONObject();
         res.put("dates", dates);
         res.put("index", idx);
         res.put("mine", mine);
         res.put("owned", owned.size());
+        res.put("partial", partial);
+        res.put("source", crypto ? "CoinGecko daily prices" : "Yahoo Finance daily closes");
+
+        // Lifetime: since the first purchase, against the index bought on the same days with the same money.
+        double idxNow = market.has("price") ? market.getDouble("price") : index.lastEntry().getValue();
+        double cost = 0, val = 0, idxVal = 0;
+        for (int j = 0; j < owned.size(); j++) {
+            JSONObject h = owned.get(j);
+            double price = h.has("price") ? h.getDouble("price")
+                    : series.get(j) != null ? series.get(j).lastEntry().getValue() : Double.NaN;
+            if (Double.isNaN(price)) {
+                partial = true;
+                continue;
+            }
+            for (Lot l : ownedLots.get(j)) {
+                java.util.Map.Entry<String, Double> e = index.floorEntry(l.date);
+                if (e == null) e = index.ceilingEntry(l.date);
+                if (e == null) continue;
+                cost += l.shares * l.price;
+                val += l.shares * price;
+                idxVal += l.shares * l.price * idxNow / e.getValue();
+            }
+        }
+        if (cost > 0) {
+            JSONObject life = new JSONObject();
+            life.put("since", first);
+            life.put("cost", cost);
+            life.put("minePct", (val / cost - 1) * 100);
+            life.put("idxPct", (idxVal / cost - 1) * 100);
+            life.put("mineGain", val - cost);
+            life.put("idxGain", idxVal - cost);
+            res.put("lifetime", life);
+        }
+        res.put("partial", partial);
         return res;
     }
 

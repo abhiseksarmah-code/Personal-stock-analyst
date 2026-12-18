@@ -67,7 +67,14 @@
    "nextBuyFrom": "",
    "note": "$137.77 on 17 Dec (+11.75%), 6% above cost, after Lutnick's Senate testimony was read as less damaging than feared; the probes continue. Plan full at 5 shares: Hold. EPS forecast not rechecked today",
    "targetWeight": 0.06,
-   "group": "AI chips"
+   "group": "AI chips",
+   "lots": [
+    {
+     "date": "2026-12-08",
+     "shares": 5,
+     "price": 130
+    }
+   ]
   },
   {
    "name": "Broadcom",
@@ -103,7 +110,14 @@
    "nextBuyFrom": "",
    "note": "$357.11 on 17 Dec (+7.1%), 5.3% above cost; filed plans for a $22.6B Texas plant. 13.1% of the plan, inside the 12-15% band: Hold, no more TSMC buys",
    "targetWeight": 0.11,
-   "group": "AI chips"
+   "group": "AI chips",
+   "lots": [
+    {
+     "date": "2026-12-08",
+     "shares": 4,
+     "price": 339
+    }
+   ]
   },
   {
    "name": "Credo Technology",
@@ -121,7 +135,19 @@
    "nextBuyFrom": "",
    "note": "About $107.14 on 17 Dec (+15.7%, close not verified), 6% above cost, with the chip rally. 8.9% of the plan vs a 4% target: Hold, no more buys",
    "targetWeight": 0.04,
-   "group": "AI chips"
+   "group": "AI chips",
+   "lots": [
+    {
+     "date": "2026-11-27",
+     "shares": 4,
+     "price": 105
+    },
+    {
+     "date": "2026-12-08",
+     "shares": 5,
+     "price": 98
+    }
+   ]
   },
   {
    "name": "MercadoLibre",
@@ -138,7 +164,14 @@
    "thesisOk": true,
    "nextBuyFrom": "",
    "note": "Brazil's 5% platform levy became law on 15 Dec and starts 1 Apr 2027; Itau thinks MercadoLibre gets the reduced 1.25% rate. Entry stays $1,380, about $1,300 if it does not. About $1,450 (close not verified): Hold, buy more (about $291) only at or below $1,407.60",
-   "targetWeight": 0.11
+   "targetWeight": 0.11,
+   "lots": [
+    {
+     "date": "2026-12-09",
+     "shares": 0.4345,
+     "price": 1450
+    }
+   ]
   },
   {
    "name": "Nu Holdings",
@@ -155,7 +188,14 @@
    "thesisOk": true,
    "nextBuyFrom": "",
    "note": "$12.64 on 17 Dec (+2.6%), 3.4% above cost. Brazil raises its bank profit tax from 20% to 25% in April; whether that covers Nu is not verified yet. Hold",
-   "targetWeight": 0.09
+   "targetWeight": 0.09,
+   "lots": [
+    {
+     "date": "2026-12-03",
+     "shares": 79,
+     "price": 12.23
+    }
+   ]
   },
   {
    "name": "Uber",
@@ -172,7 +212,14 @@
    "thesisOk": true,
    "nextBuyFrom": "",
    "note": "$58.69 late on 17 Dec (close not verified), 10.7% below cost; next-year EPS forecast steady at $4.39, robotaxi fears unchanged. Buy more: 2 shares, limit $58.70",
-   "targetWeight": 0.09
+   "targetWeight": 0.09,
+   "lots": [
+    {
+     "date": "2026-11-30",
+     "shares": 14,
+     "price": 65.7
+    }
+   ]
   },
   {
    "name": "Meta Platforms",

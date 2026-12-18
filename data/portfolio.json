@@ -65,7 +65,14 @@
       "thesisOk": true,
       "nextBuyFrom": "",
       "note": "Bought 26 @ ₹2,050 on 2 Dec (full position). Telecom duopoly with pricing power",
-      "targetWeight": 0.0761
+      "targetWeight": 0.0761,
+      "lots": [
+        {
+          "date": "2026-12-02",
+          "shares": 26,
+          "price": 2050
+        }
+      ]
     },
     {
       "name": "Bharat Electronics",
@@ -95,7 +102,14 @@
       "thesisOk": true,
       "nextBuyFrom": "",
       "note": "Bought 16 @ ₹3,470 on 27 Nov (full position). SUVs, tractors and EVs at ~22x earnings",
-      "targetWeight": 0.0793
+      "targetWeight": 0.0793,
+      "lots": [
+        {
+          "date": "2026-11-27",
+          "shares": 16,
+          "price": 3470
+        }
+      ]
     },
     {
       "name": "Eternal",
@@ -111,7 +125,14 @@
       "nextBuyFrom": "2026-12-07",
       "note": "Blinkit quick commerce; most speculative holding. Tranche 2 from 7 Dec",
       "yahooAlt": "ZOMATO.NS",
-      "targetWeight": 0.0485
+      "targetWeight": 0.0485,
+      "lots": [
+        {
+          "date": "2026-11-26",
+          "shares": 38,
+          "price": 363.3
+        }
+      ]
     },
     {
       "name": "Polycab India",
@@ -126,7 +147,14 @@
       "thesisOk": true,
       "nextBuyFrom": "",
       "note": "Bought 7 @ ₹7,300 on 7 Dec (full position). No. 1 in wires and cables",
-      "targetWeight": 0.073
+      "targetWeight": 0.073,
+      "lots": [
+        {
+          "date": "2026-12-07",
+          "shares": 7,
+          "price": 7300
+        }
+      ]
     },
     {
       "name": "MCX",
@@ -171,7 +199,14 @@
       "thesisOk": true,
       "nextBuyFrom": "",
       "note": "Bought 42 @ ₹1,050 on 1 Dec (full position). Premium hospitals; rich at ~74x",
-      "targetWeight": 0.063
+      "targetWeight": 0.063,
+      "lots": [
+        {
+          "date": "2026-12-01",
+          "shares": 42,
+          "price": 1050
+        }
+      ]
     },
     {
       "name": "Premier Energies",
@@ -186,7 +221,19 @@
       "thesisOk": true,
       "nextBuyFrom": "",
       "note": "Solar cells; ROE 41% at ~21x",
-      "targetWeight": 0.0978
+      "targetWeight": 0.0978,
+      "lots": [
+        {
+          "date": "2026-11-26",
+          "shares": 55,
+          "price": 803
+        },
+        {
+          "date": "2026-12-18",
+          "shares": 30,
+          "price": 708.15
+        }
+      ]
     },
     {
       "name": "Pricol",
@@ -201,7 +248,14 @@
       "thesisOk": true,
       "nextBuyFrom": "",
       "note": "Electronics arm to demerge as Pricol Autotech (~Apr 2027); promoters selling that stake to Warburg Pincus. Re-check when the open-offer price is out",
-      "targetWeight": 0.0636
+      "targetWeight": 0.0636,
+      "lots": [
+        {
+          "date": "2026-11-26",
+          "shares": 73,
+          "price": 597
+        }
+      ]
     },
     {
       "name": "Transformers & Rectifiers",
@@ -216,7 +270,14 @@
       "thesisOk": true,
       "nextBuyFrom": "",
       "note": "Bought 156 @ ₹285 on 15 Dec (full position). Power transformers; profit more than doubled",
-      "targetWeight": 0.0635
+      "targetWeight": 0.0635,
+      "lots": [
+        {
+          "date": "2026-12-15",
+          "shares": 156,
+          "price": 285
+        }
+      ]
     },
     {
       "name": "Acutaas Chemicals",
@@ -247,7 +308,14 @@
       "thesisOk": true,
       "nextBuyFrom": "",
       "note": "Bought 25 @ ₹1,400 on 4 Dec (full position). Depository near-duopoly",
-      "targetWeight": 0.05
+      "targetWeight": 0.05,
+      "lots": [
+        {
+          "date": "2026-12-04",
+          "shares": 25,
+          "price": 1400
+        }
+      ]
     }
   ],
   "contributions": [

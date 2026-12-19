@@ -78,3 +78,33 @@ jobs:
                       print("FUND", h["name"], "| ERROR", str(e)[:100])
                   time.sleep(1.5)
           PY
+      - name: Growth estimates
+        run: |
+          python3 - <<'PY'
+          import json, time
+          import yfinance as yf
+          for f, sfx in [("data/portfolio.json", ".NS"), ("data/portfolio_us.json", "")]:
+              d = json.load(open(f))
+              for h in d["holdings"]:
+                  y = h.get("yahoo") or h["symbol"] + sfx
+                  out = {}
+                  try:
+                      t = yf.Ticker(y)
+                      try:
+                          g = t.growth_estimates
+                          if g is not None and len(g):
+                              col = g.columns[0]
+                              out["ge"] = {str(k): (None if v != v else round(float(v), 4)) for k, v in g[col].items()}
+                      except Exception as e:
+                          out["ge_err"] = str(e)[:60]
+                      try:
+                          ee = t.earnings_estimate
+                          if ee is not None and len(ee):
+                              out["ee"] = {str(k): {c: (None if ee.loc[k, c] != ee.loc[k, c] else round(float(ee.loc[k, c]), 3)) for c in ["avg", "yearAgoEps", "growth"] if c in ee.columns} for k in ee.index}
+                      except Exception as e:
+                          out["ee_err"] = str(e)[:60]
+                  except Exception as e:
+                      out["err"] = str(e)[:80]
+                  print("GROW", h["symbol"], json.dumps(out))
+                  time.sleep(1.2)
+          PY

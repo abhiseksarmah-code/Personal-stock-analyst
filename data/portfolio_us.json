@@ -1,7 +1,7 @@
 {
  "id": "us",
- "updated": "2026-12-19T09:00:00+04:00",
- "summary": "S&P +3.19% to 7,196.60, 8.3% below its high, led by chips. Alphabet jumped 5.2% out of its buy range: now Wait, do not chase above $275.40. Eli Lilly stays Buy (about $408, limit $1,363.74) and Uber Buy more (2 shares, limit $58.70). MercadoLibre: Brazil's platform levy is now law; Entry stays $1,380. Half-tranche days 22-23 Dec.",
+ "updated": "2026-12-19T07:32:11+04:00",
+ "summary": "S&P +1.46% to 7,301.33, +3.3% on the week and 6.9% below its high. No new signals, no Entry changes. Eli Lilly stays Buy (about $408, limit $1,363.74). Uber is Hold: buy-more paused until Q4 results, cancel any open $58.70 order. Half-tranche days 22-23 Dec: Alphabet at or below $297, Amazon only at or below $264.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
  "fractional": true,
@@ -65,7 +65,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 5 @ $130. 19 Dec: ~$140, 8x next-year earnings, analyst average $232 (+66%); 10-Q filed 9 Dec with revenue +103%. Leadership/legal overhang remains. Hold",
+   "note": "$141.22 on 18 Dec (+2.5%), 8.6% above cost. US blacklisted Megaspeed's Indonesian unit; indictment of a former Megaspeed executive expected, Huang not charged. Thesis intact, plan full at 5 shares: Hold",
    "targetWeight": 0.06,
    "group": "AI chips",
    "lots": [
@@ -90,7 +90,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$389.05 on 17 Dec (+7.9%), 27.6% above Entry and past the $350.75 ceiling; Wells Fargo top chip pick for 2027. Wait for $311.10, no chasing; EPS revisions still to be checked",
+   "note": "$391.05 on 18 Dec (+0.5%), 28% above Entry and past the $350.75 ceiling. Wait for $311.10, no half tranche at this price; no newer EPS forecast found",
    "targetWeight": 0.082,
    "group": "AI chips"
   },
@@ -108,7 +108,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$357.11 on 17 Dec (+7.1%), 5.3% above cost; filed plans for a $22.6B Texas plant. 13.1% of the plan, inside the 12-15% band: Hold, no more TSMC buys",
+   "note": "About $356 on 18 Dec, 5% above cost. 13.1% of the plan, inside the 12-15% band: Hold, no more TSMC buys",
    "targetWeight": 0.11,
    "group": "AI chips",
    "lots": [
@@ -133,7 +133,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Bought 9 (avg $101.11). 19 Dec: ~$102, 10x forward earnings, analyst average $197; margins easing. Already above its 4% plan share: Hold, no adds",
+   "note": "$102.41 on 18 Dec (-4.4%) on Micron's cautious guidance after a 27% two-day rally; 1.3% above cost. 8.5% of the plan vs a 4% target: Hold, no adds",
    "targetWeight": 0.04,
    "group": "AI chips",
    "lots": [
@@ -163,7 +163,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Brazil's 5% platform levy became law on 15 Dec and starts 1 Apr 2027; Itau thinks MercadoLibre gets the reduced 1.25% rate. Entry stays $1,380, about $1,300 if it does not. About $1,450 (close not verified): Hold, buy more (about $291) only at or below $1,407.60",
+   "note": "About $1,456 on 18 Dec, 0.4% above cost. Brazil's 5% platform levy starts 1 Apr 2027; Entry stays $1,380, about $1,300 if the reduced 1.25% rate is denied. Hold, buy more (about $291) only at or below $1,407.60",
    "targetWeight": 0.11,
    "lots": [
     {
@@ -187,7 +187,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$12.64 on 17 Dec (+2.6%), 3.4% above cost. Brazil raises its bank profit tax from 20% to 25% in April; whether that covers Nu is not verified yet. Hold",
+   "note": "About $12.78 on 18 Dec, 4.5% above cost. Brazil's 25% bank tax covers banks only, so it touches Nu only where business moves into its new bank. Thesis intact: Hold",
    "targetWeight": 0.09,
    "lots": [
     {
@@ -211,7 +211,7 @@
    "analystTag": null,
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "Bought 14 @ $65.70. 19 Dec deep review: ~$59.90, 9% below cost. MoffettNathanson (8 Dec) and Wells Fargo (11 Dec) downgraded on Waymo/Tesla robotaxi share gains; bookings still +20%. No more buys until Q4 results (early Feb) show US mobility holding; Hold",
+   "note": "About $60 on 18 Dec, 9% below cost; won exclusive delivery for Darden's restaurants. Robotaxi doubts remain: no more buys until Q4 results (early Feb) show US mobility holding. Hold; cancel any open $58.70 order",
    "targetWeight": 0.09,
    "lots": [
     {
@@ -235,7 +235,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $706 on 17 Dec (close not verified), 18% above Entry and past the $687.70 ceiling; business version of its Muse AI planned for 2027. Wait for $609.96",
+   "note": "About $714 on 18 Dec, 19% above Entry and past the $687.70 ceiling. Wait for $609.96, no half tranche at this price",
    "targetWeight": 0.11
   },
   {
@@ -252,7 +252,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$279.92 on 17 Dec (+5.2%), 3.7% above Entry and out of its buy range. Wait: a $275.40 limit order can stay; half tranche (about $406) 22-23 Dec if at or below $297",
+   "note": "About $283 on 18 Dec, 4.8% above Entry. Wait: a $275.40 limit order can stay; half tranche (about $406) 22-23 Dec if at or below $297",
    "targetWeight": 0.1
   },
   {
@@ -269,7 +269,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$259.43 on 17 Dec (+3.7%), 8.1% above Entry; New York City's council passed the delivery bill 41-8, mayor expected to sign. Wait for $244.80; half tranche (about $245) 22-23 Dec if at or below $264",
+   "note": "About $265 on 18 Dec, 10-11% above Entry. Wait for $244.80; half tranche (about $245) 22-23 Dec only if it slips to $264 or less",
    "targetWeight": 0.06
   },
   {
@@ -286,7 +286,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $1,326 on 17 Dec (close not verified), 0.8% below Entry; EU approval of its Foundayo pill now reported as granted. Buy about $408 (0.30 shares), limit $1,363.74",
+   "note": "About $1,314 on 18 Dec, 1.7% below Entry. FDA approved Novo's rival Glemway at $299 a month vs $449 for Zepbound, but it lost to Zepbound head to head; thesis intact. Buy about $408 (0.31 shares), limit $1,363.74",
    "targetWeight": 0.05
   }
  ],

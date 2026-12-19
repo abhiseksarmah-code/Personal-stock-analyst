@@ -69,6 +69,10 @@
   .card svg text { fill: var(--muted); font-size: 10px; }
   .card .grid { stroke: var(--line); stroke-width: 1; }
   .mkts { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card .hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .eye { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: transparent;
+    color: var(--muted); font: inherit; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap; flex: none; }
+  .card .eye svg { flex: none; width: 16px; height: 16px; margin: 0; display: inline-block; }
   .chips { display: flex; gap: 6px; margin-top: 8px; }
   .chip { border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 13px;
     font-weight: 600; padding: 4px 12px; border-radius: 999px; }
@@ -411,11 +415,20 @@
   window.pickDay = function (i) { histSel = i; renderHistory(all[current] || {}); };
 
   var MK = { india: "India", us: "US", crypto: "Crypto" };
+  var priv = false;
+  try { priv = localStorage.getItem("privacy") === "1"; } catch (e) {}
+  var MASK = "••••••";
+  window.togglePriv = function () {
+    priv = !priv;
+    try { localStorage.setItem("privacy", priv ? "1" : "0"); } catch (e) {}
+    renderOverview();
+  };
   function inr(n) {
     if (n == null || isNaN(n)) return "—";
+    if (priv) return "₹" + MASK;
     return "₹" + Number(Math.round(n)).toLocaleString("en-IN");
   }
-  function inrS(n) { return (n >= 0 ? "+" : "−") + inr(Math.abs(n)); }
+  function inrS(n) { return priv ? "₹" + MASK : (n >= 0 ? "+" : "−") + inr(Math.abs(n)); }
   function usdInr() { return (all.india && all.india.usdinr) || 92; }
   function sessionOf(m) { try { return JSON.parse(Android.session(m)); } catch (e) { return null; } }
   function overviewNext() {
@@ -533,6 +546,7 @@
     var x = function (i) { return n === 1 ? L : L + i * (W - L - R) / (n - 1); };
     var y = function (v) { return T + (hi - v) / (hi - lo) * (B - T); };
     var short = function (v) {
+      if (priv) return "₹••";
       if (v >= 1e7) return "₹" + (v / 1e7).toFixed(2) + "Cr";
       if (v >= 1e5) return "₹" + (v / 1e5).toFixed(1) + "L";
       if (v >= 1000) return "₹" + Math.round(v / 1000) + "k";
@@ -603,13 +617,17 @@
 
     var rows = books.map(function (b) {
       var s = b.s, g = b.value - b.cost;
-      return "<div class='row'><span>" + MK[b.m] + "<small>" + (b.cost > 0 ? (b.m === "india" ? "" : money(s, b.value, 0) + " · ") +
+      return "<div class='row'><span>" + MK[b.m] + "<small>" + (b.cost > 0 ? (b.m === "india" ? "" : (priv ? "$" + MASK : money(s, b.value, 0)) + " · ") +
         "<span class='" + (g >= 0 ? "up" : "down") + "'>" + pct(g / b.cost * 100) + " (" + inrS(g * b.toInr) + ")</span>" : "nothing bought yet") +
         "</small></span><span><b>" + inr(b.value * b.toInr) + "</b><small>" + (nw > 0 ? Math.round(b.value * b.toInr / nw * 100) : 0) + "% of total</small></span></div>";
     }).join("");
     var fx = "<div class='meta'>US and crypto converted at ₹" + num(usdInr(), 2) + " per $" + (all.india && all.india.usdinr ? "" : " (approx.)") + "</div>";
 
-    var card1 = "<div class='card'><div class='lbl'>Net worth · invested holdings</div><div class='big'>" + inr(nw) + "</div>" +
+    var eye = "<button class='eye' onclick='togglePriv()' aria-pressed='" + priv + "'>" +
+      "<svg viewBox='0 0 24 24' width='16' height='16' aria-hidden='true'><path d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z' fill='none' stroke='currentColor' stroke-width='2'/>" +
+      "<circle cx='12' cy='12' r='3' fill='none' stroke='currentColor' stroke-width='2'/>" + (priv ? "<line x1='3' y1='3' x2='21' y2='21' stroke='currentColor' stroke-width='2'/>" : "") +
+      "</svg>" + (priv ? "Show amounts" : "Hide amounts") + "</button>";
+    var card1 = "<div class='card'><div class='hdr'><div class='lbl'>Net worth · invested holdings</div>" + eye + "</div><div class='big'>" + inr(nw) + "</div>" +
       "<div class='meta'><span class='" + (day >= 0 ? "up" : "down") + "'>" + pct(dayPct) + " today (" + inrS(day) + ")</span></div>" +
       "<div class='kpis'><div><div class='lbl'>Amount invested</div><b>" + inr(cost) + "</b><div class='meta'>what you paid</div></div>" +
       "<div><div class='lbl'>Total growth</div><b class='" + (gain >= 0 ? "up" : "down") + "'>" + pct(gainPct) + "</b><div class='meta'>" + inrS(gain) + "</div></div></div>" +
@@ -628,6 +646,7 @@
     var x = function (i) { return L + i * (W - L - R) / 5; };
     var yv = function (v) { return T + (hi - v) / (hi - lo) * (B - T); };
     var short = function (v) {
+      if (priv) return "₹••";
       if (v >= 1e7) return "₹" + (v / 1e7).toFixed(2) + "Cr";
       if (v >= 1e5) return "₹" + (v / 1e5).toFixed(v >= 1e6 ? 0 : 1) + "L";
       if (v >= 1000) return "₹" + Math.round(v / 1000) + "k";

@@ -521,8 +521,15 @@
     return out;
   }
 
-  function trendCard(books) {
+  function trendCard(books, liveVal, liveCost) {
     var S = worthSeries(books);
+    // End the line on the same live prices the totals above use, so every figure on this tab agrees.
+    if (S.dates.length && liveCost > 0) {
+      var t = new Date(), today = t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2);
+      var last = S.dates.length - 1;
+      if (S.dates[last] >= today) { S.inv[last] = liveCost; S.val[last] = liveVal; }
+      else { S.dates.push(today); S.inv.push(liveCost); S.val.push(liveVal); }
+    }
     var periods = [["1w", "1W", 7], ["1m", "1M", 31], ["1y", "1Y", 366], ["3y", "3Y", 1096], ["all", "All", 0]];
     var chips = "<div class='chips'>" + periods.map(function (p) {
       return "<button class='chip" + (p[0] === trendPeriod ? " on" : "") + "' onclick='setTrend(\"" + p[0] + "\")'>" + p[1] + "</button>";
@@ -581,14 +588,16 @@
     });
     sv += "</svg>";
     var g = V[sel] - I[sel], gp = I[sel] > 0 ? g / I[sel] * 100 : 0;
-    var g0 = V[0] - I[0], dg = (V[n - 1] - I[n - 1]) - g0;
+    // Growth over the period: from the period's start, or from zero if the period begins before your first buy.
+    var sinceFirst = !days || start === 0;
+    var g0 = sinceFirst ? 0 : V[0] - I[0], dg = (V[n - 1] - I[n - 1]) - g0;
+    var plabel = sinceFirst ? "Growth since your first buy" : "Growth over the last " + ({ "1w": "week", "1m": "month", "1y": "year", "3y": "3 years" })[trendPeriod];
     return "<div class='card'><div class='lbl'>Invested vs value</div>" + chips +
       "<div class='legend'><span><i class='sw' style='background:var(--s-mine)'></i>Value</span><span><i class='sw' style='background:var(--muted)'></i>Invested</span></div>" +
       sv + "<div class='cap'><b>" + fmtD(D[sel]) + ":</b> value " + inr(V[sel]) + " · invested " + inr(I[sel]) +
       " · <span class='" + (g >= 0 ? "up" : "down") + "'>" + pct(gp) + " (" + inrS(g) + ")</span></div>" +
-      (n > 1 ? "<div class='meta'>Growth over this period: <span class='" + (dg >= 0 ? "up" : "down") + "'>" + inrS(dg) + "</span>" +
-        (days && S.dates[0] > new Date(Date.now() - days * 86400000).toISOString().slice(0, 10) ? " (since your first buy)" : "") + "</div>" : "") +
-      "<div class='note'>Daily closes; each purchase counts from its buy date at the price you paid. US and crypto use today's ₹ rate throughout.</div></div>";
+      (n > 1 ? "<div class='meta'>" + plabel + ": <span class='" + (dg >= 0 ? "up" : "down") + "'>" + inrS(dg) + "</span></div>" : "") +
+      "<div class='note'>Daily closes, with today at live prices; each purchase counts from its buy date at the price you paid. US and crypto use today's ₹ rate throughout.</div></div>";
   }
   window.pickYear = function (i) { projSel = i; renderOverview(); };
 
@@ -628,7 +637,7 @@
       "<circle cx='12' cy='12' r='3' fill='none' stroke='currentColor' stroke-width='2'/>" + (priv ? "<line x1='3' y1='3' x2='21' y2='21' stroke='currentColor' stroke-width='2'/>" : "") +
       "</svg>" + (priv ? "Show amounts" : "Hide amounts") + "</button>";
     var card1 = "<div class='card'><div class='hdr'><div class='lbl'>Net worth · invested holdings</div>" + eye + "</div><div class='big'>" + inr(nw) + "</div>" +
-      "<div class='meta'><span class='" + (day >= 0 ? "up" : "down") + "'>" + pct(dayPct) + " today (" + inrS(day) + ")</span></div>" +
+      "<div class='meta'><span class='" + (day >= 0 ? "up" : "down") + "'>" + pct(dayPct) + " (" + inrS(day) + ")</span> latest session · India, US and crypto day moves</div>" +
       "<div class='kpis'><div><div class='lbl'>Amount invested</div><b>" + inr(cost) + "</b><div class='meta'>what you paid</div></div>" +
       "<div><div class='lbl'>Total growth</div><b class='" + (gain >= 0 ? "up" : "down") + "'>" + pct(gainPct) + "</b><div class='meta'>" + inrS(gain) + "</div></div></div>" +
       "<div style='margin-top:10px'>" + rows + "</div>" + fx + (partial ? "<div class='meta'>Some prices missing; tap Refresh.</div>" : "") + "</div>";
@@ -686,7 +695,7 @@
       "<div><div class='lbl'>5-year yearly growth</div><b>" + pct(cagr) + "</b><div class='meta'>conservative " + pct(cagrC) + "</div></div></div>" + tbl +
       "<div class='note'>Base case: year 1 moves each stock to its analyst average target; years 2–5 grow at 60% of next year's expected earnings growth, capped at 20% a year (crypto: an assumed 10%). Only what you have bought counts; uninvested cash and future monthly additions are left out. Conservative = half of both. A projection, not a forecast: markets can fall. Targets as of " +
       esc((all.india && all.india.planUpdated || "").slice(0, 10) || "the last review") + ".</div></div>";
-    ov.innerHTML = card1 + trendCard(books) + card2;
+    ov.innerHTML = card1 + trendCard(books, val, cost) + card2;
   }
 
   function renderAll() {

@@ -9,6 +9,8 @@ import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -20,6 +22,8 @@ public class MainActivity extends Activity {
     private boolean firstResume = true;
     private String startMarket = "";
     private boolean pendingInstall = false;
+    private ValueCallback<Uri[]> fileCallback;
+    private static final int PICK_FILE = 42;
     /** True while the app is on screen, so an update prompt can open straight away. */
     static volatile boolean visible = false;
 
@@ -33,6 +37,23 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         web.addJavascriptInterface(new Bridge(), "Android");
         web.setWebViewClient(new WebViewClient());
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                if (fileCallback != null) fileCallback.onReceiveValue(null);
+                fileCallback = callback;
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.setType("image/*");
+                try {
+                    startActivityForResult(Intent.createChooser(i, "Choose the QR code image"), PICK_FILE);
+                } catch (Exception e) {
+                    fileCallback = null;
+                    return false;
+                }
+                return true;
+            }
+        });
         setContentView(web);
         String m = getIntent() != null ? getIntent().getStringExtra("market") : null;
         if (m != null) startMarket = m;
@@ -43,6 +64,16 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 33
                 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == PICK_FILE && fileCallback != null) {
+            Uri u = (resultCode == RESULT_OK && data != null) ? data.getData() : null;
+            fileCallback.onReceiveValue(u != null ? new Uri[]{u} : null);
+            fileCallback = null;
         }
     }
 
@@ -143,6 +174,17 @@ public class MainActivity extends Activity {
         public void setTheme(String theme) {
             Updater.prefs(getApplicationContext()).edit().putString("theme", theme).apply();
             runOnUiThread(() -> applyTheme(theme));
+        }
+
+        /** The SOS QR image (a data URL), kept in the app's private storage on the phone. */
+        @JavascriptInterface
+        public void saveSosQr(String dataUrl) {
+            Updater.prefs(getApplicationContext()).edit().putString("sosQr", dataUrl == null ? "" : dataUrl).apply();
+        }
+
+        @JavascriptInterface
+        public String sosQr() {
+            return Updater.prefs(getApplicationContext()).getString("sosQr", "");
         }
 
         @JavascriptInterface

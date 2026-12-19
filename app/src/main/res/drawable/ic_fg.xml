@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- A rising line ending in a green dot. Kept inside the 66dp safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <!-- rising line chart -->
-    <path android:strokeColor="#FFFFFF" android:strokeWidth="5"
-        android:strokeLineCap="round" android:strokeLineJoin="round"
-        android:fillColor="#00000000"
-        android:pathData="M32,70 L46,56 L56,63 L76,40" />
-    <path android:fillColor="#FFFFFF"
-        android:pathData="M68,38 L80,36 L78,48 Z" />
+    <path android:strokeColor="#F2F1EC" android:strokeWidth="7.5"
+        android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"
+        android:pathData="M31,69 L46,55 L57,62 L74,42" />
+    <path android:fillColor="#4ADE80"
+        android:pathData="M74,42 m-7.5,0 a7.5,7.5 0 1,0 15,0 a7.5,7.5 0 1,0 -15,0" />
 </vector>

@@ -74,7 +74,10 @@
      "shares": 5,
      "price": 130
     }
-   ]
+   ],
+   "analystTarget": 231.21,
+   "epsGrowthNextYear": 0.7227,
+   "growth": 0.2
   },
   {
    "name": "Broadcom",
@@ -92,7 +95,10 @@
    "nextBuyFrom": "",
    "note": "$391.05 on 18 Dec, 28% above Entry and past the $350.75 ceiling; analyst average $502 (+28%). Fiscal 2027 EPS forecast about $20 vs $19.76 at Entry: no change. Plan cut to 7% so AI chips stay within 35% at today's prices. Wait for $311.10",
    "targetWeight": 0.07,
-   "group": "AI chips"
+   "group": "AI chips",
+   "analystTarget": 502.07,
+   "epsGrowthNextYear": 0.5535,
+   "growth": 0.2
   },
   {
    "name": "TSMC (ADR)",
@@ -117,7 +123,10 @@
      "shares": 4,
      "price": 339
     }
-   ]
+   ],
+   "analystTarget": 592.09,
+   "epsGrowthNextYear": 0.3382,
+   "growth": 0.2
   },
   {
    "name": "Credo Technology",
@@ -147,7 +156,10 @@
      "shares": 5,
      "price": 98
     }
-   ]
+   ],
+   "analystTarget": 197.01,
+   "epsGrowthNextYear": 0.5654,
+   "growth": 0.2
   },
   {
    "name": "MercadoLibre",
@@ -171,7 +183,10 @@
      "shares": 0.4345,
      "price": 1450
     }
-   ]
+   ],
+   "analystTarget": 2129.68,
+   "epsGrowthNextYear": 0.4354,
+   "growth": 0.2
   },
   {
    "name": "Nu Holdings",
@@ -195,7 +210,10 @@
      "shares": 79,
      "price": 12.23
     }
-   ]
+   ],
+   "analystTarget": 17.19,
+   "epsGrowthNextYear": 0.1995,
+   "growth": 0.1197
   },
   {
    "name": "Uber",
@@ -219,7 +237,10 @@
      "shares": 14,
      "price": 65.7
     }
-   ]
+   ],
+   "analystTarget": 95.31,
+   "epsGrowthNextYear": 0.3006,
+   "growth": 0.1804
   },
   {
    "name": "Meta Platforms",
@@ -236,7 +257,10 @@
    "thesisOk": true,
    "nextBuyFrom": "",
    "note": "$712.46 on 18 Dec, 19% above Entry, past the $687.70 ceiling, with only 18% to the $841 analyst average. Plan cut from 11% to 9%. Wait for $609.96, no half tranche at this price",
-   "targetWeight": 0.09
+   "targetWeight": 0.09,
+   "analystTarget": 841.31,
+   "epsGrowthNextYear": 0.2112,
+   "growth": 0.1267
   },
   {
    "name": "Alphabet",
@@ -253,7 +277,10 @@
    "thesisOk": true,
    "nextBuyFrom": "",
    "note": "$282.49 on 18 Dec, 4.6% above Entry; analyst average $391 (+39%, 55 analysts). Plan raised from 10% to 11.5%. A $275.40 limit can stay; on 22-23 Dec buy about $470 (1.66 shares) if at or below $297. That includes the unfilled first tranche, which the app's own figure leaves out",
-   "targetWeight": 0.115
+   "targetWeight": 0.115,
+   "analystTarget": 391.43,
+   "epsGrowthNextYear": 0.1965,
+   "growth": 0.1179
   },
   {
    "name": "Amazon",
@@ -270,7 +297,10 @@
    "thesisOk": true,
    "nextBuyFrom": "",
    "note": "About $265 on 18 Dec, 10-11% above Entry. Wait for $244.80; half tranche (about $245) 22-23 Dec only if it slips to $264 or less",
-   "targetWeight": 0.06
+   "targetWeight": 0.06,
+   "analystTarget": 327.2,
+   "epsGrowthNextYear": 0.1384,
+   "growth": 0.083
   },
   {
    "name": "Eli Lilly",
@@ -287,7 +317,10 @@
    "thesisOk": true,
    "nextBuyFrom": "",
    "note": "$1,315 on 18 Dec, 1.6% below Entry; analyst average $1,528 (+16%). FDA approved Novo's rival Glemway at $299 a month vs $449 for Zepbound; William Blair expects Zepbound to keep its lead. EPS forecast up slightly. Buy about $408 (0.31 shares), limit $1,363.74",
-   "targetWeight": 0.05
+   "targetWeight": 0.05,
+   "analystTarget": 1528.23,
+   "epsGrowthNextYear": 0.4346,
+   "growth": 0.2
   }
  ],
  "contributions": [
@@ -296,5 +329,6 @@
    "amount": 10892,
    "note": "Initial AED 40,000"
   }
- ]
+ ],
+ "projectionAsOf": "2026-12-19"
 }

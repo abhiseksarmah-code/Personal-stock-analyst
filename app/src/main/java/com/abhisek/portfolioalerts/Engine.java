@@ -753,6 +753,22 @@ public final class Engine {
         state.put("fractional", fractional);
         state.put("fx", feed.optDouble("fx", 0));
         state.put("localCurrency", feed.optString("localCurrency", ""));
+        // Conversion to AED for the Overview tab (AED is pegged at 3.6725 per US dollar).
+        if (us || crypto) {
+            state.put("toAed", feed.optDouble("fx", 3.6725));
+        } else {
+            double usdinr = 0;
+            try {
+                JSONObject fq = quoteAny("INR=X", "", "USD-INR", yahooOk);
+                usdinr = fq.optDouble("price", 0);
+            } catch (Exception ignored) {
+                // fall back to the last known rate
+            }
+            if (usdinr > 50 && usdinr < 200) sp.edit().putFloat("usdinr", (float) usdinr).apply();
+            else usdinr = sp.getFloat("usdinr", (float) feed.optDouble("usdinr", 92.0));
+            state.put("usdinr", usdinr);
+            state.put("toAed", 3.6725 / usdinr);
+        }
         state.put("fetchedAt", System.currentTimeMillis());
         state.put("planUpdated", feed.optString("updated", ""));
         state.put("summary", feed.optString("summary", ""));

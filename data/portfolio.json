@@ -50,7 +50,10 @@
       "thesisOk": true,
       "nextBuyFrom": "",
       "note": "19 Dec deep review: ~₹1,636, analyst average ₹1,797 (+10%), 41 analysts Strong Buy. Quality anchor; buy at or below ₹1,622 from tranche 3",
-      "targetWeight": 0.084
+      "targetWeight": 0.084,
+      "analystTarget": 1796.54,
+      "epsGrowthNextYear": 0.1744,
+      "growth": 0.1046
     },
     {
       "name": "Bharti Airtel",
@@ -72,7 +75,10 @@
           "shares": 26,
           "price": 2050
         }
-      ]
+      ],
+      "analystTarget": 2380.03,
+      "epsGrowthNextYear": 0.3349,
+      "growth": 0.2
     },
     {
       "name": "Bharat Electronics",
@@ -87,7 +93,10 @@
       "thesisOk": true,
       "nextBuyFrom": "",
       "note": "19 Dec deep review: analyst average ₹497 (+18.5%); orders down 42% this year after the AMCA loss, but order book intact. Plan 9%; buy at or below ₹408 from tranche 3",
-      "targetWeight": 0.09
+      "targetWeight": 0.09,
+      "analystTarget": 496.78,
+      "epsGrowthNextYear": 0.1672,
+      "growth": 0.1003
     },
     {
       "name": "Mahindra & Mahindra",
@@ -109,7 +118,10 @@
           "shares": 16,
           "price": 3470
         }
-      ]
+      ],
+      "analystTarget": 3998.63,
+      "epsGrowthNextYear": 0.1391,
+      "growth": 0.0835
     },
     {
       "name": "Eternal",
@@ -132,7 +144,10 @@
           "shares": 38,
           "price": 363.3
         }
-      ]
+      ],
+      "analystTarget": 394.65,
+      "epsGrowthNextYear": 2.0691,
+      "growth": 0.2
     },
     {
       "name": "Polycab India",
@@ -154,7 +169,10 @@
           "shares": 7,
           "price": 7300
         }
-      ]
+      ],
+      "analystTarget": 9790.52,
+      "epsGrowthNextYear": 0.1171,
+      "growth": 0.0703
     },
     {
       "name": "MCX",
@@ -169,7 +187,10 @@
       "thesisOk": true,
       "nextBuyFrom": "",
       "note": "19 Dec weekly review: ₹4,140.50, 20% above Entry and above the ₹4,075 analyst average. HDFC Securities raised its FY28 EPS 10.6% on 1 Dec, but the consensus has not moved, so Entry stays ₹3,460. Plan 3.2%; no chase",
-      "targetWeight": 0.0321
+      "targetWeight": 0.0321,
+      "analystTarget": 4110.0,
+      "epsGrowthNextYear": 0.1816,
+      "growth": 0.109
     },
     {
       "name": "Navin Fluorine",
@@ -184,7 +205,10 @@
       "thesisOk": true,
       "nextBuyFrom": "",
       "note": "19 Dec deep review: at a record ~₹12,090, 25% above Entry and 23% above the ₹9,250 analyst average target (RSI ~78). Plan halved; buy only back near ₹9,650",
-      "targetWeight": 0.0345
+      "targetWeight": 0.0345,
+      "analystTarget": 9249.52,
+      "epsGrowthNextYear": 0.128,
+      "growth": 0.0768
     },
     {
       "name": "Max Healthcare",
@@ -206,7 +230,10 @@
           "shares": 42,
           "price": 1050
         }
-      ]
+      ],
+      "analystTarget": 1142.3,
+      "epsGrowthNextYear": 0.2426,
+      "growth": 0.1456
     },
     {
       "name": "Premier Energies",
@@ -233,7 +260,10 @@
           "shares": 30,
           "price": 708.15
         }
-      ]
+      ],
+      "analystTarget": 710,
+      "epsGrowthNextYear": 0.0951,
+      "growth": 0.0571
     },
     {
       "name": "Pricol",
@@ -255,7 +285,10 @@
           "shares": 73,
           "price": 597
         }
-      ]
+      ],
+      "analystTarget": 895.0,
+      "epsGrowthNextYear": 0.2679,
+      "growth": 0.1607
     },
     {
       "name": "Transformers & Rectifiers",
@@ -277,7 +310,10 @@
           "shares": 156,
           "price": 285
         }
-      ]
+      ],
+      "analystTarget": 345.0,
+      "epsGrowthNextYear": 0.2614,
+      "growth": 0.1568
     },
     {
       "name": "Acutaas Chemicals",
@@ -293,7 +329,10 @@
       "nextBuyFrom": "",
       "note": "19 Dec deep review: ~₹4,254, above the ₹4,045 analyst average. Entry ₹3,545 (cut 15 Dec on a 2.3% EPS cut). Plan halved",
       "yahooAlt": "AMIORG.NS",
-      "targetWeight": 0.026
+      "targetWeight": 0.026,
+      "analystTarget": 4045.3,
+      "epsGrowthNextYear": 0.2939,
+      "growth": 0.1763
     },
     {
       "name": "CDSL",
@@ -315,7 +354,10 @@
           "shares": 25,
           "price": 1400
         }
-      ]
+      ],
+      "analystTarget": 1362.6,
+      "epsGrowthNextYear": 0.1545,
+      "growth": 0.0927
     }
   ],
   "contributions": [
@@ -324,5 +366,6 @@
       "amount": 700000,
       "note": "Initial ₹7 lakh"
     }
-  ]
+  ],
+  "projectionAsOf": "2026-12-19"
 }

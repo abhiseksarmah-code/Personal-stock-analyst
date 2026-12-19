@@ -70,7 +70,9 @@
      "shares": 0.001116,
      "price": 45698
     }
-   ]
+   ],
+   "analystTarget": null,
+   "growth": 0.1
   },
   {
    "name": "Solana",
@@ -94,7 +96,9 @@
      "shares": 0.3303,
      "price": 57.53
     }
-   ]
+   ],
+   "analystTarget": null,
+   "growth": 0.1
   },
   {
    "name": "Hyperliquid",
@@ -111,7 +115,9 @@
    "thesisOk": false,
    "nextBuyFrom": "",
    "note": "Not bought, $66.14 on 19 Dec. Plan cut from 25% to 2.5% because only $2 is left after the reserve and the old plan added up to more than your cash; re-size it when you add money. Post-quantum proposal due in Q1 2027",
-   "targetWeight": 0.025
+   "targetWeight": 0.025,
+   "analystTarget": null,
+   "growth": 0.1
   }
  ],
  "contributions": [
@@ -120,5 +126,6 @@
    "amount": 80,
    "note": "Initial $80"
   }
- ]
+ ],
+ "projectionAsOf": "2026-12-19"
 }

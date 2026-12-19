@@ -29,7 +29,7 @@ public class InstallReceiver extends BroadcastReceiver {
             }
             PendingIntent pi = PendingIntent.getActivity(ctx, Engine.UPDATE_ID, confirm,
                     PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-            Engine.notifyUser(ctx, Engine.UPDATE_ID, "Portfolio Manager update ready",
+            Engine.notifyUser(ctx, Engine.UPDATE_ID, "Finance Manager update ready",
                     "Build " + version + " is downloaded. Tap to install it.", pi);
         } else if (status == PackageInstaller.STATUS_SUCCESS) {
             Updater.status(ctx, "Updated to build " + version);

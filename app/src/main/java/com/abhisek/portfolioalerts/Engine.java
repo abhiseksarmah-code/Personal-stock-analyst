@@ -934,10 +934,10 @@ public final class Engine {
                     final String alt = h.optString("yahooAlt", "");
                     futs.put(y, NET.submit(() -> {
                         try {
-                            return crypto ? dailyClosesCg(y) : dailyCloses(y, tz);
+                            return crypto ? dailyClosesCg(y, cgDays) : dailyCloses(y, tz, range);
                         } catch (Exception e) {
                             if (alt.isEmpty()) throw e;
-                            return dailyCloses(alt, tz);
+                            return dailyCloses(alt, tz, range);
                         }
                     }));
                 }
@@ -1054,6 +1054,34 @@ public final class Engine {
         res.put("owned", owned.size());
         res.put("partial", partial);
         res.put("source", crypto ? "CoinGecko daily prices" : "Yahoo Finance daily closes");
+
+        // Invested vs value, every trading day since the first purchase (for the Net worth trend).
+        JSONArray wDates = new JSONArray(), wInv = new JSONArray(), wVal = new JSONArray();
+        for (String d : days) {
+            if (d.compareTo(first) < 0) continue;
+            double inv = 0, val = 0;
+            boolean any = false;
+            for (int j = 0; j < owned.size(); j++) {
+                java.util.TreeMap<String, Double> map = series.get(j);
+                java.util.Map.Entry<String, Double> ce = map == null ? null : map.floorEntry(d);
+                for (Lot l : ownedLots.get(j)) {
+                    if (l.date.compareTo(d) > 0) continue;
+                    any = true;
+                    inv += l.shares * l.price;
+                    // the day it was bought before any close exists, or with no history, it counts at the price paid
+                    val += l.shares * (ce != null && ce.getKey().compareTo(l.date) >= 0 ? ce.getValue() : l.price);
+                }
+            }
+            if (!any) continue;
+            wDates.put(d);
+            wInv.put(Math.round(inv * 100) / 100.0);
+            wVal.put(Math.round(val * 100) / 100.0);
+        }
+        JSONObject worth = new JSONObject();
+        worth.put("dates", wDates);
+        worth.put("invested", wInv);
+        worth.put("value", wVal);
+        res.put("worth", worth);
 
         // Lifetime: since the first purchase, against the index bought on the same days with the same money.
         double idxNow = market.has("price") ? market.getDouble("price") : index.lastEntry().getValue();

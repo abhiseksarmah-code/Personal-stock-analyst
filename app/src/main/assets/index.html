@@ -67,6 +67,10 @@
   .card svg text { fill: var(--muted); font-size: 10px; }
   .card .grid { stroke: var(--line); stroke-width: 1; }
   .mkts { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .chips { display: flex; gap: 6px; margin-top: 8px; }
+  .chip { border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 13px;
+    font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+  .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   table.proj { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; font-variant-numeric: tabular-nums; }
   table.proj th, table.proj td { padding: 6px 4px; border-top: 1px solid var(--line); text-align: right; }
   table.proj th:first-child, table.proj td:first-child { text-align: left; }
@@ -464,7 +468,106 @@
     return { base: base.map(function (v) { return v * b.toInr; }), cons: cons.map(function (v) { return v * b.toInr; }) };
   }
 
-  var projSel = 5;
+  var projSel = 5, trendSel = null, trendPeriod = "all";
+  try { trendPeriod = localStorage.getItem("trendPeriod") || "all"; } catch (e) {}
+  window.setTrend = function (p) {
+    trendPeriod = p; trendSel = null;
+    try { localStorage.setItem("trendPeriod", p); } catch (e) {}
+    renderOverview();
+  };
+  window.pickTrend = function (i) { trendSel = i; renderOverview(); };
+
+  /** Invested vs value in rupees, one point per day, summing the three markets (each carried forward). */
+  function worthSeries(books) {
+    var per = [], dates = {};
+    books.forEach(function (b) {
+      var w = b.s.history && b.s.history.worth;
+      if (!w || !w.dates || !w.dates.length) return;
+      per.push({ w: w, k: b.toInr });
+      w.dates.forEach(function (d) { dates[d] = 1; });
+    });
+    var ds = Object.keys(dates).sort();
+    var out = { dates: [], inv: [], val: [] };
+    var idx = per.map(function () { return -1; });
+    ds.forEach(function (d) {
+      var inv = 0, val = 0;
+      per.forEach(function (p, j) {
+        while (idx[j] + 1 < p.w.dates.length && p.w.dates[idx[j] + 1] <= d) idx[j]++;
+        if (idx[j] >= 0) { inv += p.w.invested[idx[j]] * p.k; val += p.w.value[idx[j]] * p.k; }
+      });
+      out.dates.push(d); out.inv.push(inv); out.val.push(val);
+    });
+    return out;
+  }
+
+  function trendCard(books) {
+    var S = worthSeries(books);
+    var periods = [["1w", "1W", 7], ["1m", "1M", 31], ["1y", "1Y", 366], ["3y", "3Y", 1096], ["all", "All", 0]];
+    var chips = "<div class='chips'>" + periods.map(function (p) {
+      return "<button class='chip" + (p[0] === trendPeriod ? " on" : "") + "' onclick='setTrend(\"" + p[0] + "\")'>" + p[1] + "</button>";
+    }).join("") + "</div>";
+    if (S.dates.length < 2) {
+      return "<div class='card'><div class='lbl'>Invested vs value</div>" + chips +
+        "<div class='meta'>The trend appears after a refresh once price history has loaded.</div></div>";
+    }
+    var days = 0;
+    periods.forEach(function (p) { if (p[0] === trendPeriod) days = p[2]; });
+    var start = 0;
+    if (days) {
+      var cut = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+      while (start < S.dates.length - 2 && S.dates[start] < cut) start++;
+    }
+    var D = S.dates.slice(start), I = S.inv.slice(start), V = S.val.slice(start), n = D.length;
+    var sel = trendSel == null || trendSel >= n ? n - 1 : trendSel;
+    var W = 340, H = 160, L = 46, R = 10, T = 10, B = 136;
+    var lo = Math.min(Math.min.apply(null, I), Math.min.apply(null, V)), hi = Math.max(Math.max.apply(null, I), Math.max.apply(null, V));
+    var pad = (hi - lo) * 0.12 || hi * 0.05 || 1; lo = Math.max(0, lo - pad); hi += pad;
+    var x = function (i) { return n === 1 ? L : L + i * (W - L - R) / (n - 1); };
+    var y = function (v) { return T + (hi - v) / (hi - lo) * (B - T); };
+    var short = function (v) {
+      if (v >= 1e7) return "₹" + (v / 1e7).toFixed(2) + "Cr";
+      if (v >= 1e5) return "₹" + (v / 1e5).toFixed(1) + "L";
+      if (v >= 1000) return "₹" + Math.round(v / 1000) + "k";
+      return "₹" + Math.round(v);
+    };
+    var sv = "<svg viewBox='0 0 " + W + " " + H + "' role='img' aria-label='Invested amount versus portfolio value'>";
+    [lo, (lo + hi) / 2, hi].forEach(function (v) {
+      sv += "<line class='grid' x1='" + L + "' x2='" + (W - R) + "' y1='" + y(v) + "' y2='" + y(v) + "'/>" +
+        "<text x='" + (L - 6) + "' y='" + (y(v) + 3) + "' text-anchor='end'>" + short(v) + "</text>";
+    });
+    // shaded gap between the lines = growth
+    var area = V.map(function (v, i) { return (i ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1); }).join("") +
+      I.slice().reverse().map(function (v, k) { var i = n - 1 - k; return "L" + x(i).toFixed(1) + "," + y(v).toFixed(1); }).join("") + "Z";
+    var up = V[n - 1] >= I[n - 1];
+    sv += "<path d='" + area + "' fill='var(" + (up ? "--up" : "--down") + ")' opacity='0.12'/>";
+    sv += "<line x1='" + x(sel) + "' x2='" + x(sel) + "' y1='" + T + "' y2='" + B + "' stroke='var(--muted)' stroke-dasharray='2 3'/>";
+    function line(arr, color, dash) {
+      var d = arr.map(function (v, i) { return (i ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1); }).join("");
+      return "<path d='" + d + "' fill='none' stroke='" + color + "' stroke-width='2'" + (dash ? " stroke-dasharray='5 4'" : "") +
+        " stroke-linejoin='round' stroke-linecap='round'/>" +
+        "<circle cx='" + x(sel).toFixed(1) + "' cy='" + y(arr[sel]).toFixed(1) + "' r='4.5' fill='" + color + "' stroke='var(--card)' stroke-width='2'/>";
+    }
+    sv += line(I, "var(--muted)", true) + line(V, "var(--s-mine)", false);
+    var step = (W - L - R) / Math.max(1, n - 1);
+    for (var i = 0; i < n; i++) {
+      sv += "<rect x='" + (x(i) - step / 2) + "' y='0' width='" + Math.max(step, 4) + "' height='" + H + "' fill='transparent' onclick='pickTrend(" + i + ")'/>";
+    }
+    var fmtD = function (d) { return shortDate(d); };
+    [0, Math.floor((n - 1) / 2), n - 1].filter(function (v, k, a) { return a.indexOf(v) === k; }).forEach(function (i, k, a) {
+      var anchor = i === 0 ? "start" : i === n - 1 ? "end" : "middle";
+      sv += "<text x='" + (i === 0 ? L : i === n - 1 ? W - R : x(i)) + "' y='" + (H - 4) + "' text-anchor='" + anchor + "'>" + fmtD(D[i]) + "</text>";
+    });
+    sv += "</svg>";
+    var g = V[sel] - I[sel], gp = I[sel] > 0 ? g / I[sel] * 100 : 0;
+    var g0 = V[0] - I[0], dg = (V[n - 1] - I[n - 1]) - g0;
+    return "<div class='card'><div class='lbl'>Invested vs value</div>" + chips +
+      "<div class='legend'><span><i class='sw' style='background:var(--s-mine)'></i>Value</span><span><i class='sw' style='background:var(--muted)'></i>Invested</span></div>" +
+      sv + "<div class='cap'><b>" + fmtD(D[sel]) + ":</b> value " + inr(V[sel]) + " · invested " + inr(I[sel]) +
+      " · <span class='" + (g >= 0 ? "up" : "down") + "'>" + pct(gp) + " (" + inrS(g) + ")</span></div>" +
+      (n > 1 ? "<div class='meta'>Growth over this period: <span class='" + (dg >= 0 ? "up" : "down") + "'>" + inrS(dg) + "</span>" +
+        (days && S.dates[0] > new Date(Date.now() - days * 86400000).toISOString().slice(0, 10) ? " (since your first buy)" : "") + "</div>" : "") +
+      "<div class='note'>Daily closes; each purchase counts from its buy date at the price you paid. US and crypto use today's ₹ rate throughout.</div></div>";
+  }
   window.pickYear = function (i) { projSel = i; renderOverview(); };
 
   function renderOverview() {
@@ -556,7 +659,7 @@
       "<div><div class='lbl'>5-year yearly growth</div><b>" + pct(cagr) + "</b><div class='meta'>conservative " + pct(cagrC) + "</div></div></div>" + tbl +
       "<div class='note'>Base case: year 1 moves each stock to its analyst average target; years 2–5 grow at 60% of next year's expected earnings growth, capped at 20% a year (crypto: an assumed 10%). Only what you have bought counts; uninvested cash and future monthly additions are left out. Conservative = half of both. A projection, not a forecast: markets can fall. Targets as of " +
       esc((all.india && all.india.planUpdated || "").slice(0, 10) || "the last review") + ".</div></div>";
-    ov.innerHTML = card1 + card2;
+    ov.innerHTML = card1 + trendCard(books) + card2;
   }
 
   function renderAll() {

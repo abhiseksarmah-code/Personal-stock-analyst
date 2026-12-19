@@ -1,7 +1,7 @@
 {
  "id": "us",
- "updated": "2026-12-19T07:32:11+04:00",
- "summary": "S&P +1.46% to 7,301.33, +3.3% on the week and 6.9% below its high. No new signals, no Entry changes. Eli Lilly stays Buy (about $408, limit $1,363.74). Uber is Hold: buy-more paused until Q4 results, cancel any open $58.70 order. Half-tranche days 22-23 Dec: Alphabet at or below $297, Amazon only at or below $264.",
+ "updated": "2026-12-19T08:44:29+04:00",
+ "summary": "19 Dec weekly review: plan shifted from Meta (9%), Broadcom (7%) and Uber (8.5%) to Alphabet (11.5%) and Nu (10%). No sells, no Entry changes. Eli Lilly stays Buy (about $408, limit $1,363.74). Half-tranche days 22-23 Dec: Alphabet about $470 at or below $297.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
  "fractional": true,
@@ -65,7 +65,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$141.22 on 18 Dec (+2.5%), 8.6% above cost. US blacklisted Megaspeed's Indonesian unit; indictment of a former Megaspeed executive expected, Huang not charged. Thesis intact, plan full at 5 shares: Hold",
+   "note": "$141.22 on 18 Dec, 8.6% above cost; analyst average $231 (+64%). Senate hearing found no smoking gun on Huang, but an indictment of a former Megaspeed executive is expected and the House votes on export-control bills on 21 Dec. EPS forecast steady. Plan full at 5 shares: Hold",
    "targetWeight": 0.06,
    "group": "AI chips",
    "lots": [
@@ -84,14 +84,14 @@
    "cap": "Mega cap",
    "entry": 305,
    "entryEps": 19.76,
-   "plannedShares": 3.0,
+   "plannedShares": 2.5,
    "boughtShares": 0,
    "avgCost": null,
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$391.05 on 18 Dec (+0.5%), 28% above Entry and past the $350.75 ceiling. Wait for $311.10, no half tranche at this price; no newer EPS forecast found",
-   "targetWeight": 0.082,
+   "note": "$391.05 on 18 Dec, 28% above Entry and past the $350.75 ceiling; analyst average $502 (+28%). Fiscal 2027 EPS forecast about $20 vs $19.76 at Entry: no change. Plan cut to 7% so AI chips stay within 35% at today's prices. Wait for $311.10",
+   "targetWeight": 0.07,
    "group": "AI chips"
   },
   {
@@ -163,7 +163,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $1,456 on 18 Dec, 0.4% above cost. Brazil's 5% platform levy starts 1 Apr 2027; Entry stays $1,380, about $1,300 if the reduced 1.25% rate is denied. Hold, buy more (about $291) only at or below $1,407.60",
+   "note": "$1,456.64 on 18 Dec, 0.5% above cost; analyst average $2,130 (+46%). XP cut its 2027 operating-profit forecast 11%; Brazil's 5% platform levy starts 1 Apr 2027. Entry $1,380, about $1,300 if the reduced 1.25% rate is denied. Full add (about $291) at or below $1,407.60; on 22-23 Dec the half-tranche rule allows about 0.11 shares ($154)",
    "targetWeight": 0.11,
    "lots": [
     {
@@ -181,14 +181,14 @@
    "cap": "Large cap",
    "entry": 12.24,
    "entryEps": 1.07,
-   "plannedShares": 79,
+   "plannedShares": 89,
    "boughtShares": 79,
    "avgCost": 12.23,
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $12.78 on 18 Dec, 4.5% above cost. Brazil's 25% bank tax covers banks only, so it touches Nu only where business moves into its new bank. Thesis intact: Hold",
-   "targetWeight": 0.09,
+   "note": "$12.76 on 18 Dec, 4.3% above cost; analyst average $17.19 (+35%). Thesis intact. Plan raised from 9% to 10%: add 10 shares (about $128) at or below $12.48, or on 22-23 Dec at up to $13.46",
+   "targetWeight": 0.1,
    "lots": [
     {
      "date": "2026-12-03",
@@ -211,8 +211,8 @@
    "analystTag": null,
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "About $60 on 18 Dec, 9% below cost; won exclusive delivery for Darden's restaurants. Robotaxi doubts remain: no more buys until Q4 results (early Feb) show US mobility holding. Hold; cancel any open $58.70 order",
-   "targetWeight": 0.09,
+   "note": "$59.83 on 18 Dec, 8.9% below cost, RSI 35. Analysts have cut 2027 EPS about 5% in three months; robotaxi doubts remain. Plan capped at the 14 shares owned; no more buys until Q4 results (early Feb) show US mobility holding. Hold; cancel any open $58.70 order",
+   "targetWeight": 0.085,
    "lots": [
     {
      "date": "2026-11-30",
@@ -229,14 +229,14 @@
    "cap": "Mega cap",
    "entry": 598,
    "entryEps": 35.56,
-   "plannedShares": 1.96,
+   "plannedShares": 1.64,
    "boughtShares": 0,
    "avgCost": null,
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $714 on 18 Dec, 19% above Entry and past the $687.70 ceiling. Wait for $609.96, no half tranche at this price",
-   "targetWeight": 0.11
+   "note": "$712.46 on 18 Dec, 19% above Entry, past the $687.70 ceiling, with only 18% to the $841 analyst average. Plan cut from 11% to 9%. Wait for $609.96, no half tranche at this price",
+   "targetWeight": 0.09
   },
   {
    "name": "Alphabet",
@@ -246,14 +246,14 @@
    "cap": "Mega cap",
    "entry": 270,
    "entryEps": 15.29,
-   "plannedShares": 3.99,
+   "plannedShares": 4.64,
    "boughtShares": 0,
    "avgCost": null,
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $283 on 18 Dec, 4.8% above Entry. Wait: a $275.40 limit order can stay; half tranche (about $406) 22-23 Dec if at or below $297",
-   "targetWeight": 0.1
+   "note": "$282.49 on 18 Dec, 4.6% above Entry; analyst average $391 (+39%, 55 analysts). Plan raised from 10% to 11.5%. A $275.40 limit can stay; on 22-23 Dec buy about $470 (1.66 shares) if at or below $297. That includes the unfilled first tranche, which the app's own figure leaves out",
+   "targetWeight": 0.115
   },
   {
    "name": "Amazon",
@@ -286,7 +286,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $1,314 on 18 Dec, 1.7% below Entry. FDA approved Novo's rival Glemway at $299 a month vs $449 for Zepbound, but it lost to Zepbound head to head; thesis intact. Buy about $408 (0.31 shares), limit $1,363.74",
+   "note": "$1,315 on 18 Dec, 1.6% below Entry; analyst average $1,528 (+16%). FDA approved Novo's rival Glemway at $299 a month vs $449 for Zepbound; William Blair expects Zepbound to keep its lead. EPS forecast up slightly. Buy about $408 (0.31 shares), limit $1,363.74",
    "targetWeight": 0.05
   }
  ],

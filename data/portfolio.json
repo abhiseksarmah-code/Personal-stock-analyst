@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-19T00:40:00+04:00",
-  "summary": "19 Dec deep review: Navin, MCX, Acutaas halved (above analyst targets); Polycab raised to 10%, Airtel, BEL, M&M to 9%. Premier on watch after the solar sell-off. Tranche 3 opens 11 Jan.",
+  "updated": "2026-12-19T08:44:29+04:00",
+  "summary": "19 Dec weekly review: idle cash put to work. Airtel raised to 10.5%, Polycab to 10.5%; Premier capped at what you own and its Entry now ₹685. No sells. Plan upside about 12% at analysts' targets. Tranche 3 opens 11 Jan.",
   "docUrl": "https://claude.ai/artifact/D15FMVE46EVX8ic73Qcp1p",
   "capital": 700000,
   "reserve": 35000,
@@ -58,14 +58,14 @@
       "yahoo": "BHARTIARTL.NS",
       "cap": "Large",
       "entry": 2050,
-      "plannedShares": 31,
+      "plannedShares": 35,
       "boughtShares": 26,
       "avgCost": 2050,
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Bought 26 @ ₹2,050 on 2 Dec. 19 Dec deep review: analyst average ₹2,380 (+19%). Plan raised to 9%: add at or below ₹2,050 from tranche 3",
-      "targetWeight": 0.09,
+      "note": "Bought 26 @ ₹2,050 on 2 Dec. 19 Dec weekly review: ₹2,002, 2.3% below cost, analyst average ₹2,380 (+19%, 34 analysts). Plan raised to 10.5% with money that had no home: add 9 at or below ₹2,050 from tranche 3 (11 Jan)",
+      "targetWeight": 0.105,
       "lots": [
         {
           "date": "2026-12-02",
@@ -146,8 +146,8 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Bought 7 @ ₹7,300 on 7 Dec. 19 Dec deep review: Q2 revenue +53%, profit +43%; analyst average ₹9,791 (+33%); 26% below its high. Plan raised to 10%: add at or below ₹7,300 from tranche 3 (11 Jan)",
-      "targetWeight": 0.1,
+      "note": "Bought 7 @ ₹7,300 on 7 Dec. 19 Dec weekly review: ₹7,337, analyst average ₹9,791 (+33%, 29 analysts); even the lowest target (₹7,700) is above the price. Plan 10.5%: add 3 at or below ₹7,300 from tranche 3 (11 Jan). Watch UltraTech's entry into wires",
+      "targetWeight": 0.105,
       "lots": [
         {
           "date": "2026-12-07",
@@ -168,7 +168,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "19 Dec deep review: ~₹4,140, 20% above Entry and above the ₹4,075 analyst average. Plan halved; buy only back near ₹3,460",
+      "note": "19 Dec weekly review: ₹4,140.50, 20% above Entry and above the ₹4,075 analyst average. HDFC Securities raised its FY28 EPS 10.6% on 1 Dec, but the consensus has not moved, so Entry stays ₹3,460. Plan 3.2%; no chase",
       "targetWeight": 0.0321
     },
     {
@@ -213,15 +213,15 @@
       "symbol": "PREMIERENE",
       "yahoo": "PREMIERENE.NS",
       "cap": "Mid",
-      "entry": 805,
+      "entry": 685,
       "plannedShares": 85,
       "boughtShares": 85,
       "avgCost": 769.52,
       "analystTag": null,
       "thesisOk": false,
       "nextBuyFrom": "",
-      "note": "Bought 55 @ ₹803 and 30 @ ₹708.15 (avg ₹769.52). On watch: no more buys, even on dips, until Q3 results (late Jan). 18 Dec −12% intraday after the PM Surya Ghar portal paused sign-ups; JM Financial cut its target to ₹710 on cell overcapacity (90 GW by Jun 2027 vs 45–50 GW demand). Sell if Q3 shows weaker cell margins or a guidance cut",
-      "targetWeight": 0.0978,
+      "note": "Bought 55 @ ₹803 and 30 @ ₹708.15 (avg ₹769.52). ₹730 on 18 Dec, RSI 27. On watch: no more buys, even on dips, until Q3 results (late Jan). Plan capped at the 85 shares owned; Entry ₹685 (the 18 Dec cut, now in the app). JM Financial target ₹710 on cell overcapacity; rooftop-scheme sign-ups paused with no reopening date. Sell if Q3 shows weaker cell margins or a guidance cut",
+      "targetWeight": 0.0935,
       "lots": [
         {
           "date": "2026-11-26",
@@ -269,7 +269,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Bought 156 @ ₹285 on 15 Dec. Record order book; analyst average ₹345 (+22%, 3 analysts). Still no reply found to the exchange's 1 Dec query on its Q2 filing. Hold",
+      "note": "Bought 156 @ ₹285 on 15 Dec. 19 Dec weekly review: ₹282.90, RSI 37. Auditor's Q2 review was clean. Average target ₹345 rests on 3 analysts (median ₹295). Still no reply found to the exchange's 1 Dec query on its Q2 filing. Hold",
       "targetWeight": 0.0635,
       "lots": [
         {

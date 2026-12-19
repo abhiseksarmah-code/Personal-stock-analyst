@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-19T00:10:00+04:00",
- "summary": "Bought: Bitcoin $51, Solana $19 on 18 Dec at market. Hyperliquid not bought ($2 left after the $8 reserve).",
+ "updated": "2026-12-19T08:44:29+04:00",
+ "summary": "19 Dec weekly review: buying stays paused. Coins up about 3% on cost. Reopening test: Bitcoin's post-quantum signature drafts (due end Jan) and Solana's post-quantum upgrade live (Feb).",
  "docUrl": "https://claude.ai/artifact/FaMTjEH1cHfruhG6oSfXLN",
  "currencySymbol": "$",
  "fractional": true,
@@ -62,7 +62,7 @@
    "analystTag": null,
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "Bought $51 at market (~$45,698) on 18 Dec. No add-ons while the AI-cryptography question is open",
+   "note": "Bought $51 at market (~$45,698) on 18 Dec. About $46,990 on 19 Dec (+2.8%). No attack on its signatures has been shown, but no quantum-safe option exists yet; developers' drafts are due by end January. No add-ons until then",
    "targetWeight": 0.6375,
    "lots": [
     {
@@ -86,7 +86,7 @@
    "analystTag": null,
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "Bought $19 at market (~$57.53) on 18 Dec. No add-ons while the AI-cryptography question is open",
+   "note": "Bought $19 at market (~$57.53) on 18 Dec. About $59.88 on 19 Dec (+4.1%). Its post-quantum upgrade was moved up to February 2027. No add-ons until it is live",
    "targetWeight": 0.2375,
    "lots": [
     {
@@ -104,14 +104,14 @@
    "google": "",
    "cap": "Cash flow",
    "entry": 64,
-   "plannedShares": 0.3125,
+   "plannedShares": 0.0312,
    "boughtShares": 0,
    "avgCost": null,
    "analystTag": "Wait",
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "Not bought. Only $2 left after the reserve; buy from new money once the cryptography question settles",
-   "targetWeight": 0.25
+   "note": "Not bought, $66.14 on 19 Dec. Plan cut from 25% to 2.5% because only $2 is left after the reserve and the old plan added up to more than your cash; re-size it when you add money. Post-quantum proposal due in Q1 2027",
+   "targetWeight": 0.025
   }
  ],
  "contributions": [

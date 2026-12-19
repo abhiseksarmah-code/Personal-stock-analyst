@@ -48,6 +48,8 @@
   .status { margin-top: 6px; }
   h1 { font-size: 21px; }
   #ov { margin: 10px 16px 0; display: grid; gap: 10px; }
+  #sos { margin: 10px 16px 0; }
+  .sos-empty { color: var(--muted); text-align: center; padding: 28px 14px; }
   #ov { --s-mine: #257de0; }
   :root[data-theme="dark"] #ov { --s-mine: #338ced; }
   .card .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: 13px; }
@@ -80,11 +82,14 @@
   .next .pre { color: var(--up); font-weight: 600; }
   button.theme { border: 1px solid var(--line); background: var(--card); color: var(--ink);
     border-radius: 999px; width: 38px; height: 38px; padding: 0; font-size: 17px; line-height: 1; }
-  .seg { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; gap: 4px; margin-top: 12px; padding: 4px;
+  .seg { display: grid; grid-template-columns: 1.35fr 1fr 0.8fr 1.05fr 0.85fr; gap: 4px; margin-top: 12px; padding: 4px;
     background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
   .seg button { border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 15px;
     font-weight: 600; padding: 8px 0; border-radius: 9px; }
   .seg button.on { background: var(--ink); color: var(--bg); }
+  .seg button.sos { background: var(--sell-bg); color: var(--sell); }
+  .seg button.sos.on { background: #dc2626; color: #fff; }
+  .seg button { font-size: 14px; padding-left: 2px; padding-right: 2px; white-space: nowrap; }
   .seg .badge { display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 6px; border-radius: 999px;
     font-size: 12px; line-height: 20px; background: var(--buy-bg); color: var(--buy); }
   .seg button.on .badge { background: var(--bg); color: var(--ink); }
@@ -163,6 +168,7 @@
     <button id="seg-india" onclick="openMarket('india')">India<span class="badge" id="badge-india" style="display:none"></span></button>
     <button id="seg-us" onclick="openMarket('us')">US<span class="badge" id="badge-us" style="display:none"></span></button>
     <button id="seg-crypto" onclick="openMarket('crypto')">Crypto<span class="badge" id="badge-crypto" style="display:none"></span></button>
+    <button id="seg-sos" class="sos" onclick="openMarket('sos')">SOS</button>
   </div>
 </header>
 <div class="tiles" id="tiles" style="display:none">
@@ -176,6 +182,7 @@
 <div class="err" id="err"></div>
 <div class="counts" id="tabs"></div>
 <section id="ov" style="display:none"></section>
+<section id="sos" style="display:none"><div class="card sos-empty">Nothing here yet.</div></section>
 <main id="list"><div class="empty">Fetching prices…</div></main>
 <footer id="foot"></footer>
 
@@ -252,6 +259,7 @@
     var el = document.getElementById("next");
     if (!el) return;
     if (current === "all") { el.innerHTML = overviewNext(); return; }
+    if (current === "sos") { el.innerHTML = ""; return; }
     var m = current;
     if (sess.m !== m || !sess.data || Date.now() - sess.got > 60000 ||
         (sess.data.openAt && Date.now() >= sess.data.openAt) || (sess.data.preAt && Date.now() >= sess.data.preAt) ||
@@ -317,7 +325,7 @@
 
   window.openMarket = function (m) {
     histSel = null;
-    current = m === "us" || m === "crypto" || m === "all" ? m : "india";
+    current = ["us", "crypto", "all", "sos"].indexOf(m) >= 0 ? m : "india";
     filter = "Action";
     try { localStorage.setItem("market", current); } catch (e) {}
     renderAll();
@@ -664,6 +672,8 @@
 
   function renderAll() {
     document.getElementById("seg-all").className = current === "all" ? "on" : "";
+    document.getElementById("seg-sos").className = "sos" + (current === "sos" ? " on" : "");
+    document.getElementById("sos").style.display = current === "sos" ? "block" : "none";
     ["india", "us", "crypto"].forEach(function (m) {
       document.getElementById("seg-" + m).className = m === current ? "on" : "";
       var st = all[m], n = 0;
@@ -674,6 +684,14 @@
     });
     var ov = document.getElementById("ov");
     var marketParts = ["tiles", "hist", "tabs", "list", "foot"];
+    if (current === "sos") {
+      marketParts.forEach(function (id) { document.getElementById(id).style.display = "none"; });
+      ov.style.display = "none";
+      document.getElementById("when").innerHTML = "";
+      document.getElementById("next").innerHTML = "";
+      document.getElementById("err").textContent = "";
+      return;
+    }
     if (current === "all") {
       marketParts.forEach(function (id) { document.getElementById(id).style.display = "none"; });
       ov.style.display = "grid";

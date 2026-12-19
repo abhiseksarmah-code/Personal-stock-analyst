@@ -259,6 +259,58 @@ public final class Engine {
         return isUs(m) ? (mins >= 9 * 60 + 30 && mins < 16 * 60) : (mins >= 9 * 60 + 15 && mins < 15 * 60 + 30);
     }
 
+    static long atMinute(Calendar day, int mins) {
+        Calendar c = (Calendar) day.clone();
+        c.set(Calendar.HOUR_OF_DAY, mins / 60);
+        c.set(Calendar.MINUTE, mins % 60);
+        c.set(Calendar.SECOND, 0);
+        c.set(Calendar.MILLISECOND, 0);
+        return c.getTimeInMillis();
+    }
+
+    /**
+     * Session times for the countdown: phase (open, pre, closed, 24/7) and the next pre-market open,
+     * market open and today's close as epoch ms. NSE pre-open 9:00, open 9:15, close 15:30 IST;
+     * NYSE pre-market 4:00, open 9:30, close 16:00 ET. Exchange holidays are not known.
+     */
+    static JSONObject session(String m) {
+        JSONObject o = new JSONObject();
+        try {
+            if (isCrypto(m)) {
+                o.put("phase", "24/7");
+                return o;
+            }
+            TimeZone tz = TimeZone.getTimeZone(zone(m));
+            boolean us = isUs(m);
+            int pre = us ? 4 * 60 : 9 * 60, open = us ? 9 * 60 + 30 : 9 * 60 + 15, close = us ? 16 * 60 : 15 * 60 + 30;
+            long now = System.currentTimeMillis(), nextPre = 0, nextOpen = 0, closeAt = 0;
+            String phase = "closed";
+            for (int k = 0; k < 9 && (nextPre == 0 || nextOpen == 0); k++) {
+                Calendar day = Calendar.getInstance(tz);
+                day.add(Calendar.DAY_OF_MONTH, k);
+                int dow = day.get(Calendar.DAY_OF_WEEK);
+                if (dow == Calendar.SATURDAY || dow == Calendar.SUNDAY) continue;
+                long tPre = atMinute(day, pre), tOpen = atMinute(day, open), tClose = atMinute(day, close);
+                if (k == 0) {
+                    if (now >= tPre && now < tOpen) phase = "pre";
+                    else if (now >= tOpen && now < tClose) {
+                        phase = "open";
+                        closeAt = tClose;
+                    }
+                }
+                if (nextPre == 0 && tPre > now) nextPre = tPre;
+                if (nextOpen == 0 && tOpen > now) nextOpen = tOpen;
+            }
+            o.put("phase", phase);
+            o.put("preAt", nextPre);
+            o.put("openAt", nextOpen);
+            o.put("closeAt", closeAt);
+        } catch (Exception ignored) {
+            // leave whatever was filled
+        }
+        return o;
+    }
+
     static boolean anyMarketOpen() {
         for (String m : MARKETS) {
             if (marketHours(m)) return true;

@@ -146,6 +146,11 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public String session(String market) {
+            return Engine.session(market).toString();
+        }
+
+        @JavascriptInterface
         public boolean isOpen(String market) {
             return Engine.tradingNow(market);
         }

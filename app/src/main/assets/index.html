@@ -45,6 +45,10 @@
     animation: mktpulse 1.6s ease-out infinite; }
   @keyframes mktpulse { 0% { transform: scale(1); opacity: 0.75; } 100% { transform: scale(2.8); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .mkt .dot::after { animation: none; } }
+  .status { margin-top: 6px; }
+  .next { margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .next b { color: var(--ink); font-weight: 600; }
+  .next .pre { color: var(--up); font-weight: 600; }
   button.theme { border: 1px solid var(--line); background: var(--card); color: var(--ink);
     border-radius: 999px; width: 38px; height: 38px; padding: 0; font-size: 17px; line-height: 1; }
   .seg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin-top: 12px; padding: 4px;
@@ -115,14 +119,15 @@
 <body>
 <header>
   <div class="top">
-    <div>
-      <h1>Portfolio Alerts</h1>
-      <div class="sub" id="when">Loading…</div>
-    </div>
+    <h1>Portfolio Alerts</h1>
     <div class="acts">
       <button class="theme" id="themeBtn" onclick="toggleTheme()" aria-label="Switch light or dark theme"></button>
       <button class="refresh" id="btn" onclick="refresh()">Refresh</button>
     </div>
+  </div>
+  <div class="status">
+    <div class="sub" id="when">Loading…</div>
+    <div class="sub next" id="next"></div>
   </div>
   <div class="seg" id="seg">
     <button id="seg-india" onclick="openMarket('india')">India<span class="badge" id="badge-india" style="display:none"></span></button>
@@ -195,6 +200,41 @@
     return "<span class='mkt " + (open ? "open" : "closed") + "' role='status'><i class='dot' aria-hidden='true'></i>" + label + "</span>" +
       " · Checked " + time(s.fetchedAt) + (open ? " · refreshes hourly" : "");
   }
+  function countdown(ms) {
+    var t = Math.max(0, Math.floor(ms / 1000));
+    var d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60;
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    if (d > 0) return d + "d " + h + "h " + pad(m) + "m";
+    if (h > 0) return h + "h " + pad(m) + "m " + pad(sec) + "s";
+    return m + "m " + pad(sec) + "s";
+  }
+  function at(ms) {
+    var dt = new Date(ms), now = new Date();
+    var tm = dt.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    if (dt.toDateString() === now.toDateString()) return tm;
+    var tmr = new Date(now.getTime() + 86400000);
+    if (dt.toDateString() === tmr.toDateString()) return "tomorrow " + tm;
+    return dt.toLocaleDateString([], { weekday: "short" }) + " " + tm;
+  }
+  var sess = { m: null, data: null, got: 0 };
+  function tickNext() {
+    var el = document.getElementById("next");
+    if (!el) return;
+    var m = current;
+    if (sess.m !== m || !sess.data || Date.now() - sess.got > 60000 ||
+        (sess.data.openAt && Date.now() >= sess.data.openAt) || (sess.data.preAt && Date.now() >= sess.data.preAt) ||
+        (sess.data.closeAt && Date.now() >= sess.data.closeAt)) {
+      try { sess = { m: m, data: JSON.parse(Android.session(m)), got: Date.now() }; } catch (e) { el.textContent = ""; return; }
+    }
+    var S = sess.data, now = Date.now(), html = "";
+    if (S.phase === "24/7") html = "Crypto trades around the clock";
+    else if (S.phase === "open") html = "Closes in <b>" + countdown(S.closeAt - now) + "</b> · " + at(S.closeAt);
+    else if (S.phase === "pre") html = "<span class='pre'>Pre-market open</span> · market opens in <b>" + countdown(S.openAt - now) + "</b> · " + at(S.openAt);
+    else html = "Pre-market in <b>" + countdown(S.preAt - now) + "</b> · " + at(S.preAt) +
+      "<br>Market opens in <b>" + countdown(S.openAt - now) + "</b> · " + at(S.openAt);
+    el.innerHTML = html;
+  }
+  setInterval(tickNext, 1000);
   setInterval(function () {
     var w = document.getElementById("when");
     if (lastShown && lastShown.holdings && w) w.innerHTML = statusHtml(lastShown);
@@ -357,6 +397,7 @@
     }
     lastShown = s;
     when.innerHTML = statusHtml(s);
+    tickNext();
     var errs = (s.errors || []).slice();
     if (s.error) errs.unshift(s.error);
     document.getElementById("err").textContent = errs.join(" · ");

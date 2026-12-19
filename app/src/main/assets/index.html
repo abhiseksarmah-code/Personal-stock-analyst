@@ -155,7 +155,7 @@
     <div class="sub next" id="next"></div>
   </div>
   <div class="seg" id="seg">
-    <button id="seg-all" onclick="openMarket('all')">Overview</button>
+    <button id="seg-all" onclick="openMarket('all')">Net worth</button>
     <button id="seg-india" onclick="openMarket('india')">India<span class="badge" id="badge-india" style="display:none"></span></button>
     <button id="seg-us" onclick="openMarket('us')">US<span class="badge" id="badge-us" style="display:none"></span></button>
     <button id="seg-crypto" onclick="openMarket('crypto')">Crypto<span class="badge" id="badge-crypto" style="display:none"></span></button>
@@ -399,11 +399,12 @@
   window.pickDay = function (i) { histSel = i; renderHistory(all[current] || {}); };
 
   var MK = { india: "India", us: "US", crypto: "Crypto" };
-  function aed(n, d) {
+  function inr(n) {
     if (n == null || isNaN(n)) return "—";
-    return "AED " + Number(n).toLocaleString("en-US", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+    return "₹" + Number(Math.round(n)).toLocaleString("en-IN");
   }
-  function aedS(n) { return (n >= 0 ? "+" : "−") + aed(Math.abs(n)); }
+  function inrS(n) { return (n >= 0 ? "+" : "−") + inr(Math.abs(n)); }
+  function usdInr() { return (all.india && all.india.usdinr) || 92; }
   function sessionOf(m) { try { return JSON.parse(Android.session(m)); } catch (e) { return null; } }
   function overviewNext() {
     var now = Date.now(), parts = [];
@@ -421,7 +422,7 @@
   function marketBook(m) {
     var s = all[m];
     if (!s || !s.holdings) return null;
-    var toAed = s.toAed || s.fx || (m === "india" ? 3.6725 / 92 : 3.6725);
+    var toInr = m === "india" ? 1 : usdInr();
     var value = 0, cost = 0, day = 0, priced = true;
     s.holdings.forEach(function (h) {
       if (!(h.boughtShares > 0)) return;
@@ -430,10 +431,7 @@
       cost += h.boughtShares * (h.avgCost || 0);
       if (h.changePct != null) day += h.boughtShares * h.price * h.changePct / (100 + h.changePct);
     });
-    var c = s.cash || {};
-    var capital = c.capital != null ? c.capital : cost;
-    var cash = Math.max(0, capital - cost);
-    return { m: m, s: s, toAed: toAed, value: value, cost: cost, day: day, cash: cash, capital: capital, priced: priced };
+    return { m: m, s: s, toInr: toInr, value: value, cost: cost, day: day, priced: priced };
   }
 
   /**
@@ -443,18 +441,15 @@
    * Conservative = half of both.
    */
   function projectBook(b) {
-    var slices = [], hs = b.s.holdings, wsum = 0;
-    hs.forEach(function (h) { wsum += h.targetWeight || 0; });
-    hs.forEach(function (h) {
+    var slices = [];
+    b.s.holdings.forEach(function (h) {
       var v = (h.boughtShares > 0 && h.price != null) ? h.boughtShares * h.price : 0;
-      if (wsum > 0 && h.targetWeight) v += b.cash * h.targetWeight / wsum;
       if (v <= 0) return;
       var g = h.growth != null ? h.growth : 0.08;
       var r1 = (h.analystTarget && h.price) ? h.analystTarget / h.price - 1 : g;
       r1 = Math.max(-0.4, Math.min(0.8, r1));
       slices.push({ v: v, r1: r1, g: g });
     });
-    if (wsum === 0 && b.cash > 0) slices.push({ v: b.cash, r1: 0, g: 0 });
     var base = [], cons = [];
     for (var y = 0; y <= 5; y++) { base.push(0); cons.push(0); }
     slices.forEach(function (sl) {
@@ -466,7 +461,7 @@
         base[y] += vb; cons[y] += vc;
       }
     });
-    return { base: base.map(function (v) { return v * b.toAed; }), cons: cons.map(function (v) { return v * b.toAed; }) };
+    return { base: base.map(function (v) { return v * b.toInr; }), cons: cons.map(function (v) { return v * b.toInr; }) };
   }
 
   var projSel = 5;
@@ -487,27 +482,26 @@
     var books = ["india", "us", "crypto"].map(marketBook).filter(Boolean);
     var ov = document.getElementById("ov");
     if (!books.length) { ov.innerHTML = "<div class='card'>No data yet. Tap Refresh.</div>"; return; }
-    var nw = 0, val = 0, cost = 0, day = 0, cash = 0, put = 0, partial = false;
+    var val = 0, cost = 0, day = 0, partial = false;
     books.forEach(function (b) {
-      nw += (b.value + b.cash) * b.toAed; val += b.value * b.toAed; cost += b.cost * b.toAed;
-      day += b.day * b.toAed; cash += b.cash * b.toAed; put += b.capital * b.toAed;
+      val += b.value * b.toInr; cost += b.cost * b.toInr; day += b.day * b.toInr;
       if (!b.priced) partial = true;
     });
+    var nw = val;
     var gain = val - cost, gainPct = cost > 0 ? gain / cost * 100 : 0, dayPct = val - day > 0 ? day / (val - day) * 100 : 0;
 
     var rows = books.map(function (b) {
-      var s = b.s, total = b.value + b.cash, g = b.value - b.cost;
-      return "<div class='row'><span>" + MK[b.m] + "<small>" + money(s, total, 0) + " · " +
-        (b.cost > 0 ? "<span class='" + (g >= 0 ? "up" : "down") + "'>" + pct(g / b.cost * 100) + "</span> on invested" : "nothing invested yet") +
-        "</small></span><span><b>" + aed(total * b.toAed) + "</b><small>" + Math.round(total * b.toAed / nw * 100) + "% of total</small></span></div>";
+      var s = b.s, g = b.value - b.cost;
+      return "<div class='row'><span>" + MK[b.m] + "<small>" + (b.cost > 0 ? (b.m === "india" ? "" : money(s, b.value, 0) + " · ") +
+        "<span class='" + (g >= 0 ? "up" : "down") + "'>" + pct(g / b.cost * 100) + " (" + inrS(g * b.toInr) + ")</span>" : "nothing bought yet") +
+        "</small></span><span><b>" + inr(b.value * b.toInr) + "</b><small>" + (nw > 0 ? Math.round(b.value * b.toInr / nw * 100) : 0) + "% of total</small></span></div>";
     }).join("");
-    var fx = all.india && all.india.usdinr ? "<div class='meta'>₹ converted at " + num(all.india.usdinr, 2) + " per $; $1 = AED 3.6725</div>" : "";
+    var fx = "<div class='meta'>US and crypto converted at ₹" + num(usdInr(), 2) + " per $" + (all.india && all.india.usdinr ? "" : " (approx.)") + "</div>";
 
-    var card1 = "<div class='card'><div class='lbl'>Net worth · all portfolios</div><div class='big'>" + aed(nw) + "</div>" +
-      "<div class='meta'><span class='" + (day >= 0 ? "up" : "down") + "'>" + pct(dayPct) + " today (" + aedS(day) + ")</span></div>" +
-      "<div class='kpis'><div><div class='lbl'>Invested, now worth</div><b>" + aed(val) + "</b><div class='meta'><span class='" + (gain >= 0 ? "up" : "down") + "'>" +
-      pct(gainPct) + " (" + aedS(gain) + ")</span> on " + aed(cost) + "</div></div>" +
-      "<div><div class='lbl'>Cash not yet invested</div><b>" + aed(cash) + "</b><div class='meta'>incl. reserves · " + aed(put) + " put in</div></div></div>" +
+    var card1 = "<div class='card'><div class='lbl'>Net worth · invested holdings</div><div class='big'>" + inr(nw) + "</div>" +
+      "<div class='meta'><span class='" + (day >= 0 ? "up" : "down") + "'>" + pct(dayPct) + " today (" + inrS(day) + ")</span></div>" +
+      "<div class='kpis'><div><div class='lbl'>Amount invested</div><b>" + inr(cost) + "</b><div class='meta'>what you paid</div></div>" +
+      "<div><div class='lbl'>Total growth</div><b class='" + (gain >= 0 ? "up" : "down") + "'>" + pct(gainPct) + "</b><div class='meta'>" + inrS(gain) + "</div></div></div>" +
       "<div style='margin-top:10px'>" + rows + "</div>" + fx + (partial ? "<div class='meta'>Some prices missing; tap Refresh.</div>" : "") + "</div>";
 
     // projection
@@ -523,9 +517,10 @@
     var x = function (i) { return L + i * (W - L - R) / 5; };
     var yv = function (v) { return T + (hi - v) / (hi - lo) * (B - T); };
     var short = function (v) {
-      if (v >= 1e6) return (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + "M";
-      if (v >= 1000) return Math.round(v / 1000) + "k";
-      return String(Math.round(v));
+      if (v >= 1e7) return "₹" + (v / 1e7).toFixed(2) + "Cr";
+      if (v >= 1e5) return "₹" + (v / 1e5).toFixed(v >= 1e6 ? 0 : 1) + "L";
+      if (v >= 1000) return "₹" + Math.round(v / 1000) + "k";
+      return "₹" + Math.round(v);
     };
     var sv = "<svg viewBox='0 0 " + W + " " + H + "' role='img' aria-label='Five-year projection of net worth'>";
     [0, 0.5, 1].forEach(function (f) {
@@ -554,12 +549,12 @@
       ["india", "us", "crypto"].filter(function (m) { return per[m]; }).map(function (m) {
         return "<tr><td>" + MK[m] + "</td><td>" + short(per[m].base[0]) + "</td><td>" + short(per[m].base[1]) + "</td><td>" + short(per[m].base[5]) + "</td></tr>";
       }).join("") + "<tr><td><b>Total</b></td><td><b>" + short(base[0]) + "</b></td><td><b>" + short(base[1]) + "</b></td><td><b>" + short(base[5]) + "</b></td></tr></table>";
-    var card2 = "<div class='card'><div class='lbl'>5-year projection · AED</div>" +
+    var card2 = "<div class='card'><div class='lbl'>5-year projection · invested holdings · ₹</div>" +
       "<div class='legend'><span><i class='sw' style='background:var(--s-mine)'></i>Base case</span><span><i class='sw' style='background:var(--muted)'></i>Conservative</span></div>" +
-      sv + "<div class='cap'><b>" + labels[projSel] + ":</b> base " + aed(base[projSel]) + " · conservative " + aed(cons[projSel]) + "</div>" +
+      sv + "<div class='cap'><b>" + labels[projSel] + ":</b> base " + inr(base[projSel]) + " · conservative " + inr(cons[projSel]) + "</div>" +
       "<div class='kpis'><div><div class='lbl'>Next 12 months</div><b class='" + (y1 >= 0 ? "up" : "down") + "'>" + pct(y1) + "</b><div class='meta'>at analysts' average targets</div></div>" +
       "<div><div class='lbl'>5-year yearly growth</div><b>" + pct(cagr) + "</b><div class='meta'>conservative " + pct(cagrC) + "</div></div></div>" + tbl +
-      "<div class='note'>Base case: year 1 moves each stock to its analyst average target; years 2–5 grow at 60% of next year's expected earnings growth, capped at 20% a year (crypto: an assumed 10%). Cash not yet invested is spread over each plan's target weights. Conservative = half of both. Excludes the money you add each month. A projection, not a forecast: markets can fall. Targets as of " +
+      "<div class='note'>Base case: year 1 moves each stock to its analyst average target; years 2–5 grow at 60% of next year's expected earnings growth, capped at 20% a year (crypto: an assumed 10%). Only what you have bought counts; uninvested cash and future monthly additions are left out. Conservative = half of both. A projection, not a forecast: markets can fall. Targets as of " +
       esc((all.india && all.india.planUpdated || "").slice(0, 10) || "the last review") + ".</div></div>";
     ov.innerHTML = card1 + card2;
   }

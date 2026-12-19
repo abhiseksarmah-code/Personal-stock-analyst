@@ -37,6 +37,14 @@
     border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; }
   button.refresh.busy { opacity: 0.55; }
   .acts { display: flex; gap: 8px; align-items: center; }
+  .mkt { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; }
+  .mkt.open { color: var(--up); }
+  .mkt.closed { color: var(--down); }
+  .mkt .dot { position: relative; width: 9px; height: 9px; border-radius: 50%; background: currentColor; flex: none; }
+  .mkt .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor;
+    animation: mktpulse 1.6s ease-out infinite; }
+  @keyframes mktpulse { 0% { transform: scale(1); opacity: 0.75; } 100% { transform: scale(2.8); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .mkt .dot::after { animation: none; } }
   button.theme { border: 1px solid var(--line); background: var(--card); color: var(--ink);
     border-radius: 999px; width: 38px; height: 38px; padding: 0; font-size: 17px; line-height: 1; }
   .seg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin-top: 12px; padding: 4px;
@@ -176,6 +184,21 @@
   }
 
   window.refresh = function () { busy(true); Android.refresh(); };
+  var lastShown = null;
+  function isOpenNow(s) {
+    try { return Android.isOpen(s.id || current); } catch (e) { return !!s.open; }
+  }
+  function statusHtml(s) {
+    var open = isOpenNow(s);
+    var crypto = (s.id || current) === "crypto";
+    var label = open ? (crypto ? "Open 24/7" : "Market open") : "Market closed";
+    return "<span class='mkt " + (open ? "open" : "closed") + "' role='status'><i class='dot' aria-hidden='true'></i>" + label + "</span>" +
+      " · Checked " + time(s.fetchedAt) + (open ? " · refreshes hourly" : "");
+  }
+  setInterval(function () {
+    var w = document.getElementById("when");
+    if (lastShown && lastShown.holdings && w) w.innerHTML = statusHtml(lastShown);
+  }, 30000);
   function themeIcon() {
     var dark = document.documentElement.getAttribute("data-theme") === "dark";
     var b = document.getElementById("themeBtn");
@@ -332,7 +355,8 @@
       document.getElementById("foot").innerHTML = "";
       return;
     }
-    when.textContent = "Checked " + time(s.fetchedAt) + " · " + (s.open ? "market open, refreshes hourly" : "market closed");
+    lastShown = s;
+    when.innerHTML = statusHtml(s);
     var errs = (s.errors || []).slice();
     if (s.error) errs.unshift(s.error);
     document.getElementById("err").textContent = errs.join(" · ");

@@ -249,6 +249,16 @@ public final class Engine {
         return isUs(m) ? (mins >= 9 * 60 + 30 && mins <= 16 * 60 + 15) : (mins >= 9 * 60 && mins <= 16 * 60 + 45);
     }
 
+    /** Exact trading hours, for showing open/closed (NSE 9:15–15:30 IST, NYSE 9:30–16:00 ET, crypto always). */
+    static boolean tradingNow(String m) {
+        if (isCrypto(m)) return true;
+        Calendar c = Calendar.getInstance(TimeZone.getTimeZone(zone(m)));
+        int dow = c.get(Calendar.DAY_OF_WEEK);
+        if (dow == Calendar.SATURDAY || dow == Calendar.SUNDAY) return false;
+        int mins = c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE);
+        return isUs(m) ? (mins >= 9 * 60 + 30 && mins < 16 * 60) : (mins >= 9 * 60 + 15 && mins < 15 * 60 + 30);
+    }
+
     static boolean anyMarketOpen() {
         for (String m : MARKETS) {
             if (marketHours(m)) return true;

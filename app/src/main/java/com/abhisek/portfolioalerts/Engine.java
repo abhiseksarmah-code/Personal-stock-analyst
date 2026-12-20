@@ -42,6 +42,16 @@ public final class Engine {
     static final String FEED_URL_CRYPTO = "__FEED_URL_CRYPTO__";
     /** owner/repo whose "latest" release holds the app (replaced at build time). */
     static final String REPO = "__REPO__";
+    /** Read-only GitHub token baked in at build time (repo secret APP_READ_TOKEN); empty while the repo is public. */
+    static final String GH_TOKEN = "__GH_TOKEN__";
+
+    static boolean hasToken() {
+        return GH_TOKEN.length() > 10 && !GH_TOKEN.startsWith("__");
+    }
+
+    static boolean isGitHub(String url) {
+        return url.startsWith("https://raw.githubusercontent.com/") || url.startsWith("https://api.github.com/");
+    }
     static final int UPDATE_ID = 900;
     static final String[] MARKETS = {"india", "us", "crypto"};
     static final String PREFS = "portfolio";
@@ -147,6 +157,7 @@ public final class Engine {
                 "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36");
         c.setRequestProperty("Accept", "application/json,text/html,*/*");
         c.setRequestProperty("Accept-Language", "en-US,en;q=0.9");
+        if (hasToken() && isGitHub(url)) c.setRequestProperty("Authorization", "Bearer " + GH_TOKEN);
         int code = c.getResponseCode();
         InputStream in = code >= 400 ? c.getErrorStream() : c.getInputStream();
         ByteArrayOutputStream out = new ByteArrayOutputStream();

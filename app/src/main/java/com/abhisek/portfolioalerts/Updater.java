@@ -35,6 +35,59 @@ final class Updater {
         return "https://github.com/" + Engine.REPO + "/releases/latest/download/" + name;
     }
 
+    /**
+     * Opens a file of the "latest" release. Public repo: the plain download link. Private repo (token baked in):
+     * the GitHub API asset, following the redirect to the storage link without the token.
+     */
+    static HttpURLConnection openReleaseFile(String name, int readTimeout) throws Exception {
+        if (!Engine.hasToken()) {
+            HttpURLConnection c = (HttpURLConnection) new URL(releaseFile(name) + "?t=" + System.currentTimeMillis()).openConnection();
+            c.setConnectTimeout(20000);
+            c.setReadTimeout(readTimeout);
+            c.setInstanceFollowRedirects(true);
+            return c;
+        }
+        org.json.JSONObject rel = new org.json.JSONObject(
+                Engine.get("https://api.github.com/repos/" + Engine.REPO + "/releases/tags/latest"));
+        org.json.JSONArray assets = rel.getJSONArray("assets");
+        String assetUrl = null;
+        for (int i = 0; i < assets.length(); i++) {
+            if (name.equals(assets.getJSONObject(i).optString("name"))) assetUrl = assets.getJSONObject(i).getString("url");
+        }
+        if (assetUrl == null) throw new Exception(name + " not in the latest release");
+        HttpURLConnection c = (HttpURLConnection) new URL(assetUrl).openConnection();
+        c.setConnectTimeout(20000);
+        c.setReadTimeout(readTimeout);
+        c.setInstanceFollowRedirects(false);
+        c.setRequestProperty("Accept", "application/octet-stream");
+        c.setRequestProperty("Authorization", "Bearer " + Engine.GH_TOKEN);
+        c.setRequestProperty("User-Agent", "FinanceManager");
+        int code = c.getResponseCode();
+        if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
+            String loc = c.getHeaderField("Location");
+            c.disconnect();
+            c = (HttpURLConnection) new URL(loc).openConnection();
+            c.setConnectTimeout(20000);
+            c.setReadTimeout(readTimeout);
+            c.setInstanceFollowRedirects(true);
+        }
+        return c;
+    }
+
+    static String readReleaseText(String name) throws Exception {
+        HttpURLConnection c = openReleaseFile(name, 15000);
+        if (c.getResponseCode() >= 400) throw new Exception("HTTP " + c.getResponseCode());
+        try (InputStream in = c.getInputStream()) {
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[4096];
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            return out.toString("UTF-8");
+        } finally {
+            c.disconnect();
+        }
+    }
+
     @SuppressWarnings("deprecation")
     static int currentVersion(Context ctx) {
         try {
@@ -73,7 +126,7 @@ final class Updater {
         if (now - sp.getLong("updCheck", 0) < minGap) return;
         int latest;
         try {
-            latest = Integer.parseInt(Engine.get(releaseFile("version.txt") + "?t=" + now).trim());
+            latest = Integer.parseInt(readReleaseText("version.txt").trim());
         } catch (Exception e) {
             return; // offline or no release yet: try again next time
         }
@@ -103,11 +156,7 @@ final class Updater {
             }
             sessionId = installer.createSession(params);
             try (PackageInstaller.Session session = installer.openSession(sessionId)) {
-                HttpURLConnection c = (HttpURLConnection) new URL(
-                        releaseFile("PortfolioAlerts.apk") + "?t=" + System.currentTimeMillis()).openConnection();
-                c.setConnectTimeout(20000);
-                c.setReadTimeout(60000);
-                c.setInstanceFollowRedirects(true);
+                HttpURLConnection c = openReleaseFile("PortfolioAlerts.apk", 60000);
                 if (c.getResponseCode() >= 400) throw new Exception("download failed (HTTP " + c.getResponseCode() + ")");
                 try (InputStream in = c.getInputStream();
                      OutputStream out = session.openWrite("PortfolioAlerts.apk", 0, -1)) {

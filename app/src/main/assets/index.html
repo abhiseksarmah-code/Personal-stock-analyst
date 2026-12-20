@@ -49,6 +49,16 @@
   h1 { font-size: 21px; }
   #ov { margin: 10px 16px 0; display: grid; gap: 10px; }
   #sos { margin: 10px 16px 0; }
+  #off { margin: 10px 16px 0; display: grid; gap: 10px; }
+  .orow { display: grid; grid-template-columns: 1fr 130px 34px; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+  .orow:first-of-type { border-top: 0; }
+  .orow input { width: 100%; box-sizing: border-box; border: 1px solid var(--line); background: transparent; color: var(--ink);
+    font: inherit; font-size: 14px; padding: 8px 10px; border-radius: 9px; }
+  .orow input.amt { text-align: right; font-variant-numeric: tabular-nums; }
+  .orow .del { border: 0; background: transparent; color: var(--down); font-size: 20px; line-height: 1; padding: 6px; }
+  .obtns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .obtns button { border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 13px;
+    font-weight: 600; padding: 6px 14px; border-radius: 999px; }
   .sos-card { text-align: center; }
   .sos-note { font-size: 17px; font-weight: 600; line-height: 1.35; padding: 4px 6px 14px; }
   .qrbox { margin: 0 auto; width: min(78vw, 320px); aspect-ratio: 1 / 1; border-radius: 16px; display: flex;
@@ -97,14 +107,15 @@
   .next .pre { color: var(--up); font-weight: 600; }
   button.theme { border: 1px solid var(--line); background: var(--card); color: var(--ink);
     border-radius: 999px; width: 38px; height: 38px; padding: 0; font-size: 17px; line-height: 1; }
-  .seg { display: grid; grid-template-columns: 1.35fr 1fr 0.8fr 1.05fr 0.85fr; gap: 4px; margin-top: 12px; padding: 4px;
+  .seg { display: flex; overflow-x: auto; scrollbar-width: none; gap: 4px; margin-top: 12px; padding: 4px;
     background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
   .seg button { border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 15px;
     font-weight: 600; padding: 8px 0; border-radius: 9px; }
   .seg button.on { background: var(--ink); color: var(--bg); }
   .seg button.sos { background: var(--sell-bg); color: var(--sell); }
   .seg button.sos.on { background: #dc2626; color: #fff; }
-  .seg button { font-size: 14px; padding-left: 2px; padding-right: 2px; white-space: nowrap; }
+  .seg::-webkit-scrollbar { display: none; }
+  .seg button { font-size: 13px; padding-left: 6px; padding-right: 6px; white-space: nowrap; flex: 1 0 auto; }
   .seg .badge { display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 6px; border-radius: 999px;
     font-size: 12px; line-height: 20px; background: var(--buy-bg); color: var(--buy); }
   .seg button.on .badge { background: var(--bg); color: var(--ink); }
@@ -183,6 +194,7 @@
     <button id="seg-india" onclick="openMarket('india')">India<span class="badge" id="badge-india" style="display:none"></span></button>
     <button id="seg-us" onclick="openMarket('us')">US<span class="badge" id="badge-us" style="display:none"></span></button>
     <button id="seg-crypto" onclick="openMarket('crypto')">Crypto<span class="badge" id="badge-crypto" style="display:none"></span></button>
+    <button id="seg-off" onclick="openMarket('off')">Offline</button>
     <button id="seg-sos" class="sos" onclick="openMarket('sos')">SOS</button>
   </div>
 </header>
@@ -197,6 +209,7 @@
 <div class="err" id="err"></div>
 <div class="counts" id="tabs"></div>
 <section id="ov" style="display:none"></section>
+<section id="off" style="display:none"></section>
 <section id="sos" style="display:none">
   <div class="card sos-card">
     <div class="sos-note">Scan the QR code to access my finances.</div>
@@ -281,7 +294,7 @@
     var el = document.getElementById("next");
     if (!el) return;
     if (current === "all") { el.innerHTML = overviewNext(); return; }
-    if (current === "sos") { el.innerHTML = ""; return; }
+    if (current === "sos" || current === "off") { el.innerHTML = ""; return; }
     var m = current;
     if (sess.m !== m || !sess.data || Date.now() - sess.got > 60000 ||
         (sess.data.openAt && Date.now() >= sess.data.openAt) || (sess.data.preAt && Date.now() >= sess.data.preAt) ||
@@ -347,7 +360,7 @@
 
   window.openMarket = function (m) {
     histSel = null;
-    current = ["us", "crypto", "all", "sos"].indexOf(m) >= 0 ? m : "india";
+    current = ["us", "crypto", "all", "sos", "off"].indexOf(m) >= 0 ? m : "india";
     filter = "Action";
     try { localStorage.setItem("market", current); } catch (e) {}
     renderAll();
@@ -509,6 +522,57 @@
 
   var projSel = 5, trendSel = null, trendPeriod = "all";
   try { trendPeriod = localStorage.getItem("trendPeriod") || "all"; } catch (e) {}
+  /** Offline investments: static amounts (₹), stored only on this phone, no growth assumed. */
+  function offlineItems() {
+    try { var a = JSON.parse(Android.offline() || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function offlineTotal() {
+    return offlineItems().reduce(function (t, it) { return t + (Number(it.amount) || 0); }, 0);
+  }
+  function saveOffline(items) { try { Android.saveOffline(JSON.stringify(items)); } catch (e) {} }
+  function parseAmt(v) { var n = Number(String(v).replace(/[^0-9.]/g, "")); return isNaN(n) ? 0 : n; }
+  window.offEdit = function (i, field, el) {
+    var items = offlineItems();
+    if (!items[i]) return;
+    items[i][field] = field === "amount" ? parseAmt(el.value) : el.value.trim();
+    saveOffline(items);
+    renderOffline();
+  };
+  window.offAdd = function () { var items = offlineItems(); items.push({ name: "", amount: 0 }); saveOffline(items); renderOffline(); };
+  window.offDel = function (i) { var items = offlineItems(); items.splice(i, 1); saveOffline(items); renderOffline(); };
+  window.offPaste = function () {
+    var t = "";
+    try { t = Android.clipboardText() || ""; } catch (e) {}
+    var m = t.match(/OFFLINE:(.*)/);
+    var msg = document.getElementById("offMsg");
+    if (!m) { msg.textContent = "No setup code on the clipboard. Copy the line that starts with OFFLINE: and tap again."; return; }
+    var items = m[1].split(";").map(function (p) {
+      var k = p.lastIndexOf("=");
+      return k > 0 ? { name: p.slice(0, k).trim(), amount: parseAmt(p.slice(k + 1)) } : null;
+    }).filter(function (x) { return x && x.name; });
+    if (!items.length) { msg.textContent = "That code had no items."; return; }
+    saveOffline(items);
+    renderOffline();
+    document.getElementById("offMsg").textContent = "Added " + items.length + " items from the clipboard.";
+  };
+  function renderOffline() {
+    var items = offlineItems(), total = offlineTotal();
+    var rows = items.map(function (it, i) {
+      var amtVal = priv ? "" : (it.amount ? Number(it.amount).toLocaleString("en-IN") : "");
+      return "<div class='orow'><input value='" + esc(it.name || "") + "' placeholder='Name' onchange='offEdit(" + i + ",\"name\",this)'>" +
+        "<input class='amt' inputmode='decimal' value='" + amtVal + "' placeholder='" + (priv ? "hidden" : "₹ amount") + "'" + (priv ? " disabled" : "") +
+        " onchange='offEdit(" + i + ",\"amount\",this)'>" +
+        "<button class='del' aria-label='Remove " + esc(it.name || "item") + "' onclick='offDel(" + i + ")'>×</button></div>";
+    }).join("");
+    document.getElementById("off").innerHTML = "<div class='card'><div class='lbl'>Offline investments</div><div class='big'>" + inr(total) + "</div>" +
+      "<div class='meta'>Static values, no growth assumed. Counted in Net worth and its projection.</div>" +
+      "<div style='margin-top:10px'>" + (rows || "<div class='meta'>Nothing added yet.</div>") + "</div>" +
+      "<div class='obtns'><button onclick='offAdd()'>+ Add item</button><button onclick='offPaste()'>Paste setup code</button></div>" +
+      "<div class='meta' id='offMsg'></div>" +
+      "<div class='note'>Stored only on this phone (not on GitHub or in the app download), so it stays private. Edit a name or amount and it saves straight away." +
+      (priv ? " Amounts are hidden: tap Show amounts on the Net worth tab to edit them." : "") + "</div></div>";
+  }
+
   function renderSos() {
     var q = "";
     try { q = Android.sosQr() || ""; } catch (e) {}
@@ -597,7 +661,7 @@
       return "<button class='chip" + (p[0] === trendPeriod ? " on" : "") + "' onclick='setTrend(\"" + p[0] + "\")'>" + p[1] + "</button>";
     }).join("") + "</div>";
     if (S.dates.length < 2) {
-      return "<div class='card'><div class='lbl'>Invested vs value</div>" + chips +
+      return "<div class='card'><div class='lbl'>Market investments · invested vs value</div>" + chips +
         "<div class='meta'>The trend appears after a refresh once price history has loaded.</div></div>";
     }
     var days = 0;
@@ -654,7 +718,7 @@
     var sinceFirst = !days || start === 0;
     var g0 = sinceFirst ? 0 : V[0] - I[0], dg = (V[n - 1] - I[n - 1]) - g0;
     var plabel = sinceFirst ? "Growth since your first buy" : "Growth over the last " + ({ "1w": "week", "1m": "month", "1y": "year", "3y": "3 years" })[trendPeriod];
-    return "<div class='card'><div class='lbl'>Invested vs value</div>" + chips +
+    return "<div class='card'><div class='lbl'>Market investments · invested vs value</div>" + chips +
       "<div class='legend'><span><i class='sw' style='background:var(--s-mine)'></i>Value</span><span><i class='sw' style='background:var(--muted)'></i>Invested</span></div>" +
       sv + "<div class='cap'><b>" + fmtD(D[sel]) + ":</b> value " + inr(V[sel]) + " · invested " + inr(I[sel]) +
       " · <span class='" + (g >= 0 ? "up" : "down") + "'>" + pct(gp) + " (" + inrS(g) + ")</span></div>" +
@@ -683,7 +747,8 @@
       val += b.value * b.toInr; cost += b.cost * b.toInr; day += b.day * b.toInr;
       if (!b.priced) partial = true;
     });
-    var nw = val;
+    var off = offlineTotal();
+    var nw = val + off;
     var gain = val - cost, gainPct = cost > 0 ? gain / cost * 100 : 0, dayPct = val - day > 0 ? day / (val - day) * 100 : 0;
 
     var rows = books.map(function (b) {
@@ -698,11 +763,13 @@
       "<svg viewBox='0 0 24 24' width='16' height='16' aria-hidden='true'><path d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z' fill='none' stroke='currentColor' stroke-width='2'/>" +
       "<circle cx='12' cy='12' r='3' fill='none' stroke='currentColor' stroke-width='2'/>" + (priv ? "<line x1='3' y1='3' x2='21' y2='21' stroke='currentColor' stroke-width='2'/>" : "") +
       "</svg>" + (priv ? "Show amounts" : "Hide amounts") + "</button>";
-    var card1 = "<div class='card'><div class='hdr'><div class='lbl'>Net worth · invested holdings</div>" + eye + "</div><div class='big'>" + inr(nw) + "</div>" +
+    var card1 = "<div class='card'><div class='hdr'><div class='lbl'>Net worth · investments + offline</div>" + eye + "</div><div class='big'>" + inr(nw) + "</div>" +
       "<div class='meta'><span class='" + (day >= 0 ? "up" : "down") + "'>" + pct(dayPct) + " (" + inrS(day) + ")</span> latest session · India, US and crypto day moves</div>" +
-      "<div class='kpis'><div><div class='lbl'>Amount invested</div><b>" + inr(cost) + "</b><div class='meta'>what you paid</div></div>" +
+      "<div class='kpis'><div><div class='lbl'>Market investments</div><b>" + inr(cost) + "</b><div class='meta'>what you paid</div></div>" +
       "<div><div class='lbl'>Total growth</div><b class='" + (gain >= 0 ? "up" : "down") + "'>" + pct(gainPct) + "</b><div class='meta'>" + inrS(gain) + "</div></div></div>" +
-      "<div style='margin-top:10px'>" + rows + "</div>" + fx + (partial ? "<div class='meta'>Some prices missing; tap Refresh.</div>" : "") + "</div>";
+      "<div style='margin-top:10px'>" + rows +
+      (off > 0 ? "<div class='row'><span>Offline<small>" + offlineItems().length + " items · static</small></span><span><b>" + inr(off) +
+        "</b><small>" + Math.round(off / nw * 100) + "% of total</small></span></div>" : "") + "</div>" + fx + (partial ? "<div class='meta'>Some prices missing; tap Refresh.</div>" : "") + "</div>";
 
     // projection
     var base = [0, 0, 0, 0, 0, 0], cons = [0, 0, 0, 0, 0, 0], per = {};
@@ -710,6 +777,10 @@
       var p = projectBook(b); per[b.m] = p;
       for (var y = 0; y <= 5; y++) { base[y] += p.base[y]; cons[y] += p.cons[y]; }
     });
+    if (off > 0) {
+      per.off = { base: [], cons: [] };
+      for (var yo = 0; yo <= 5; yo++) { base[yo] += off; cons[yo] += off; per.off.base.push(off); per.off.cons.push(off); }
+    }
     var yr0 = new Date().getFullYear();
     var labels = ["Now"]; for (var y = 1; y <= 5; y++) labels.push(String(yr0 + y));
     var W = 340, H = 170, L = 46, R = 10, T = 12, B = 146;
@@ -747,15 +818,15 @@
     var cagrC = cons[0] > 0 ? (Math.pow(cons[5] / cons[0], 1 / 5) - 1) * 100 : 0;
     var y1 = base[0] > 0 ? (base[1] / base[0] - 1) * 100 : 0;
     var tbl = "<table class='proj'><tr><th></th><th>Now</th><th>" + labels[1] + "</th><th>" + labels[5] + "</th></tr>" +
-      ["india", "us", "crypto"].filter(function (m) { return per[m]; }).map(function (m) {
-        return "<tr><td>" + MK[m] + "</td><td>" + short(per[m].base[0]) + "</td><td>" + short(per[m].base[1]) + "</td><td>" + short(per[m].base[5]) + "</td></tr>";
+      ["india", "us", "crypto", "off"].filter(function (m) { return per[m]; }).map(function (m) {
+        return "<tr><td>" + (MK[m] || "Offline") + "</td><td>" + short(per[m].base[0]) + "</td><td>" + short(per[m].base[1]) + "</td><td>" + short(per[m].base[5]) + "</td></tr>";
       }).join("") + "<tr><td><b>Total</b></td><td><b>" + short(base[0]) + "</b></td><td><b>" + short(base[1]) + "</b></td><td><b>" + short(base[5]) + "</b></td></tr></table>";
-    var card2 = "<div class='card'><div class='lbl'>5-year projection · invested holdings · ₹</div>" +
+    var card2 = "<div class='card'><div class='lbl'>5-year projection · ₹</div>" +
       "<div class='legend'><span><i class='sw' style='background:var(--s-mine)'></i>Base case</span><span><i class='sw' style='background:var(--muted)'></i>Conservative</span></div>" +
       sv + "<div class='cap'><b>" + labels[projSel] + ":</b> base " + inr(base[projSel]) + " · conservative " + inr(cons[projSel]) + "</div>" +
       "<div class='kpis'><div><div class='lbl'>Next 12 months</div><b class='" + (y1 >= 0 ? "up" : "down") + "'>" + pct(y1) + "</b><div class='meta'>at analysts' average targets</div></div>" +
       "<div><div class='lbl'>5-year yearly growth</div><b>" + pct(cagr) + "</b><div class='meta'>conservative " + pct(cagrC) + "</div></div></div>" + tbl +
-      "<div class='note'>Base case: year 1 moves each stock to its analyst average target; years 2–5 grow at 60% of next year's expected earnings growth, capped at 20% a year (crypto: an assumed 10%). Only what you have bought counts; uninvested cash and future monthly additions are left out. Conservative = half of both. A projection, not a forecast: markets can fall. Targets as of " +
+      "<div class='note'>Base case: year 1 moves each stock to its analyst average target; years 2–5 grow at 60% of next year's expected earnings growth, capped at 20% a year (crypto: an assumed 10%). Only what you have bought counts, plus your offline investments held flat (no growth); uninvested cash and future monthly additions are left out. Conservative = half of both. A projection, not a forecast: markets can fall. Targets as of " +
       esc((all.india && all.india.planUpdated || "").slice(0, 10) || "the last review") + ".</div></div>";
     ov.innerHTML = card1 + trendCard(books, val, cost) + card2;
   }
@@ -764,6 +835,8 @@
     document.getElementById("seg-all").className = current === "all" ? "on" : "";
     document.getElementById("seg-sos").className = "sos" + (current === "sos" ? " on" : "");
     document.getElementById("sos").style.display = current === "sos" ? "block" : "none";
+    document.getElementById("seg-off").className = current === "off" ? "on" : "";
+    document.getElementById("off").style.display = current === "off" ? "grid" : "none";
     ["india", "us", "crypto"].forEach(function (m) {
       document.getElementById("seg-" + m).className = m === current ? "on" : "";
       var st = all[m], n = 0;
@@ -774,6 +847,15 @@
     });
     var ov = document.getElementById("ov");
     var marketParts = ["tiles", "hist", "tabs", "list", "foot"];
+    if (current === "off") {
+      marketParts.forEach(function (id) { document.getElementById(id).style.display = "none"; });
+      ov.style.display = "none";
+      document.getElementById("when").innerHTML = "";
+      document.getElementById("next").innerHTML = "";
+      document.getElementById("err").textContent = "";
+      renderOffline();
+      return;
+    }
     if (current === "sos") {
       renderSos();
       marketParts.forEach(function (id) { document.getElementById(id).style.display = "none"; });

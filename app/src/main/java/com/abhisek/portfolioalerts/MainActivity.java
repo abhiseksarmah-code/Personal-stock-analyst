@@ -176,6 +176,42 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> applyTheme(theme));
         }
 
+        /** Offline investments (JSON list of {name, amount}), kept only on this phone. */
+        @JavascriptInterface
+        public void saveOffline(String json) {
+            Updater.prefs(getApplicationContext()).edit().putString("offline", json == null ? "[]" : json).apply();
+        }
+
+        @JavascriptInterface
+        public String offline() {
+            return Updater.prefs(getApplicationContext()).getString("offline", "");
+        }
+
+        /** Text on the clipboard, for the one-tap offline setup. */
+        @JavascriptInterface
+        public String clipboardText() {
+            final String[] out = {""};
+            final java.util.concurrent.CountDownLatch done = new java.util.concurrent.CountDownLatch(1);
+            runOnUiThread(() -> {
+                try {
+                    android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                    if (cm != null && cm.hasPrimaryClip() && cm.getPrimaryClip().getItemCount() > 0) {
+                        CharSequence t = cm.getPrimaryClip().getItemAt(0).coerceToText(MainActivity.this);
+                        out[0] = t == null ? "" : t.toString();
+                    }
+                } catch (Exception ignored) {
+                    // nothing to paste
+                }
+                done.countDown();
+            });
+            try {
+                done.await(2, java.util.concurrent.TimeUnit.SECONDS);
+            } catch (InterruptedException ignored) {
+                Thread.currentThread().interrupt();
+            }
+            return out[0];
+        }
+
         /** The SOS QR image (a data URL), kept in the app's private storage on the phone. */
         @JavascriptInterface
         public void saveSosQr(String dataUrl) {

@@ -51,7 +51,6 @@
   h1 { font-size: 21px; }
   #ov { margin: 10px 16px 0; display: grid; gap: 10px; }
   #sos { margin: 10px 16px 0; }
-  #off { margin: 10px 16px 0; display: grid; gap: 10px; }
   .orow { display: grid; grid-template-columns: 1fr 130px 34px; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
   .orow:first-of-type { border-top: 0; }
   .orow input { width: 100%; box-sizing: border-box; border: 1px solid var(--line); background: transparent; color: var(--ink);
@@ -196,7 +195,6 @@
     <button id="seg-india" onclick="openMarket('india')">India<span class="badge" id="badge-india" style="display:none"></span></button>
     <button id="seg-us" onclick="openMarket('us')">US<span class="badge" id="badge-us" style="display:none"></span></button>
     <button id="seg-crypto" onclick="openMarket('crypto')">Crypto<span class="badge" id="badge-crypto" style="display:none"></span></button>
-    <button id="seg-off" onclick="openMarket('off')">Offline</button>
     <button id="seg-sos" class="sos" onclick="openMarket('sos')">SOS</button>
   </div>
 </header>
@@ -211,7 +209,6 @@
 <div class="err" id="err"></div>
 <div class="counts" id="tabs"></div>
 <section id="ov" style="display:none"></section>
-<section id="off" style="display:none"></section>
 <section id="sos" style="display:none">
   <div class="card sos-card">
     <div class="sos-note">Scan the QR code to access my finances.</div>
@@ -296,7 +293,7 @@
     var el = document.getElementById("next");
     if (!el) return;
     if (current === "all") { el.innerHTML = overviewNext(); return; }
-    if (current === "sos" || current === "off") { el.innerHTML = ""; return; }
+    if (current === "sos") { el.innerHTML = ""; return; }
     var m = current;
     if (sess.m !== m || !sess.data || Date.now() - sess.got > 60000 ||
         (sess.data.openAt && Date.now() >= sess.data.openAt) || (sess.data.preAt && Date.now() >= sess.data.preAt) ||
@@ -362,7 +359,7 @@
 
   window.openMarket = function (m) {
     histSel = null;
-    current = ["us", "crypto", "all", "sos", "off"].indexOf(m) >= 0 ? m : "india";
+    current = ["us", "crypto", "all", "sos"].indexOf(m) >= 0 ? m : "india";
     filter = "Action";
     try { localStorage.setItem("market", current); } catch (e) {}
     renderAll();
@@ -538,10 +535,10 @@
     if (!items[i]) return;
     items[i][field] = field === "amount" ? parseAmt(el.value) : el.value.trim();
     saveOffline(items);
-    renderOffline();
+    renderOverview();
   };
-  window.offAdd = function () { var items = offlineItems(); items.push({ name: "", amount: 0 }); saveOffline(items); renderOffline(); };
-  window.offDel = function (i) { var items = offlineItems(); items.splice(i, 1); saveOffline(items); renderOffline(); };
+  window.offAdd = function () { var items = offlineItems(); items.push({ name: "", amount: 0 }); saveOffline(items); renderOverview(); };
+  window.offDel = function (i) { var items = offlineItems(); items.splice(i, 1); saveOffline(items); renderOverview(); };
   window.offPaste = function () {
     var t = "";
     try { t = Android.clipboardText() || ""; } catch (e) {}
@@ -554,10 +551,14 @@
     }).filter(function (x) { return x && x.name; });
     if (!items.length) { msg.textContent = "That code had no items."; return; }
     saveOffline(items);
-    renderOffline();
-    document.getElementById("offMsg").textContent = "Added " + items.length + " items from the clipboard.";
+    offOpen = true;
+    renderOverview();
+    var mm = document.getElementById("offMsg");
+    if (mm) mm.textContent = "Added " + items.length + " items from the clipboard.";
   };
-  function renderOffline() {
+  var offOpen = false;
+  window.offToggle = function () { offOpen = !offOpen; renderOverview(); };
+  function offlineCard() {
     var items = offlineItems(), total = offlineTotal();
     var rows = items.map(function (it, i) {
       var amtVal = priv ? "" : (it.amount ? Number(it.amount).toLocaleString("en-IN") : "");
@@ -566,13 +567,18 @@
         " onchange='offEdit(" + i + ",\"amount\",this)'>" +
         "<button class='del' aria-label='Remove " + esc(it.name || "item") + "' onclick='offDel(" + i + ")'>×</button></div>";
     }).join("");
-    document.getElementById("off").innerHTML = "<div class='card'><div class='lbl'>Offline investments</div><div class='big'>" + inr(total) + "</div>" +
-      "<div class='meta'>Static values, no growth assumed. Counted in Net worth and its projection.</div>" +
+    var head = "<div class='hdr'><div class='lbl'>Offline investments · " + inr(total) + "</div>" +
+      "<button class='eye' onclick='offToggle()'>" + (offOpen ? "Done" : "Edit") + "</button></div>";
+    if (!offOpen) {
+      return "<div class='card'>" + head + "<div class='meta'>" + (items.length ? items.map(function (it) { return esc(it.name || "Item"); }).join(" · ") : "None added yet. Tap Edit to add them.") +
+        "</div><div class='meta'>Static, no growth assumed; counted in net worth and the projection.</div></div>";
+    }
+    return "<div class='card'>" + head +
       "<div style='margin-top:10px'>" + (rows || "<div class='meta'>Nothing added yet.</div>") + "</div>" +
       "<div class='obtns'><button onclick='offAdd()'>+ Add item</button><button onclick='offPaste()'>Paste setup code</button></div>" +
       "<div class='meta' id='offMsg'></div>" +
-      "<div class='note'>Stored only on this phone (not on GitHub or in the app download), so it stays private. Edit a name or amount and it saves straight away." +
-      (priv ? " Amounts are hidden: tap Show amounts on the Net worth tab to edit them." : "") + "</div></div>";
+      "<div class='note'>Stored only on this phone (not on GitHub or in the app download), so it stays private. Edits save straight away." +
+      (priv ? " Amounts are hidden: tap Show amounts above to edit them." : "") + "</div></div>";
   }
 
   function renderSos() {
@@ -830,15 +836,13 @@
       "<div><div class='lbl'>5-year yearly growth</div><b>" + pct(cagr) + "</b><div class='meta'>conservative " + pct(cagrC) + "</div></div></div>" + tbl +
       "<div class='note'>Base case: year 1 moves each stock to its analyst average target; years 2–5 grow at 60% of next year's expected earnings growth, capped at 20% a year (crypto: an assumed 10%). Only what you have bought counts, plus your offline investments held flat (no growth); uninvested cash and future monthly additions are left out. Conservative = half of both. A projection, not a forecast: markets can fall. Targets as of " +
       esc((all.india && all.india.planUpdated || "").slice(0, 10) || "the last review") + ".</div></div>";
-    ov.innerHTML = card1 + trendCard(books, val, cost) + card2;
+    ov.innerHTML = card1 + trendCard(books, val, cost) + card2 + offlineCard();
   }
 
   function renderAll() {
     document.getElementById("seg-all").className = current === "all" ? "on" : "";
     document.getElementById("seg-sos").className = "sos" + (current === "sos" ? " on" : "");
     document.getElementById("sos").style.display = current === "sos" ? "block" : "none";
-    document.getElementById("seg-off").className = current === "off" ? "on" : "";
-    document.getElementById("off").style.display = current === "off" ? "grid" : "none";
     ["india", "us", "crypto"].forEach(function (m) {
       document.getElementById("seg-" + m).className = m === current ? "on" : "";
       var st = all[m], n = 0;
@@ -849,15 +853,6 @@
     });
     var ov = document.getElementById("ov");
     var marketParts = ["tiles", "hist", "tabs", "list", "foot"];
-    if (current === "off") {
-      marketParts.forEach(function (id) { document.getElementById(id).style.display = "none"; });
-      ov.style.display = "none";
-      document.getElementById("when").innerHTML = "";
-      document.getElementById("next").innerHTML = "";
-      document.getElementById("err").textContent = "";
-      renderOffline();
-      return;
-    }
     if (current === "sos") {
       renderSos();
       marketParts.forEach(function (id) { document.getElementById(id).style.display = "none"; });

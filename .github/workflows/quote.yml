@@ -1,0 +1,32 @@
+name: Quick quote
+
+on:
+  workflow_dispatch:
+    inputs:
+      symbols:
+        description: "Yahoo symbols, comma separated"
+        required: true
+
+jobs:
+  quote:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Last close, currency and exchange for each symbol
+        env:
+          SYMS: ${{ github.event.inputs.symbols }}
+        run: |
+          pip install -q yfinance >/dev/null 2>&1 || true
+          python3 - <<'PY'
+          import os, yfinance as yf
+          for s in [x.strip() for x in os.environ["SYMS"].split(",") if x.strip()]:
+              try:
+                  t = yf.Ticker(s); h = t.history(period="6mo")
+                  i = {}
+                  try: i = t.info
+                  except Exception: pass
+                  c = h["Close"]
+                  print("QUOTE %-10s %s close %.4f ccy %s exch %s name %s 52wH %.2f 1m %+.1f%%" % (s, h.index[-1].date(), c.iloc[-1],
+                        i.get("currency"), i.get("exchange"), (i.get("longName") or i.get("shortName")), c.max(), (c.iloc[-1]/c.iloc[-22]-1)*100))
+              except Exception as e:
+                  print("QUOTE %-10s FAIL %s" % (s, str(e)[:100]))
+          PY

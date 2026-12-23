@@ -6,6 +6,10 @@ on:
       symbols:
         description: "Yahoo symbols, comma separated"
         required: true
+      history:
+        description: "Also print daily closes for this many months (0 = no)"
+        required: false
+        default: "0"
 
 jobs:
   quote:
@@ -14,6 +18,7 @@ jobs:
       - name: Last close, currency and exchange for each symbol
         env:
           SYMS: ${{ github.event.inputs.symbols }}
+          HIST: ${{ github.event.inputs.history }}
         run: |
           pip install -q yfinance >/dev/null 2>&1 || true
           python3 - <<'PY'
@@ -27,6 +32,10 @@ jobs:
                   c = h["Close"]
                   print("QUOTE %-10s %s close %.4f ccy %s exch %s name %s 52wH %.2f 1m %+.1f%%" % (s, h.index[-1].date(), c.iloc[-1],
                         i.get("currency"), i.get("exchange"), (i.get("longName") or i.get("shortName")), c.max(), (c.iloc[-1]/c.iloc[-22]-1)*100))
+                  m = int(os.environ.get("HIST") or 0)
+                  if m:
+                      for d, v in t.history(period="%dmo" % m)["Close"].items():
+                          print("HIST %s %s %.4f" % (s, d.date(), v))
               except Exception as e:
                   print("QUOTE %-10s FAIL %s" % (s, str(e)[:100]))
           PY

@@ -1,7 +1,7 @@
 {
  "id": "us",
- "updated": "2026-12-22T08:10:00+04:00",
- "summary": "22 Dec: S&P +0.66% to 7,349. Half-tranche days to 23 Dec: Alphabet about $470 (limit $297), MercadoLibre about $154 (limit $1,518), Nu about $123 (limit $13.46); Lilly stays Buy, about $408 (limit $1,363.74). No Entry changes, nothing to sell.",
+ "updated": "2026-12-23T07:30:00+04:00",
+ "summary": "23 Dec: S&P -0.42% to 7,318 on chip curbs; S&P Global cut Nvidia's credit rating (Hold, no sale). Last half-tranche day: Alphabet about $470 (limit $297), MercadoLibre about $154 (limit $1,518), Nu about $123 (limit $13.46); Lilly Buy, about $408 (limit $1,363.74). No Entry or tag changes.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
  "fractional": true,
@@ -65,7 +65,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $141.50 on 21 Dec (+0.2%), 8.8% above cost. The House passed the chip export-control bill 331-0 and it goes to Trump: chip tracking and congressional power over exports. EPS forecasts not re-checked today. Plan full at 5 shares: Hold",
+   "note": "$134.91 on 22 Dec (-4.6%), 3.8% above cost. S&P cut its credit rating to AA- (negative outlook) over executive-oversight failures and export-control probes; no violation or restatement found. Plan full: Hold. Sell if a violation, restatement or CEO exit is confirmed",
    "targetWeight": 0.06,
    "group": "AI chips",
    "lots": [
@@ -93,7 +93,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $400 on 21 Dec (+2.4%), 31% above Entry and past the $350.75 ceiling. Reported to be arranging more than $50B of financing for OpenAI's custom chip, a risk to watch. Wait for $311.10",
+   "note": "Down about 3% on 22 Dec with chips (SMH -4.7%); close not verified, still far above the $350.75 ceiling. Wait for $311.10",
    "targetWeight": 0.07,
    "group": "AI chips",
    "analystTarget": 502.07,
@@ -114,7 +114,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $358 on 21 Dec (not verified), 5.6% above cost. About 13.1% of the plan, inside the 12-15% band: Hold, no more TSMC buys",
+   "note": "Fell more than 2% in Asia on 22 Dec; US close not verified. About 12.5-13% of the plan, inside the 12-15% band: Hold, no more TSMC buys",
    "targetWeight": 0.11,
    "group": "AI chips",
    "lots": [
@@ -142,7 +142,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $101.50 early on 21 Dec (not verified), near cost. 8.4% of the plan vs a 4% target: Hold, no adds",
+   "note": "Sold off with AI networking on 22 Dec (about $92 intraday, not verified, ~9% below cost); no company news. About 7.6% of the plan vs a 4% target: Hold, no adds",
    "targetWeight": 0.04,
    "group": "AI chips",
    "lots": [
@@ -175,7 +175,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $1,488.75 on 21 Dec (+2.2%, partly verified), 7.9% above Entry and 2.7% above cost. Half-tranche days 22-23 Dec: buy about $154 (0.10 shares), limit $1,518. Full add only at or below $1,407.60",
+   "note": "$1,508.90 on 22 Dec (+1.35%), 9.3% above Entry and 4.1% above cost. Last half-tranche day 23 Dec: buy about $154 (0.10 shares), limit $1,518. Full add only at or below $1,407.60",
    "targetWeight": 0.11,
    "lots": [
     {
@@ -202,7 +202,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$12.88 on 21 Dec (+0.9%), 5.2% above Entry and cost. Half-tranche days 22-23 Dec: add about $123 (9.5 shares), limit $13.46, filling the 10% plan",
+   "note": "22 Dec close not verified (about $12.96 intraday). Last half-tranche day 23 Dec: add about $123 (9.5 shares), limit $13.46, filling the 10% plan",
    "targetWeight": 0.1,
    "lots": [
     {
@@ -229,7 +229,7 @@
    "analystTag": null,
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "Last verified $59.83 (18 Dec), 8.9% below cost. Truist cut its target to $94 from $112, still Buy. Plan capped at the 14 shares owned; no more buys until Q4 results (early Feb). Hold",
+   "note": "22 Dec close not verified (about $60.60 intraday, ~8% below cost). Plan capped at the 14 shares owned; no more buys until Q4 results (early Feb). Hold",
    "targetWeight": 0.085,
    "lots": [
     {
@@ -256,7 +256,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Last verified $712.46 (18 Dec); about 2% higher on 21 Dec (not verified). Past the $687.70 ceiling: Wait for $609.96, no half tranche",
+   "note": "About $734 intraday on 22 Dec (close not verified), well past the $687.70 ceiling: Wait for $609.96, no half tranche",
    "targetWeight": 0.09,
    "analystTarget": 841.31,
    "epsGrowthNextYear": 0.2112,
@@ -276,7 +276,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$290.16 on 21 Dec (+2.7%), 7.5% above Entry. Half-tranche days 22-23 Dec: buy about $470 (1.6 shares), limit $297. Includes the unfilled first tranche, which the app's own figure leaves out",
+   "note": "$289.92 on 22 Dec (-0.1%), 7.4% above Entry. Last half-tranche day 23 Dec: buy about $470 (1.6 shares), limit $297. Includes the unfilled first tranche, which the app's own figure leaves out",
    "targetWeight": 0.115,
    "analystTarget": 391.43,
    "epsGrowthNextYear": 0.1965,
@@ -296,7 +296,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $269.60 on 21 Dec (+2%, midday), 12% above Entry and over the $264 half-tranche limit: no half tranche. Wait for $244.80",
+   "note": "22 Dec close not verified; $269.60 on 21 Dec was over the $264 half-tranche limit. Half tranche (about $245) only at or below $264 on 23 Dec; otherwise Wait for $244.80",
    "targetWeight": 0.06,
    "analystTarget": 327.2,
    "epsGrowthNextYear": 0.1384,
@@ -316,7 +316,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $1,315 on 21 Dec, 1.6% below Entry; no news. Buy about $408 (0.31 shares), limit $1,363.74",
+   "note": "$1,314.47 on 21 Dec, 1.7% below Entry; 22 Dec close not verified, no news. Buy about $408 (0.31 shares), limit $1,363.74",
    "targetWeight": 0.05,
    "analystTarget": 1528.23,
    "epsGrowthNextYear": 0.4346,

@@ -496,6 +496,8 @@ public final class Engine {
         double[] cost = new double[nH], gap = new double[nH];
         for (int i = 0; i < nH; i++) {
             JSONObject h = holdings.getJSONObject(i);
+            // Tracked-only holdings (the ETF core, bought with separate money) sit outside the plan's cash.
+            if (h.optBoolean("trackOnly", false)) continue;
             double b = h.optDouble("boughtShares", 0);
             double av = h.isNull("avgCost") ? 0 : h.optDouble("avgCost", 0);
             cost[i] = b * (av > 0 ? av : h.optDouble("entry", 0));
@@ -570,7 +572,8 @@ public final class Engine {
             double avg = h.isNull("avgCost") ? 0 : h.optDouble("avgCost", 0);
             double bought = h.optDouble("boughtShares", 0);
             // Planned size follows the cash: shares owned + what the available balance funds at the entry price.
-            double planned = h.has("targetWeight") || rules.has("reservePct")
+            boolean trackOnly = h.optBoolean("trackOnly", false);
+            double planned = trackOnly ? h.optDouble("boughtShares", 0) : h.has("targetWeight") || rules.has("reservePct")
                     ? bought + (entry > 0 ? gap[i] / entry : 0) : h.optDouble("plannedShares", 0);
             h.put("plannedShares", planned);
             h.put("toBuy", gap[i]);
@@ -608,7 +611,7 @@ public final class Engine {
                     pfInvested += (avg > 0 ? avg : entry) * bought;
                     pfPriced++;
                 }
-                double weight = owned ? p * bought / capital : 0;
+                double weight = owned && !trackOnly ? p * bought / capital : 0;
                 h.put("value", p * bought);
                 h.put("weight", weight * 100);
                 if (owned && avg > 0) h.put("gainPct", (p / avg - 1) * 100);
@@ -622,7 +625,10 @@ public final class Engine {
                         ? "buy about " + money(cs, nextLot * entry) + " more (" + shares(nextLot, true) + " shares)"
                         : "buy about " + Math.max(1, Math.round(nextLot)) + " more";
 
-                if ("Sell".equals(tag)) {
+                if (trackOnly) {
+                    signal = "Sell".equals(tag) ? "Sell" : "Hold";
+                    reason = h.optString("note", "Long-term core holding, tracked only");
+                } else if ("Sell".equals(tag)) {
                     signal = "Sell";
                     reason = h.optString("note", "Latest review: thesis broken");
                 } else if (!owned) {

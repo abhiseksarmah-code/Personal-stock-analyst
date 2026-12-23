@@ -966,14 +966,15 @@
     list.innerHTML = shown.length ? shown.map(function (h) {
       var cost = h.boughtShares > 0 && h.avgCost
         ? " · Your cost " + money(s, h.avgCost) + (h.gainPct != null ? " (" + pct(h.gainPct) + ")" : "") : "";
-      var owned = h.boughtShares > 0 ? "Owned " + shares(s, h.boughtShares) + " of " + shares(s, h.plannedShares) + unit()
+      var owned = h.trackOnly ? "Owned " + shares(s, h.boughtShares) + " units · worth " + money(s, h.value, 0)
+        : h.boughtShares > 0 ? "Owned " + shares(s, h.boughtShares) + " of " + shares(s, h.plannedShares) + unit()
         : "Plan: " + shares(s, h.plannedShares) + unit();
       return "<div class='card'>" +
         "<div class='row'><div class='name'>" + esc(h.name) + "<span class='cap'>" + esc(h.cap || "") + "</span></div>" +
         "<span class='chip " + cls(h.signal) + "'>" + esc(h.signal) + "</span></div>" +
         "<div class='price'>" + money(s, h.price) + "<span class='chg " + (h.changePct >= 0 ? "up" : "down") + "'>" +
         pct(h.changePct) + "</span></div>" +
-        "<div class='meta'>Entry " + money(s, h.entry) + cost + "</div>" +
+        "<div class='meta'>" + (h.trackOnly ? "ETF core, separate from the stock plan" : "Entry " + money(s, h.entry)) + cost + "</div>" +
         "<div class='meta'>" + owned + (h.weight ? " · " + h.weight.toFixed(1) + "% of portfolio" : "") + "</div>" +
         "<div class='reason'>" + esc(h.reason) + "</div>" +
         (h.note ? "<div class='note'>" + esc(h.note) + "</div>" : "") +

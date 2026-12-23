@@ -1,6 +1,6 @@
 {
  "id": "us",
- "updated": "2026-12-23T07:30:00+04:00",
+ "updated": "2026-12-23T23:40:00+04:00",
  "summary": "23 Dec: S&P -0.42% to 7,318 on chip curbs; S&P Global cut Nvidia's credit rating (Hold, no sale). Last half-tranche day: Alphabet about $470 (limit $297), MercadoLibre about $154 (limit $1,518), Nu about $123 (limit $13.46); Lilly Buy, about $408 (limit $1,363.74). No Entry or tag changes.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
@@ -321,6 +321,131 @@
    "analystTarget": 1528.23,
    "epsGrowthNextYear": 0.4346,
    "growth": 0.2
+  },
+  {
+   "name": "iShares Nasdaq 100 (UCITS)",
+   "symbol": "CNDX",
+   "yahoo": "CNDX.L",
+   "google": "CNDX:LON",
+   "cap": "ETF",
+   "trackOnly": true,
+   "entry": 1724.1293,
+   "boughtShares": 1.16,
+   "avgCost": 1724.1293,
+   "analystTag": null,
+   "thesisOk": true,
+   "nextBuyFrom": "",
+   "note": "US large-cap tech index, Irish UCITS (London, USD). Recorded 23 Dec 2026 from your broker: cost $1999.99, worth $1852.77 (-7.4%). Core holding, tracked only; outside the stock plan's cash.",
+   "lots": [
+    {
+     "date": "2026-12-23",
+     "shares": 1.16,
+     "price": 1724.1293
+    }
+   ],
+   "analystTarget": null,
+   "epsGrowthNextYear": null,
+   "growth": 0.1
+  },
+  {
+   "name": "Roundhill Memory ETF",
+   "symbol": "DRAM",
+   "yahoo": "DRAM",
+   "google": "DRAM:BATS",
+   "cap": "ETF",
+   "trackOnly": true,
+   "entry": 53.2058,
+   "boughtShares": 38,
+   "avgCost": 53.2058,
+   "analystTag": null,
+   "thesisOk": true,
+   "nextBuyFrom": "",
+   "note": "Memory-chip makers; US-listed. Recorded 23 Dec 2026 from your broker: cost $2021.82, worth $1540.90 (-23.8%). Core holding, tracked only; outside the stock plan's cash.",
+   "lots": [
+    {
+     "date": "2026-12-23",
+     "shares": 38,
+     "price": 53.2058
+    }
+   ],
+   "analystTarget": null,
+   "epsGrowthNextYear": null,
+   "growth": 0.1
+  },
+  {
+   "name": "Vanguard Total International",
+   "symbol": "VXUS",
+   "yahoo": "VXUS",
+   "google": "VXUS:NASDAQ",
+   "cap": "ETF",
+   "trackOnly": true,
+   "entry": 83.717,
+   "boughtShares": 23.89,
+   "avgCost": 83.717,
+   "analystTag": null,
+   "thesisOk": true,
+   "nextBuyFrom": "",
+   "note": "All stocks outside the US; US-listed. Recorded 23 Dec 2026 from your broker: cost $2000.00, worth $1857.77 (-7.1%). Core holding, tracked only; outside the stock plan's cash.",
+   "lots": [
+    {
+     "date": "2026-12-23",
+     "shares": 23.89,
+     "price": 83.717
+    }
+   ],
+   "analystTarget": null,
+   "epsGrowthNextYear": null,
+   "growth": 0.07
+  },
+  {
+   "name": "VanEck Semiconductor (UCITS)",
+   "symbol": "SMH",
+   "yahoo": "SMH.L",
+   "google": "SMH:LON",
+   "cap": "ETF",
+   "trackOnly": true,
+   "entry": 106.6832,
+   "boughtShares": 8.08,
+   "avgCost": 106.6832,
+   "analystTag": null,
+   "thesisOk": true,
+   "nextBuyFrom": "",
+   "note": "Global chip makers, Irish UCITS (London, USD). Recorded 23 Dec 2026 from your broker: cost $862.00, worth $684.46 (-20.6%). Core holding, tracked only; outside the stock plan's cash.",
+   "lots": [
+    {
+     "date": "2026-12-23",
+     "shares": 8.08,
+     "price": 106.6832
+    }
+   ],
+   "analystTarget": null,
+   "epsGrowthNextYear": null,
+   "growth": 0.1
+  },
+  {
+   "name": "Vanguard Total US Stock Market",
+   "symbol": "VTI",
+   "yahoo": "VTI",
+   "google": "VTI:NYSEARCA",
+   "cap": "ETF",
+   "trackOnly": true,
+   "entry": 375.7692,
+   "boughtShares": 5.2,
+   "avgCost": 375.7692,
+   "analystTag": null,
+   "thesisOk": true,
+   "nextBuyFrom": "",
+   "note": "Whole US market; US-listed. Recorded 23 Dec 2026 from your broker: cost $1954.00, worth $1878.63 (-3.9%). Core holding, tracked only; outside the stock plan's cash.",
+   "lots": [
+    {
+     "date": "2026-12-23",
+     "shares": 5.2,
+     "price": 375.7692
+    }
+   ],
+   "analystTarget": null,
+   "epsGrowthNextYear": null,
+   "growth": 0.08
   }
  ],
  "contributions": [
@@ -330,5 +455,10 @@
    "note": "Initial AED 40,000"
   }
  ],
- "projectionAsOf": "2026-12-19"
+ "projectionAsOf": "2026-12-19",
+ "etfCore": {
+  "recorded": "2026-12-23",
+  "cost": 8837.81,
+  "note": "Five ETFs bought with money outside the AED 40,000 stock plan; tracked only (trackOnly), excluded from capital, cash and buy sizing."
+ }
 }

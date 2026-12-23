@@ -340,7 +340,8 @@
     {
      "date": "2026-12-23",
      "shares": 1.16,
-     "price": 1724.1293
+     "price": 1724.1293,
+     "undated": true
     }
    ],
    "analystTarget": null,
@@ -365,7 +366,8 @@
     {
      "date": "2026-12-23",
      "shares": 38,
-     "price": 53.2058
+     "price": 53.2058,
+     "undated": true
     }
    ],
    "analystTarget": null,
@@ -390,7 +392,8 @@
     {
      "date": "2026-12-23",
      "shares": 23.89,
-     "price": 83.717
+     "price": 83.717,
+     "undated": true
     }
    ],
    "analystTarget": null,
@@ -415,7 +418,8 @@
     {
      "date": "2026-12-23",
      "shares": 8.08,
-     "price": 106.6832
+     "price": 106.6832,
+     "undated": true
     }
    ],
    "analystTarget": null,
@@ -440,7 +444,8 @@
     {
      "date": "2026-12-23",
      "shares": 5.2,
-     "price": 375.7692
+     "price": 375.7692,
+     "undated": true
     }
    ],
    "analystTarget": null,

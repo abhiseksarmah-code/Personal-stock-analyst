@@ -873,6 +873,9 @@ public final class Engine {
         final String date;
         final double shares, price;
 
+        /** Bought on a date we don't know: the "date" is when it was recorded, not when it was bought. */
+        boolean undated;
+
         Lot(String date, double shares, double price) {
             this.date = date;
             this.shares = shares;
@@ -890,7 +893,9 @@ public final class Engine {
             if (l == null) continue;
             double sh = l.optDouble("shares", 0), pr = l.optDouble("price", 0);
             if (!(sh > 0) || !(pr > 0)) continue;
-            out.add(new Lot(l.optString("date", fallbackDate), sh, pr));
+            Lot lot = new Lot(l.optString("date", fallbackDate), sh, pr);
+            lot.undated = l.optBoolean("undated", false);
+            out.add(lot);
             counted += sh;
             countedCost += sh * pr;
         }
@@ -1049,7 +1054,7 @@ public final class Engine {
                 if (map == null) continue;
                 java.util.Map.Entry<String, Double> ce = map.floorEntry(d), pe = map.floorEntry(dp);
                 for (Lot l : ownedLots.get(j)) {
-                    if (l.date.compareTo(dp) <= 0) {
+                    if (l.undated || l.date.compareTo(dp) <= 0) {
                         if (ce == null || pe == null) continue;
                         num += l.shares * (ce.getValue() - pe.getValue());
                         den += l.shares * pe.getValue();
@@ -1112,6 +1117,7 @@ public final class Engine {
                 continue;
             }
             for (Lot l : ownedLots.get(j)) {
+                if (l.undated) continue;  // no buy date, so no fair index comparison
                 java.util.Map.Entry<String, Double> e = index.floorEntry(l.date);
                 if (e == null) e = index.ceilingEntry(l.date);
                 if (e == null) continue;

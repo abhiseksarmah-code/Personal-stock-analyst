@@ -1,7 +1,7 @@
 {
  "id": "us",
- "updated": "2026-12-23T23:40:00+04:00",
- "summary": "23 Dec: S&P -0.42% to 7,318 on chip curbs; S&P Global cut Nvidia's credit rating (Hold, no sale). Last half-tranche day: Alphabet about $470 (limit $297), MercadoLibre about $154 (limit $1,518), Nu about $123 (limit $13.46); Lilly Buy, about $408 (limit $1,363.74). No Entry or tag changes.",
+ "updated": "2026-12-24T08:30:00+04:00",
+ "summary": "24 Dec: S&P +0.82% to 7,378 as chips rebounded (Nvidia +4.4%) and the US-China trade truce was extended to July. Tranche 2 closed: Alphabet Buy to Wait, MercadoLibre and Nu Buy more to Hold; unfilled half tranches roll into tranche 3 (20 Jan). Lilly stays Buy, about $408 (limit $1,363.74). No Entry changes.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
  "fractional": true,
@@ -65,7 +65,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$134.91 on 22 Dec (-4.6%), 3.8% above cost. S&P cut its credit rating to AA- (negative outlook) over executive-oversight failures and export-control probes; no violation or restatement found. Plan full: Hold. Sell if a violation, restatement or CEO exit is confirmed",
+   "note": "$140.81 on 23 Dec (+4.4%) on a report that SpaceX will buy $250B of its chips; 8.3% above cost, about 6.5% of the plan. Credit cut and probes unchanged: Hold. Sell if a violation, restatement or CEO exit is confirmed",
    "targetWeight": 0.06,
    "group": "AI chips",
    "lots": [
@@ -93,7 +93,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Down about 3% on 22 Dec with chips (SMH -4.7%); close not verified, still far above the $350.75 ceiling. Wait for $311.10",
+   "note": "$399.65 on 23 Dec (+2.75%), 31% above Entry and far past the $350.75 ceiling: Wait for $311.10",
    "targetWeight": 0.07,
    "group": "AI chips",
    "analystTarget": 502.07,
@@ -114,7 +114,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Fell more than 2% in Asia on 22 Dec; US close not verified. About 12.5-13% of the plan, inside the 12-15% band: Hold, no more TSMC buys",
+   "note": "About $343 midday on 23 Dec (-1.1%; close not verified). About 12.6% of the plan, inside the 12-15% band: Hold, no more TSMC buys",
    "targetWeight": 0.11,
    "group": "AI chips",
    "lots": [
@@ -142,7 +142,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "Sold off with AI networking on 22 Dec (about $92 intraday, not verified, ~9% below cost); no company news. About 7.6% of the plan vs a 4% target: Hold, no adds",
+   "note": "$96.99 on 23 Dec (+3.9%), 4.1% below cost; no company news. About 8% of the plan vs a 4% target: Hold, no adds",
    "targetWeight": 0.04,
    "group": "AI chips",
    "lots": [
@@ -175,7 +175,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$1,508.90 on 22 Dec (+1.35%), 9.3% above Entry and 4.1% above cost. Last half-tranche day 23 Dec: buy about $154 (0.10 shares), limit $1,518. Full add only at or below $1,407.60",
+   "note": "23 Dec close not verified ($1,508.90 on 22 Dec, 9% above Entry). Tranche 2 closed: Hold. Unfilled half tranche rolls into tranche 3 (20 Jan); full add at or below $1,407.60",
    "targetWeight": 0.11,
    "lots": [
     {
@@ -202,7 +202,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "22 Dec close not verified (about $12.96 intraday). Last half-tranche day 23 Dec: add about $123 (9.5 shares), limit $13.46, filling the 10% plan",
+   "note": "23 Dec close not verified (about $12.96 on 22 Dec). Tranche 2 closed: Hold. The 9.5-share top-up rolls into tranche 3 (20 Jan) unless it falls to $12.48",
    "targetWeight": 0.1,
    "lots": [
     {
@@ -229,7 +229,7 @@
    "analystTag": null,
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "22 Dec close not verified (about $60.60 intraday, ~8% below cost). Plan capped at the 14 shares owned; no more buys until Q4 results (early Feb). Hold",
+   "note": "23 Dec close not verified (about $61.50 early). Pony.ai, Uber and Verne plan Berlin robotaxi tests from 2027. Plan capped at the 14 shares owned until Q4 results (early Feb): Hold",
    "targetWeight": 0.085,
    "lots": [
     {
@@ -256,7 +256,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $734 intraday on 22 Dec (close not verified), well past the $687.70 ceiling: Wait for $609.96, no half tranche",
+   "note": "$730.22 on 23 Dec (-0.2%), 22% above Entry and past the $687.70 ceiling: Wait for $609.96",
    "targetWeight": 0.09,
    "analystTarget": 841.31,
    "epsGrowthNextYear": 0.2112,
@@ -276,7 +276,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$289.92 on 22 Dec (-0.1%), 7.4% above Entry. Last half-tranche day 23 Dec: buy about $470 (1.6 shares), limit $297. Includes the unfilled first tranche, which the app's own figure leaves out",
+   "note": "$289.42 on 23 Dec (-0.2%), 7.2% above Entry. Tranche 2 closed: Wait. Buy at or below $275.40; the unfilled half tranche rolls into tranche 3 (20 Jan)",
    "targetWeight": 0.115,
    "analystTarget": 391.43,
    "epsGrowthNextYear": 0.1965,
@@ -296,7 +296,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "22 Dec close not verified; $269.60 on 21 Dec was over the $264 half-tranche limit. Half tranche (about $245) only at or below $264 on 23 Dec; otherwise Wait for $244.80",
+   "note": "$273.24 on 23 Dec (+0.1%), 13.9% above Entry and near the $276 ceiling: Wait for $244.80",
    "targetWeight": 0.06,
    "analystTarget": 327.2,
    "epsGrowthNextYear": 0.1384,
@@ -316,7 +316,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$1,314.47 on 21 Dec, 1.7% below Entry; 22 Dec close not verified, no news. Buy about $408 (0.31 shares), limit $1,363.74",
+   "note": "$1,329.23 on 23 Dec (+0.6%), 0.6% below Entry; no news. Buy about $408 (0.31 shares), limit $1,363.74",
    "targetWeight": 0.05,
    "analystTarget": 1528.23,
    "epsGrowthNextYear": 0.4346,

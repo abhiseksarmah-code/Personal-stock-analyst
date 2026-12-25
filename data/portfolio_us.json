@@ -1,7 +1,7 @@
 {
  "id": "us",
- "updated": "2026-12-24T08:30:00+04:00",
- "summary": "24 Dec: S&P +0.82% to 7,378 as chips rebounded (Nvidia +4.4%) and the US-China trade truce was extended to July. Tranche 2 closed: Alphabet Buy to Wait, MercadoLibre and Nu Buy more to Hold; unfilled half tranches roll into tranche 3 (20 Jan). Lilly stays Buy, about $408 (limit $1,363.74). No Entry changes.",
+ "updated": "2026-12-25T07:50:00+04:00",
+ "summary": "25 Dec: S&P +0.71% to 7,431 in the half-day Christmas Eve session on the US-China truce extension; 5.3% below its high. No tag or Entry changes, nothing to sell. Lilly stays Buy, about $408 (limit $1,363.74); tranche 3 opens 20 Jan.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
  "fractional": true,
@@ -65,7 +65,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$140.81 on 23 Dec (+4.4%) on a report that SpaceX will buy $250B of its chips; 8.3% above cost, about 6.5% of the plan. Credit cut and probes unchanged: Hold. Sell if a violation, restatement or CEO exit is confirmed",
+   "note": "About $142 on 24 Dec (+0.7-1.4%; sources differ), 9% above cost. Next-year EPS forecast 16.62, steady. Trump says he will sign the chip export bill; Morgan Stanley moved its top chip pick to Broadcom. Hold",
    "targetWeight": 0.06,
    "group": "AI chips",
    "lots": [
@@ -93,7 +93,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$399.65 on 23 Dec (+2.75%), 31% above Entry and far past the $350.75 ceiling: Wait for $311.10",
+   "note": "$398.38 on 24 Dec (-0.3%), 31% above Entry and far past the $350.75 ceiling. Fiscal 2027 EPS forecast 19.76, steady; Morgan Stanley top chip pick (target $470). Wait for $311.10",
    "targetWeight": 0.07,
    "group": "AI chips",
    "analystTarget": 502.07,
@@ -114,7 +114,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $343 midday on 23 Dec (-1.1%; close not verified). About 12.6% of the plan, inside the 12-15% band: Hold, no more TSMC buys",
+   "note": "About $352 (close not verified). About 12.9% of the plan, inside the 12-15% band: Hold, no more TSMC buys",
    "targetWeight": 0.11,
    "group": "AI chips",
    "lots": [
@@ -142,7 +142,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$96.99 on 23 Dec (+3.9%), 4.1% below cost; no company news. About 8% of the plan vs a 4% target: Hold, no adds",
+   "note": "About $94 on 24 Dec (-2.9%; price not verified), about 7% below cost; no company news. About 8% of the plan vs a 4% target: Hold, no adds",
    "targetWeight": 0.04,
    "group": "AI chips",
    "lots": [
@@ -175,7 +175,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "23 Dec close not verified ($1,508.90 on 22 Dec, 9% above Entry). Tranche 2 closed: Hold. Unfilled half tranche rolls into tranche 3 (20 Jan); full add at or below $1,407.60",
+   "note": "$1,529.80 on 24 Dec (+0.8%), six-day winning streak; 11% above Entry. Next-year EPS forecast 52.63, steady. Hold; add at or below $1,407.60, or in tranche 3 (from 20 Jan)",
    "targetWeight": 0.11,
    "lots": [
     {
@@ -202,7 +202,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "23 Dec close not verified (about $12.96 on 22 Dec). Tranche 2 closed: Hold. The 9.5-share top-up rolls into tranche 3 (20 Jan) unless it falls to $12.48",
+   "note": "About $13.3 (24 Dec close not verified), about 9% above cost; no news. Hold; the 9.5-share top-up waits for tranche 3 (20 Jan) unless it falls to $12.48",
    "targetWeight": 0.1,
    "lots": [
     {
@@ -229,7 +229,7 @@
    "analystTag": null,
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "23 Dec close not verified (about $61.50 early). Pony.ai, Uber and Verne plan Berlin robotaxi tests from 2027. Plan capped at the 14 shares owned until Q4 results (early Feb): Hold",
+   "note": "$61.67 on 24 Dec (+0.7%), 6% below cost; no new news. Plan capped at the 14 shares owned until Q4 results (early Feb): Hold",
    "targetWeight": 0.085,
    "lots": [
     {
@@ -256,7 +256,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$730.22 on 23 Dec (-0.2%), 22% above Entry and past the $687.70 ceiling: Wait for $609.96",
+   "note": "$736.89 on 24 Dec (+0.9%), 23% above Entry and past the $687.70 ceiling; no buybacks in 2026 to fund AI capex. Wait for $609.96",
    "targetWeight": 0.09,
    "analystTarget": 841.31,
    "epsGrowthNextYear": 0.2112,
@@ -276,7 +276,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$289.42 on 23 Dec (-0.2%), 7.2% above Entry. Tranche 2 closed: Wait. Buy at or below $275.40; the unfilled half tranche rolls into tranche 3 (20 Jan)",
+   "note": "$292.91 on 24 Dec (+1.2%), 8.5% above Entry; no buybacks in 2026 to fund AI capex. Wait: buy at or below $275.40, or a half tranche in tranche 3 (from 20 Jan)",
    "targetWeight": 0.115,
    "analystTarget": 391.43,
    "epsGrowthNextYear": 0.1965,
@@ -296,7 +296,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$273.24 on 23 Dec (+0.1%), 13.9% above Entry and near the $276 ceiling: Wait for $244.80",
+   "note": "$274.21 on 24 Dec (+0.4%), 14% above Entry and near the $276 ceiling: Wait for $244.80",
    "targetWeight": 0.06,
    "analystTarget": 327.2,
    "epsGrowthNextYear": 0.1384,
@@ -316,7 +316,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$1,329.23 on 23 Dec (+0.6%), 0.6% below Entry; no news. Buy about $408 (0.31 shares), limit $1,363.74",
+   "note": "About $1,350 on 24 Dec (+1.5%), 1% above Entry; Truist target raised to $1,708. Buy about $408 (0.30 shares), limit $1,363.74",
    "targetWeight": 0.05,
    "analystTarget": 1528.23,
    "epsGrowthNextYear": 0.4346,

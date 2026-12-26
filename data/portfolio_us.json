@@ -1,7 +1,7 @@
 {
  "id": "us",
- "updated": "2026-12-25T07:50:00+04:00",
- "summary": "25 Dec: S&P +0.71% to 7,431 in the half-day Christmas Eve session on the US-China truce extension; 5.3% below its high. No tag or Entry changes, nothing to sell. Lilly stays Buy, about $408 (limit $1,363.74); tranche 3 opens 20 Jan.",
+ "updated": "2026-12-26T09:30:00+04:00",
+ "summary": "26 Dec weekly review: S&P +1.8% for the week to 7,431. Meta cut to 8%, Alphabet raised to 12%, Nu to 10.5%. No Entry changes, nothing to sell. Lilly stays Buy; tranche 3 opens 20 Jan. Plan upside about 41% at analysts' targets. ETF core −11.0% on cost.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
  "fractional": true,
@@ -65,7 +65,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $142 on 24 Dec (+0.7-1.4%; sources differ), 9% above cost. Next-year EPS forecast 16.62, steady. Trump says he will sign the chip export bill; Morgan Stanley moved its top chip pick to Broadcom. Hold",
+   "note": "26 Dec deep review: $141.83, 9% above cost; analyst average $233 (+65%, 59 analysts). Next-year EPS 16.64, steady. S&P cut its credit rating to AA- on oversight failures; the chip export bill awaits signature. Hold, full at 5 shares",
    "targetWeight": 0.06,
    "group": "AI chips",
    "lots": [
@@ -75,8 +75,8 @@
      "price": 130
     }
    ],
-   "analystTarget": 231.21,
-   "epsGrowthNextYear": 0.7227,
+   "analystTarget": 233.39,
+   "epsGrowthNextYear": 0.7239,
    "growth": 0.2
   },
   {
@@ -93,11 +93,11 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$398.38 on 24 Dec (-0.3%), 31% above Entry and far past the $350.75 ceiling. Fiscal 2027 EPS forecast 19.76, steady; Morgan Stanley top chip pick (target $470). Wait for $311.10",
+   "note": "26 Dec deep review: $398.38, 31% above Entry, past the $350.75 ceiling; analyst average $502 (+26%). EPS forecasts steady. Wait for $311.10. Above its ceiling for one whole window; swap check 13 Feb",
    "targetWeight": 0.07,
    "group": "AI chips",
    "analystTarget": 502.07,
-   "epsGrowthNextYear": 0.5535,
+   "epsGrowthNextYear": 0.5598,
    "growth": 0.2
   },
   {
@@ -114,7 +114,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $352 (close not verified). About 12.9% of the plan, inside the 12-15% band: Hold, no more TSMC buys",
+   "note": "26 Dec deep review: $348.11, 2.7% above cost; analyst average $592 (+70%). About 12.8% of the plan, inside the 12-15% band: Hold, no more TSMC buys",
    "targetWeight": 0.11,
    "group": "AI chips",
    "lots": [
@@ -142,7 +142,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $94 on 24 Dec (-2.9%; price not verified), about 7% below cost; no company news. About 8% of the plan vs a 4% target: Hold, no adds",
+   "note": "26 Dec deep review: $94.15, 6.9% below cost; analyst average $197. Rivals are coming: Marvell's own cables reach general availability in Q1 2027. Thesis intact for now; already double its 4% plan share. Hold, no adds; next check March results",
    "targetWeight": 0.04,
    "group": "AI chips",
    "lots": [
@@ -175,7 +175,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$1,529.80 on 24 Dec (+0.8%), six-day winning streak; 11% above Entry. Next-year EPS forecast 52.63, steady. Hold; add at or below $1,407.60, or in tranche 3 (from 20 Jan)",
+   "note": "26 Dec deep review: $1,529.80, 11% above Entry; analyst average $2,130 (+39%). 2028 EPS forecasts have slipped about 7% since Q3; Brazil's digital levy is the risk. Hold; add at or below $1,407.60, or in tranche 3 (from 20 Jan)",
    "targetWeight": 0.11,
    "lots": [
     {
@@ -196,14 +196,14 @@
    "cap": "Large cap",
    "entry": 12.24,
    "entryEps": 1.07,
-   "plannedShares": 89,
+   "plannedShares": 93,
    "boughtShares": 79,
    "avgCost": 12.23,
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $13.3 (24 Dec close not verified), about 9% above cost; no news. Hold; the 9.5-share top-up waits for tranche 3 (20 Jan) unless it falls to $12.48",
-   "targetWeight": 0.1,
+   "note": "26 Dec deep review: $13.41, 9.6% above cost; analyst average $17.19 (+28%). Plan raised 10% → 10.5%: the 14-share top-up waits for tranche 3 (20 Jan) unless it falls to $12.48",
+   "targetWeight": 0.105,
    "lots": [
     {
      "date": "2026-12-03",
@@ -229,7 +229,7 @@
    "analystTag": null,
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "$61.67 on 24 Dec (+0.7%), 6% below cost; no new news. Plan capped at the 14 shares owned until Q4 results (early Feb): Hold",
+   "note": "26 Dec deep review: $61.67, 6.1% below cost; analyst average $95 (Truist cut to $94). Plan capped at the 14 shares owned until Q4 results (early Feb): Hold",
    "targetWeight": 0.085,
    "lots": [
     {
@@ -238,9 +238,9 @@
      "price": 65.7
     }
    ],
-   "analystTarget": 95.31,
-   "epsGrowthNextYear": 0.3006,
-   "growth": 0.1804
+   "analystTarget": 94.67,
+   "epsGrowthNextYear": 0.3009,
+   "growth": 0.1805
   },
   {
    "name": "Meta Platforms",
@@ -250,15 +250,15 @@
    "cap": "Mega cap",
    "entry": 598,
    "entryEps": 35.56,
-   "plannedShares": 1.64,
+   "plannedShares": 1.46,
    "boughtShares": 0,
    "avgCost": null,
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$736.89 on 24 Dec (+0.9%), 23% above Entry and past the $687.70 ceiling; no buybacks in 2026 to fund AI capex. Wait for $609.96",
-   "targetWeight": 0.09,
-   "analystTarget": 841.31,
+   "note": "26 Dec deep review: $736.89, 23% above Entry and past the $687.70 ceiling, with 14% analyst upside left. Plan cut 9% → 8%. Wait for $609.96",
+   "targetWeight": 0.08,
+   "analystTarget": 840.88,
    "epsGrowthNextYear": 0.2112,
    "growth": 0.1267
   },
@@ -270,17 +270,17 @@
    "cap": "Mega cap",
    "entry": 270,
    "entryEps": 15.29,
-   "plannedShares": 4.64,
+   "plannedShares": 4.84,
    "boughtShares": 0,
    "avgCost": null,
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$292.91 on 24 Dec (+1.2%), 8.5% above Entry; no buybacks in 2026 to fund AI capex. Wait: buy at or below $275.40, or a half tranche in tranche 3 (from 20 Jan)",
-   "targetWeight": 0.115,
-   "analystTarget": 391.43,
-   "epsGrowthNextYear": 0.1965,
-   "growth": 0.1179
+   "note": "26 Dec deep review: $292.91, 8.5% above Entry; analyst average $392 (+34%). Plan raised 11.5% → 12% (the cap). Wait: buy at or below $275.40, or in tranche 3 (from 20 Jan)",
+   "targetWeight": 0.12,
+   "analystTarget": 391.76,
+   "epsGrowthNextYear": 0.2018,
+   "growth": 0.1211
   },
   {
    "name": "Amazon",
@@ -296,7 +296,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "$274.21 on 24 Dec (+0.4%), 14% above Entry and near the $276 ceiling: Wait for $244.80",
+   "note": "26 Dec deep review: $274.21, 14% above Entry, just under the $276 ceiling; analyst average $327 (+19%). Wait for $244.80",
    "targetWeight": 0.06,
    "analystTarget": 327.2,
    "epsGrowthNextYear": 0.1384,
@@ -316,10 +316,10 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "About $1,350 on 24 Dec (+1.5%), 1% above Entry; Truist target raised to $1,708. Buy about $408 (0.30 shares), limit $1,363.74",
+   "note": "26 Dec deep review: $1,349.81, 1% above Entry; analyst average $1,531 (+13.5%). Buy at or below $1,363.74 (plan 5%, about $545; the app sizes the current tranche, about $408)",
    "targetWeight": 0.05,
-   "analystTarget": 1528.23,
-   "epsGrowthNextYear": 0.4346,
+   "analystTarget": 1531.43,
+   "epsGrowthNextYear": 0.4282,
    "growth": 0.2
   },
   {
@@ -460,7 +460,7 @@
    "note": "Initial AED 40,000"
   }
  ],
- "projectionAsOf": "2026-12-19",
+ "projectionAsOf": "2026-12-26",
  "etfCore": {
   "recorded": "2026-12-23",
   "cost": 8837.81,

@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-19T08:44:29+04:00",
-  "summary": "19 Dec weekly review: idle cash put to work. Airtel raised to 10.5%, Polycab to 10.5%; Premier capped at what you own and its Entry now ₹685. No sells. Plan upside about 12% at analysts' targets. Tranche 3 opens 11 Jan.",
+  "updated": "2026-12-26T09:30:00+04:00",
+  "summary": "26 Dec weekly review: Nifty −1.7% for the week. Polycab raised to 11.5% and BEL to 9.5%, Navin cut to 2%; TARIL Entry ₹256 with thesis in doubt, Premier Entry ₹680. No sells. Plan upside about 16% at analysts' targets. Tranche 3 opens 11 Jan.",
   "docUrl": "https://claude.ai/artifact/D15FMVE46EVX8ic73Qcp1p",
   "capital": 700000,
   "reserve": 35000,
@@ -49,7 +49,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "19 Dec deep review: ~₹1,636, analyst average ₹1,797 (+10%), 41 analysts Strong Buy. Quality anchor; buy at or below ₹1,622 from tranche 3",
+      "note": "26 Dec deep review: ₹1,630, 2.5% above Entry; analyst average ₹1,797 (+10%, 41 analysts, Strong Buy). Q3 results 16 Jan. Wait: buy at or below ₹1,622 from tranche 3",
       "targetWeight": 0.084,
       "analystTarget": 1796.54,
       "epsGrowthNextYear": 0.1744,
@@ -67,7 +67,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "2027-01-11",
-      "note": "Bought 26 @ ₹2,050 on 2 Dec. 19 Dec weekly review: ₹2,002, 2.3% below cost, analyst average ₹2,380 (+19%, 34 analysts). Plan raised to 10.5% with money that had no home: add 9 at or below ₹2,050 from tranche 3 (11 Jan)",
+      "note": "Bought 26 @ ₹2,050 on 2 Dec. 26 Dec deep review: ₹1,940, 5.4% below cost (RSI 35); analyst average ₹2,380 (+23%). October active users fell 2.4m after August plan cuts, since partly reversed. Thesis intact. Hold; add 9 at or below ₹2,050 from tranche 3 (11 Jan), or sooner if it falls 7% below cost",
       "targetWeight": 0.105,
       "lots": [
         {
@@ -86,17 +86,17 @@
       "yahoo": "BEL.NS",
       "cap": "Large",
       "entry": 400,
-      "plannedShares": 158,
+      "plannedShares": 166,
       "boughtShares": 0,
       "avgCost": null,
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "19 Dec deep review: analyst average ₹497 (+18.5%); orders down 42% this year after the AMCA loss, but order book intact. Plan 9%; buy at or below ₹408 from tranche 3",
-      "targetWeight": 0.09,
-      "analystTarget": 496.78,
-      "epsGrowthNextYear": 0.1672,
-      "growth": 0.1003
+      "note": "26 Dec deep review: ₹412.40, 3% above Entry; analyst average ₹495 (+20%, 29 analysts). Plan raised 9% → 9.5%; buy at or below ₹408 from tranche 3",
+      "targetWeight": 0.095,
+      "analystTarget": 494.52,
+      "epsGrowthNextYear": 0.1621,
+      "growth": 0.0973
     },
     {
       "name": "Mahindra & Mahindra",
@@ -110,7 +110,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "2027-01-11",
-      "note": "Bought 16 @ ₹3,470 on 27 Nov. 19 Dec deep review: analyst average ₹3,999 (+15.5%), profit +26%. Plan raised to 9%: add at or below ₹3,470 from tranche 3",
+      "note": "Bought 16 @ ₹3,470 on 27 Nov. 26 Dec deep review: ₹3,442, 0.8% below cost; analyst average ₹3,999 (+16%). Hold; add 2 at or below ₹3,470 from tranche 3",
       "targetWeight": 0.09,
       "lots": [
         {
@@ -135,7 +135,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "2026-12-07",
-      "note": "Bought 38 @ ₹363.3. 19 Dec: ~₹410 at a record, above the ₹395 analyst average. Next lot only at or below ₹368",
+      "note": "Bought 38 @ ₹363.3. 26 Dec deep review: ₹407, near its record and 3% above the ₹395 analyst average. Hold; next lot only at or below ₹368",
       "yahooAlt": "ZOMATO.NS",
       "targetWeight": 0.0485,
       "lots": [
@@ -155,14 +155,14 @@
       "yahoo": "POLYCAB.NS",
       "cap": "Mid",
       "entry": 7300,
-      "plannedShares": 10,
+      "plannedShares": 11,
       "boughtShares": 7,
       "avgCost": 7300,
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "2027-01-11",
-      "note": "Bought 7 @ ₹7,300 on 7 Dec. 19 Dec weekly review: ₹7,337, analyst average ₹9,791 (+33%, 29 analysts); even the lowest target (₹7,700) is above the price. Plan 10.5%: add 3 at or below ₹7,300 from tranche 3 (11 Jan). Watch UltraTech's entry into wires",
-      "targetWeight": 0.105,
+      "note": "Bought 7 @ ₹7,300 on 7 Dec. 26 Dec deep review: ₹7,085, 2.9% below cost and 30% under its high; analyst average ₹9,791 (+38%, 29 analysts), the most upside near Entry. Plan raised 10.5% → 11.5%: add 4 at or below ₹7,300 from tranche 3 (11 Jan). Watch margins and UltraTech's wires push",
+      "targetWeight": 0.115,
       "lots": [
         {
           "date": "2026-12-07",
@@ -186,7 +186,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "19 Dec weekly review: ₹4,140.50, 20% above Entry and above the ₹4,075 analyst average. HDFC Securities raised its FY28 EPS 10.6% on 1 Dec, but the consensus has not moved, so Entry stays ₹3,460. Plan 3.2%; no chase",
+      "note": "26 Dec deep review: ₹3,940, 14% above Entry; analyst average ₹4,110 (+4%). Consensus EPS unchanged, so Entry stays ₹3,460. Plan 3.2%; no chase",
       "targetWeight": 0.0321,
       "analystTarget": 4110.0,
       "epsGrowthNextYear": 0.1816,
@@ -198,14 +198,14 @@
       "yahoo": "NAVINFLUOR.NS",
       "cap": "Mid",
       "entry": 9650,
-      "plannedShares": 3,
+      "plannedShares": 1,
       "boughtShares": 0,
       "avgCost": null,
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "19 Dec deep review: at a record ~₹12,090, 25% above Entry and 23% above the ₹9,250 analyst average target (RSI ~78). Plan halved; buy only back near ₹9,650",
-      "targetWeight": 0.0345,
+      "note": "26 Dec deep review: ~₹12,005, 24% above Entry and 23% above the ₹9,250 analyst average (RSI 70). Plan cut 3.45% → 2% (1 share); buy only back near ₹9,650",
+      "targetWeight": 0.02,
       "analystTarget": 9249.52,
       "epsGrowthNextYear": 0.128,
       "growth": 0.0768
@@ -222,7 +222,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Bought 42 @ ₹1,050 on 1 Dec. 19 Dec: ~₹1,143 (+9%), at the analyst average ₹1,142. Hold, no adds",
+      "note": "Bought 42 @ ₹1,050 on 1 Dec. 26 Dec: ₹1,095 (+4.3%), near the ₹1,142 analyst average. Hold, no adds",
       "targetWeight": 0.063,
       "lots": [
         {
@@ -240,14 +240,14 @@
       "symbol": "PREMIERENE",
       "yahoo": "PREMIERENE.NS",
       "cap": "Mid",
-      "entry": 685,
+      "entry": 680,
       "plannedShares": 85,
       "boughtShares": 85,
       "avgCost": 769.52,
       "analystTag": null,
       "thesisOk": false,
       "nextBuyFrom": "",
-      "note": "Bought 55 @ ₹803 and 30 @ ₹708.15 (avg ₹769.52). ₹730 on 18 Dec, RSI 27. On watch: no more buys, even on dips, until Q3 results (late Jan). Plan capped at the 85 shares owned; Entry ₹685 (the 18 Dec cut, now in the app). JM Financial target ₹710 on cell overcapacity; rooftop-scheme sign-ups paused with no reopening date. Sell if Q3 shows weaker cell margins or a guidance cut",
+      "note": "Bought 55 @ ₹803 and 30 @ ₹708.15 (avg ₹769.52). 26 Dec deep review: ₹703, 8.6% below cost, RSI 27. Entry ₹680 (cut 21 Dec on a 0.7% FY27 EPS cut). analystTarget kept at JM Financial's ₹710: the ₹1,025 Yahoo average predates its cell-overcapacity cut. Rooftop portal reopens 4 Jan. On watch: no buys, even on dips, until Q3 results (late Jan). Sell if Q3 shows weaker cell margins or a guidance cut",
       "targetWeight": 0.0935,
       "lots": [
         {
@@ -277,7 +277,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Bought 73 @ ₹597 on 26 Nov. Electronics arm to demerge as Pricol Autotech (~Apr 2027). 19 Dec: ~₹632, analyst average ₹895 (only 2 analysts). Hold",
+      "note": "Bought 73 @ ₹597 on 26 Nov. 26 Dec: ₹599, analyst average ₹895 (only 2 analysts). Electronics demerger ~Apr 2027. Hold",
       "targetWeight": 0.0636,
       "lots": [
         {
@@ -295,14 +295,14 @@
       "symbol": "TARIL",
       "yahoo": "TARIL.NS",
       "cap": "Small",
-      "entry": 285,
+      "entry": 256,
       "plannedShares": 156,
       "boughtShares": 156,
       "avgCost": 285,
       "analystTag": null,
-      "thesisOk": true,
+      "thesisOk": false,
       "nextBuyFrom": "",
-      "note": "Bought 156 @ ₹285 on 15 Dec. 19 Dec weekly review: ₹282.90, RSI 37. Auditor's Q2 review was clean. Average target ₹345 rests on 3 analysts (median ₹295). Still no reply found to the exchange's 1 Dec query on its Q2 filing. Hold",
+      "note": "Bought 156 @ ₹285 on 15 Dec. 26 Dec deep review: ₹272.80, 4.3% below cost. Entry ₹256 (cut 23 Dec) and thesis in doubt: the Director (Finance) resignation was disclosed about 11 weeks late, and no reply is found to the exchange's 1 Dec query on its Q2 filing. No adds. Sell if the reply or Q3 shows an accounting problem, or another disclosure lapse appears",
       "targetWeight": 0.0635,
       "lots": [
         {
@@ -327,7 +327,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "19 Dec deep review: ~₹4,254, above the ₹4,045 analyst average. Entry ₹3,545 (cut 15 Dec on a 2.3% EPS cut). Plan halved",
+      "note": "26 Dec deep review: ₹4,540 at a record, 28% above Entry and 11% above the ₹4,045 analyst average. Plan 2.6%; Wait",
       "yahooAlt": "AMIORG.NS",
       "targetWeight": 0.026,
       "analystTarget": 4045.3,
@@ -346,7 +346,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Bought 25 @ ₹1,400 on 4 Dec. 19 Dec: analyst average ₹1,363 (Hold consensus). Hold, no adds",
+      "note": "Bought 25 @ ₹1,400 on 4 Dec. 26 Dec: ₹1,368, at the ₹1,363 analyst average (Hold consensus). Hold, no adds",
       "targetWeight": 0.05,
       "lots": [
         {
@@ -367,5 +367,5 @@
       "note": "Initial ₹7 lakh"
     }
   ],
-  "projectionAsOf": "2026-12-19"
+  "projectionAsOf": "2026-12-26"
 }

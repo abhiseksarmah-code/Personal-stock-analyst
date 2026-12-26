@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-19T08:44:29+04:00",
- "summary": "19 Dec weekly review: buying stays paused. Coins up about 3% on cost. Reopening test: Bitcoin's post-quantum signature drafts (due end Jan) and Solana's post-quantum upgrade live (Feb).",
+ "updated": "2026-12-26T09:30:00+04:00",
+ "summary": "26 Dec weekly review: buying stays paused. Coins up about 6% on cost (Bitcoin ~$48,950). Bitcoin's quantum-safe drafts are due end January; Solana's post-quantum upgrade is planned for February.",
  "docUrl": "https://claude.ai/artifact/FaMTjEH1cHfruhG6oSfXLN",
  "currencySymbol": "$",
  "fractional": true,
@@ -62,7 +62,7 @@
    "analystTag": null,
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "Bought $51 at market (~$45,698) on 18 Dec. About $46,990 on 19 Dec (+2.8%). No attack on its signatures has been shown, but no quantum-safe option exists yet; developers' drafts are due by end January. No add-ons until then",
+   "note": "Bought $51 at market (~$45,698) on 18 Dec. 26 Dec weekly review: ~$48,950 (+7.1% on cost). Developers revised their quantum-safe backup-signature proposal on 17 Dec (optional 'Waystone' design); drafts still due by end January, nothing deployed. No add-ons until then",
    "targetWeight": 0.6375,
    "lots": [
     {
@@ -88,7 +88,7 @@
    "analystTag": null,
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "Bought $19 at market (~$57.53) on 18 Dec. About $59.88 on 19 Dec (+4.1%). Its post-quantum upgrade was moved up to February 2027. No add-ons until it is live",
+   "note": "Bought $19 at market (~$57.53) on 18 Dec. 26 Dec weekly review: ~$59.81 (+4.0%). Post-quantum signatures planned on mainnet in February 2027; a post-quantum multisig is already live. No add-ons until it is live",
    "targetWeight": 0.2375,
    "lots": [
     {
@@ -114,7 +114,7 @@
    "analystTag": "Wait",
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "Not bought, $66.14 on 19 Dec. Plan cut from 25% to 2.5% because only $2 is left after the reserve and the old plan added up to more than your cash; re-size it when you add money. Post-quantum proposal due in Q1 2027",
+   "note": "Not bought; ~$68.64 on 26 Dec. Buybacks $88.6m in the 30 days to 20 Dec. Plan 2.5% because only $2 is left after the reserve; re-size it when you add money. Post-quantum proposal due in Q1 2027",
    "targetWeight": 0.025,
    "analystTarget": null,
    "growth": 0.1
@@ -127,5 +127,5 @@
    "note": "Initial $80"
   }
  ],
- "projectionAsOf": "2026-12-19"
+ "projectionAsOf": "2026-12-26"
 }

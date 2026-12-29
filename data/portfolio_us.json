@@ -1,7 +1,7 @@
 {
  "id": "us",
- "updated": "2026-12-26T09:30:00+04:00",
- "summary": "26 Dec weekly review: S&P +1.8% for the week to 7,431. Meta cut to 8%, Alphabet raised to 12%, Nu to 10.5%. No Entry changes, nothing to sell. Lilly stays Buy; tranche 3 opens 20 Jan. Plan upside about 41% at analysts' targets. ETF core −11.0% on cost.",
+ "updated": "2026-12-29T08:30:00+04:00",
+ "summary": "29 Dec: S&P -0.16% to 7,419 after a US strike on Cuba; chip index +0.8%. The chip export bill became law. No Entry or tag changes; Lilly stays Buy at or below $1,363.74. Credo and Uber are 7-8% below cost but get no dip buys. Tranche 3 opens 20 Jan.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
  "fractional": true,
@@ -65,7 +65,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "26 Dec deep review: $141.83, 9% above cost; analyst average $233 (+65%, 59 analysts). Next-year EPS 16.64, steady. S&P cut its credit rating to AA- on oversight failures; the chip export bill awaits signature. Hold, full at 5 shares",
+   "note": "29 Dec: flat at $141.85, 9% above cost; next-year EPS 16.62, steady. The chip export bill became law without Trump's signature. Hold, full at 5 shares",
    "targetWeight": 0.06,
    "group": "AI chips",
    "lots": [
@@ -93,7 +93,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "26 Dec deep review: $398.38, 31% above Entry, past the $350.75 ceiling; analyst average $502 (+26%). EPS forecasts steady. Wait for $311.10. Above its ceiling for one whole window; swap check 13 Feb",
+   "note": "29 Dec: +1.4% to about $404, 32% above Entry and past the $350.75 ceiling; EPS forecasts steady. Wait for $311.10; swap check 13 Feb",
    "targetWeight": 0.07,
    "group": "AI chips",
    "analystTarget": 502.07,
@@ -114,7 +114,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "26 Dec deep review: $348.11, 2.7% above cost; analyst average $592 (+70%). About 12.8% of the plan, inside the 12-15% band: Hold, no more TSMC buys",
+   "note": "29 Dec: about $342 midday (close not verified), near cost; EPS forecasts steady. About 12.6% of the plan, inside the 12-15% band: Hold, no more TSMC buys",
    "targetWeight": 0.11,
    "group": "AI chips",
    "lots": [
@@ -142,7 +142,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "26 Dec deep review: $94.15, 6.9% below cost; analyst average $197. Rivals are coming: Marvell's own cables reach general availability in Q1 2027. Thesis intact for now; already double its 4% plan share. Hold, no adds; next check March results",
+   "note": "29 Dec: $93.34 (-0.9%), 7.7% below cost; CTO sold 27,500 shares on 23 Dec under a 10b5-1 plan. Already double its 4% plan share, so no dip buy: Hold",
    "targetWeight": 0.04,
    "group": "AI chips",
    "lots": [
@@ -175,7 +175,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "26 Dec deep review: $1,529.80, 11% above Entry; analyst average $2,130 (+39%). 2028 EPS forecasts have slipped about 7% since Q3; Brazil's digital levy is the risk. Hold; add at or below $1,407.60, or in tranche 3 (from 20 Jan)",
+   "note": "29 Dec: no 28 Dec close verified (last $1,529.80); EPS forecasts steady. Hold; add at or below $1,407.60, or in tranche 3 (from 20 Jan)",
    "targetWeight": 0.11,
    "lots": [
     {
@@ -202,7 +202,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "26 Dec deep review: $13.41, 9.6% above cost; analyst average $17.19 (+28%). Plan raised 10% → 10.5%: the 14-share top-up waits for tranche 3 (20 Jan) unless it falls to $12.48",
+   "note": "29 Dec: no 28 Dec close verified (last $13.41); EPS forecasts steady. The 14-share top-up waits for tranche 3 (20 Jan) unless it falls to $12.48",
    "targetWeight": 0.105,
    "lots": [
     {
@@ -229,7 +229,7 @@
    "analystTag": null,
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "26 Dec deep review: $61.67, 6.1% below cost; analyst average $95 (Truist cut to $94). Plan capped at the 14 shares owned until Q4 results (early Feb): Hold",
+   "note": "29 Dec: $60.60 (-1.7%), 7.8% below cost; no new company news. Plan capped at the 14 shares owned until Q4 results (early Feb): Hold, no dip buy",
    "targetWeight": 0.085,
    "lots": [
     {
@@ -256,7 +256,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "26 Dec deep review: $736.89, 23% above Entry and past the $687.70 ceiling, with 14% analyst upside left. Plan cut 9% → 8%. Wait for $609.96",
+   "note": "29 Dec: about $725 (-1 to -2%), 21% above Entry and past the $687.70 ceiling; EPS forecasts steady. Wait for $609.96",
    "targetWeight": 0.08,
    "analystTarget": 840.88,
    "epsGrowthNextYear": 0.2112,
@@ -276,7 +276,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "26 Dec deep review: $292.91, 8.5% above Entry; analyst average $392 (+34%). Plan raised 11.5% → 12% (the cap). Wait: buy at or below $275.40, or in tranche 3 (from 20 Jan)",
+   "note": "29 Dec: $288.30 (-1.6%), 6.8% above Entry; EPS forecasts up 0.8%, within noise. Wait: buy at or below $275.40, or in tranche 3 (from 20 Jan)",
    "targetWeight": 0.12,
    "analystTarget": 391.76,
    "epsGrowthNextYear": 0.2018,
@@ -296,7 +296,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "26 Dec deep review: $274.21, 14% above Entry, just under the $276 ceiling; analyst average $327 (+19%). Wait for $244.80",
+   "note": "29 Dec: about $272.50 midday, 14% above Entry, under the $276 ceiling; EPS forecasts steady. Wait for $244.80",
    "targetWeight": 0.06,
    "analystTarget": 327.2,
    "epsGrowthNextYear": 0.1384,
@@ -316,7 +316,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "26 Dec deep review: $1,349.81, 1% above Entry; analyst average $1,531 (+13.5%). Buy at or below $1,363.74 (plan 5%, about $545; the app sizes the current tranche, about $408)",
+   "note": "29 Dec: $1,346.24 (-0.3%), 0.7% above Entry; EPS forecasts steady, BMO names it a top 2027 pick. Buy at or below $1,363.74 (plan 5%, about $545; the app sizes the current tranche)",
    "targetWeight": 0.05,
    "analystTarget": 1531.43,
    "epsGrowthNextYear": 0.4282,

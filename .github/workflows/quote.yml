@@ -32,6 +32,13 @@ jobs:
                   c = h["Close"]
                   print("QUOTE %-10s %s close %.4f ccy %s exch %s name %s 52wH %.2f 1m %+.1f%%" % (s, h.index[-1].date(), c.iloc[-1],
                         i.get("currency"), i.get("exchange"), (i.get("longName") or i.get("shortName")), c.max(), (c.iloc[-1]/c.iloc[-22]-1)*100))
+                  f = lambda k: i.get(k)
+                  print("FUND %-10s target %s n %s rec %s fwdPE %s trailPE %s P/S %s revGrowth %s epsGrowth %s fcf %s mcap %s" % (s, f("targetMeanPrice"), f("numberOfAnalystOpinions"),
+                        f("recommendationKey"), f("forwardPE"), f("trailingPE"), f("priceToSalesTrailing12Months"), f("revenueGrowth"), f("earningsGrowth"), f("freeCashflow"), f("marketCap")))
+                  try:
+                      g = t.growth_estimates
+                      print("GROW %-10s %s" % (s, g["stockTrend"].to_dict() if "stockTrend" in g else g.iloc[:, 0].to_dict()))
+                  except Exception: pass
                   m = int(os.environ.get("HIST") or 0)
                   if m:
                       for d, v in t.history(period="%dmo" % m)["Close"].items():

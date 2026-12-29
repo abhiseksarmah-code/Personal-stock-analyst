@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T09:30:00+04:00",
+  "updated": "2026-12-29T22:00:00+05:30",
   "summary": "26 Dec weekly review: Nifty −1.7% for the week. Polycab raised to 11.5% and BEL to 9.5%, Navin cut to 2%; TARIL Entry ₹256 with thesis in doubt, Premier Entry ₹680. No sells. Plan upside about 16% at analysts' targets. Tranche 3 opens 11 Jan.",
   "docUrl": "https://claude.ai/artifact/D15FMVE46EVX8ic73Qcp1p",
   "capital": 700000,
@@ -87,16 +87,23 @@
       "cap": "Large",
       "entry": 400,
       "plannedShares": 166,
-      "boughtShares": 0,
-      "avgCost": null,
+      "boughtShares": 166,
+      "avgCost": 400.0,
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "26 Dec deep review: ₹412.40, 3% above Entry; analyst average ₹495 (+20%, 29 analysts). Plan raised 9% → 9.5%; buy at or below ₹408 from tranche 3",
+      "note": "Bought 166 @ ₹400 on 29 Dec 2026 (₹66,400), at Entry. Plan full at 9.5%: Hold. Analyst average ₹495 (+24% from cost)",
       "targetWeight": 0.095,
       "analystTarget": 494.52,
       "epsGrowthNextYear": 0.1621,
-      "growth": 0.0973
+      "growth": 0.0973,
+      "lots": [
+        {
+          "date": "2026-12-29",
+          "shares": 166,
+          "price": 400
+        }
+      ]
     },
     {
       "name": "Mahindra & Mahindra",

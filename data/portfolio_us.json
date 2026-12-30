@@ -1,7 +1,7 @@
 {
  "id": "us",
- "updated": "2026-12-29T07:30:00+04:00",
- "summary": "29 Dec: S&P -0.16% to 7,419 after a US strike on Cuba; chip index +0.8%. The chip export bill became law. No Entry or tag changes; Lilly stays Buy at or below $1,363.74. Credo and Uber are 7-8% below cost but get no dip buys. Tranche 3 opens 20 Jan.",
+ "updated": "2026-12-30T08:05:00+04:00",
+ "summary": "30 Dec: S&P -0.34% to 7,393 as Big Tech and chips fell (chip index -1.9%) before the 1 Jan export-control law; Alphabet -1.6% on a Gemini code theft (no customer data). No Entry or tag changes; Lilly stays Buy at or below $1,363.74. Tranche 3 opens 20 Jan.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
  "fractional": true,
@@ -65,7 +65,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "29 Dec: flat at $141.85, 9% above cost; next-year EPS 16.62, steady. The chip export bill became law without Trump's signature. Hold, full at 5 shares",
+   "note": "30 Dec: about $140 (-1.2%), 8% above cost, as chips fell ahead of the 1 Jan export-control law; EPS forecast not re-checked today. Hold, full at 5 shares",
    "targetWeight": 0.06,
    "group": "AI chips",
    "lots": [
@@ -93,7 +93,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "29 Dec: +1.4% to about $404, 32% above Entry and past the $350.75 ceiling; EPS forecasts steady. Wait for $311.10; swap check 13 Feb",
+   "note": "30 Dec: 29 Dec close not verified (28 Dec $404.12), about 32% above Entry and past the $350.75 ceiling. Wait for $311.10; swap check 13 Feb",
    "targetWeight": 0.07,
    "group": "AI chips",
    "analystTarget": 502.07,
@@ -114,7 +114,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "29 Dec: about $342 midday (close not verified), near cost; EPS forecasts steady. About 12.6% of the plan, inside the 12-15% band: Hold, no more TSMC buys",
+   "note": "30 Dec: about $346 midday (-0.6%), near cost; unconfirmed reports of 5-10% price rises on advanced chips in 2027. Inside the 12-15% band: Hold, no more TSMC buys",
    "targetWeight": 0.11,
    "group": "AI chips",
    "lots": [
@@ -142,7 +142,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "29 Dec: $93.34 (-0.9%), 7.7% below cost; CTO sold 27,500 shares on 23 Dec under a 10b5-1 plan. Already double its 4% plan share, so no dip buy: Hold",
+   "note": "30 Dec: 29 Dec close not verified; AI connectivity chips fell hardest. Already double its 4% plan share, so no dip buy: Hold",
    "targetWeight": 0.04,
    "group": "AI chips",
    "lots": [
@@ -175,7 +175,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "29 Dec: no 28 Dec close verified (last $1,529.80); EPS forecasts steady. Hold; add at or below $1,407.60, or in tranche 3 (from 20 Jan)",
+   "note": "30 Dec: 29 Dec close not verified (28 Dec $1,515.59); a director bought $5.0M of stock on 8 Dec. Hold; add at or below $1,407.60, or in tranche 3 (from 20 Jan)",
    "targetWeight": 0.11,
    "lots": [
     {
@@ -202,7 +202,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "29 Dec: no 28 Dec close verified (last $13.41); EPS forecasts steady. The 14-share top-up waits for tranche 3 (20 Jan) unless it falls to $12.48",
+   "note": "30 Dec: 29 Dec close not verified (last $13.41). The 14-share top-up waits for tranche 3 (20 Jan) unless it falls to $12.48",
    "targetWeight": 0.105,
    "lots": [
     {
@@ -229,7 +229,7 @@
    "analystTag": null,
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "29 Dec: $60.60 (-1.7%), 7.8% below cost; no new company news. Plan capped at the 14 shares owned until Q4 results (early Feb): Hold, no dip buy",
+   "note": "30 Dec: $60.34 (-0.85%), 8.2% below cost; no company news. Plan capped at the 14 shares owned until Q4 results (early Feb): Hold, no dip buy",
    "targetWeight": 0.085,
    "lots": [
     {
@@ -256,7 +256,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "29 Dec: about $725 (-1 to -2%), 21% above Entry and past the $687.70 ceiling; EPS forecasts steady. Wait for $609.96",
+   "note": "30 Dec: -1.0% on 29 Dec (about $715-725), about 20% above Entry and past the $687.70 ceiling. Wait for $609.96",
    "targetWeight": 0.08,
    "analystTarget": 840.88,
    "epsGrowthNextYear": 0.2112,
@@ -276,7 +276,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "29 Dec: $288.30 (-1.6%), 6.8% above Entry; EPS forecasts up 0.8%, within noise. Wait: buy at or below $275.40, or in tranche 3 (from 20 Jan)",
+   "note": "30 Dec: -1.6% (about $286.60 midday) after an 8-K said Gemini 4 model code was copied on 24-25 Dec; no customer data hit, products normal. Thesis intact: Wait for $275.40, or tranche 3",
    "targetWeight": 0.12,
    "analystTarget": 391.76,
    "epsGrowthNextYear": 0.2018,
@@ -296,7 +296,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "29 Dec: about $272.50 midday, 14% above Entry, under the $276 ceiling; EPS forecasts steady. Wait for $244.80",
+   "note": "30 Dec: flat on 29 Dec (about $272), 13% above Entry, under the $276 ceiling. Wait for $244.80",
    "targetWeight": 0.06,
    "analystTarget": 327.2,
    "epsGrowthNextYear": 0.1384,
@@ -316,7 +316,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "29 Dec: $1,346.24 (-0.3%), 0.7% above Entry; EPS forecasts steady, BMO names it a top 2027 pick. Buy at or below $1,363.74 (plan 5%, about $545; the app sizes the current tranche)",
+   "note": "30 Dec: $1,350.39 (+0.3%), 1.0% above Entry; no new company news. Buy at or below $1,363.74 (plan 5%, about $545; the app sizes the current tranche)",
    "targetWeight": 0.05,
    "analystTarget": 1531.43,
    "epsGrowthNextYear": 0.4282,

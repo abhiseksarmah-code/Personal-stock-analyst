@@ -1,7 +1,7 @@
 {
  "id": "us",
- "updated": "2026-12-31T07:55:00+04:00",
- "summary": "31 Dec: S&P -0.84% to 7,331 as Fed minutes pointed to more 2027 hikes; Nvidia -2.4%, Meta -2.6%, Alphabet -1.6%, Uber near its 52-week low. No Entry or tag changes; Lilly stays Buy at or below $1,363.74. Tranche 3 opens 20 Jan.",
+ "updated": "2027-01-01T07:32:11+04:00",
+ "summary": "1 Jan: S&P -0.90% to 7,265.61 on 2026's last day (up 6.1% for the year) as the 10-year hit 5.20% and oil jumped on Iran strike reports; Nvidia -1.3%. No Entry or tag changes; Lilly ($1,326.73) stays Buy at or below $1,363.74. Tranche 3 opens 20 Jan.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
  "fractional": true,
@@ -65,7 +65,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "31 Dec: -2.2% to -2.5% (about $137), 5% above cost, as chips fell again before the 1 Jan China export law; EPS forecast not re-checked. Hold, full at 5 shares",
+   "note": "1 Jan: -1.3% to $134.85 on 31 Dec, 4% above cost; the China chip export law is now in force. EPS forecast not re-checked. Hold, full at 5 shares",
    "targetWeight": 0.06,
    "group": "AI chips",
    "lots": [
@@ -93,7 +93,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "31 Dec: -0.8% on 30 Dec, still about 30% above Entry and past the $350.75 ceiling. Wait for $311.10; swap check 13 Feb",
+   "note": "1 Jan: -1.7% on 31 Dec, still well above Entry and past the $350.75 ceiling. Wait for $311.10; swap check 13 Feb",
    "targetWeight": 0.07,
    "group": "AI chips",
    "analystTarget": 502.07,
@@ -114,7 +114,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "31 Dec: closed $342.59 on 29 Dec (-1.6%), 30 Dec close not verified; Q4 results 14 Jan. Inside the 12-15% band: Hold, no more TSMC buys",
+   "note": "1 Jan: $341.38 on 30 Dec (TipRanks), 31 Dec close not verified; Q4 results 14 Jan. Inside the 12-15% band: Hold, no more TSMC buys",
    "targetWeight": 0.11,
    "group": "AI chips",
    "lots": [
@@ -142,7 +142,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "31 Dec: 30 Dec close not verified; chips fell again. Already double its 4% plan share, so no dip buy: Hold",
+   "note": "1 Jan: $87.68 (-0.6%) on 31 Dec, 13% below cost; CTO sold more under a 10b5-1 plan. Still far above its 4% plan share, so no dip buy: Hold",
    "targetWeight": 0.04,
    "group": "AI chips",
    "lots": [
@@ -175,7 +175,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "31 Dec: fell more than the market on 30 Dec (Zacks), close not verified. Hold; add at or below $1,407.60, or in tranche 3 (from 20 Jan)",
+   "note": "1 Jan: $1,465.02 on 30 Dec (-1.9%), 31 Dec close not verified; about 1% above cost. Hold; add at or below $1,407.60, or in tranche 3 (from 20 Jan)",
    "targetWeight": 0.11,
    "lots": [
     {
@@ -202,7 +202,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "31 Dec: 30 Dec close not verified (opened $13.21 on 29 Dec). The 14-share top-up waits for tranche 3 (20 Jan) unless it falls to $12.48",
+   "note": "1 Jan: $12.73 (-0.6%) on 31 Dec, 4% above cost; a $2B buyback was reported. The 14-share top-up waits for tranche 3 (20 Jan) unless it falls to $12.48",
    "targetWeight": 0.105,
    "lots": [
     {
@@ -229,7 +229,7 @@
    "analystTag": null,
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "31 Dec: about $58.25 midday 30 Dec (-1%), 11% below cost, after Kingdom Holding cut its stake; robotaxi worries. Plan capped at 14 shares until Q4 results (early Feb): Hold, no dip buy",
+   "note": "1 Jan: about $58.35 on 31 Dec, 11% below cost and near its 52-week low; Rosenblatt cut its target to $90, kept Buy. Plan capped at 14 shares until Q4 results (early Feb): Hold, no dip buy",
    "targetWeight": 0.085,
    "lots": [
     {
@@ -256,7 +256,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "31 Dec: -2.6% on 30 Dec (about $700), still about 17% above Entry and past the $687.70 ceiling. Wait for $609.96",
+   "note": "1 Jan: $703.13 on 31 Dec, 18% above Entry and past the $687.70 ceiling. Wait for $609.96",
    "targetWeight": 0.08,
    "analystTarget": 840.88,
    "epsGrowthNextYear": 0.2112,
@@ -276,7 +276,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "31 Dec: -1.6% on 30 Dec (GOOG $278.39), about 3% above Entry; Gemini code theft did not touch customer data. Thesis intact: Wait for $275.40, or tranche 3",
+   "note": "1 Jan: GOOG $277.55 (-0.3%) on 31 Dec, GOOGL not verified (other sources near $281), about 3% above Entry. Thesis intact: Wait for $275.40, or tranche 3",
    "targetWeight": 0.12,
    "analystTarget": 391.76,
    "epsGrowthNextYear": 0.2018,
@@ -296,7 +296,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "31 Dec: $271.84 (-0.8%), 13% above Entry, under the $276 ceiling. Wait for $244.80",
+   "note": "1 Jan: $270.02 on 31 Dec, 12.5% above Entry, under the $276 ceiling. Wait for $244.80",
    "targetWeight": 0.06,
    "analystTarget": 327.2,
    "epsGrowthNextYear": 0.1384,
@@ -316,7 +316,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "31 Dec: about $1,339-1,344 midday 30 Dec (-0.5% to -0.8%), within 0.5% of Entry; a Form 4 was filed (not read). Buy at or below $1,363.74 (plan 5%, about $545; the app sizes the current tranche)",
+   "note": "1 Jan: $1,326.73 (-0.9%) on 31 Dec, below its $1,337 Entry; Bank of America named it a top 2027 pick. Buy at or below $1,363.74 (plan 5%, about $545; the app sizes the current tranche)",
    "targetWeight": 0.05,
    "analystTarget": 1531.43,
    "epsGrowthNextYear": 0.4282,

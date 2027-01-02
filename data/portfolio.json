@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-29T22:00:00+05:30",
-  "summary": "26 Dec weekly review: Nifty −1.7% for the week. Polycab raised to 11.5% and BEL to 9.5%, Navin cut to 2%; TARIL Entry ₹256 with thesis in doubt, Premier Entry ₹680. No sells. Plan upside about 16% at analysts' targets. Tranche 3 opens 11 Jan.",
+  "updated": "2027-01-02T08:44:17+04:00",
+  "summary": "2 Jan deep review: Nifty flat for the week (25,276). Acutaas cut 2.6% → 2% (7% above analysts' target), Airtel raised 10.5% → 11.1% (21% upside, below cost). No Entry changes, no sells. Plan upside about 17% at analysts' targets. Tranche 3 opens 11 Jan.",
   "docUrl": "https://claude.ai/artifact/D15FMVE46EVX8ic73Qcp1p",
   "capital": 700000,
   "reserve": 35000,
@@ -49,9 +49,9 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "26 Dec deep review: ₹1,630, 2.5% above Entry; analyst average ₹1,797 (+10%, 41 analysts, Strong Buy). Q3 results 16 Jan. Wait: buy at or below ₹1,622 from tranche 3",
+      "note": "2 Jan deep review: ₹1,627, 2.4% above Entry; analyst average ₹1,801 (+11%, 41 analysts, Strong Buy). Q3 results 16 Jan. Wait: buy at or below ₹1,622 from tranche 3 (11 Jan)",
       "targetWeight": 0.084,
-      "analystTarget": 1796.54,
+      "analystTarget": 1800.68,
       "epsGrowthNextYear": 0.1744,
       "growth": 0.1046
     },
@@ -61,14 +61,14 @@
       "yahoo": "BHARTIARTL.NS",
       "cap": "Large",
       "entry": 2050,
-      "plannedShares": 35,
+      "plannedShares": 37,
       "boughtShares": 26,
       "avgCost": 2050,
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "2027-01-11",
-      "note": "Bought 26 @ ₹2,050 on 2 Dec. 26 Dec deep review: ₹1,940, 5.4% below cost (RSI 35); analyst average ₹2,380 (+23%). October active users fell 2.4m after August plan cuts, since partly reversed. Thesis intact. Hold; add 9 at or below ₹2,050 from tranche 3 (11 Jan), or sooner if it falls 7% below cost",
-      "targetWeight": 0.105,
+      "note": "Bought 26 @ ₹2,050 on 2 Dec. 2 Jan deep review: ₹1,963, 4.2% below cost; analyst average ₹2,380 (+21%, 34 analysts). Plan raised 10.5% → 11.1% (weight moved from Acutaas): add 11 at or below ₹2,050 from tranche 3 (11 Jan), or sooner if it falls 7% below cost",
+      "targetWeight": 0.111,
       "lots": [
         {
           "date": "2026-12-02",
@@ -92,7 +92,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Bought 166 @ ₹400 on 29 Dec 2026 (₹66,400), at Entry. Plan full at 9.5%: Hold. Analyst average ₹495 (+24% from cost)",
+      "note": "Bought 166 @ ₹400 on 29 Dec 2026. 2 Jan deep review: ₹405 (+1.2%); analyst average ₹495 (+22%). Plan full at 9.5%: Hold",
       "targetWeight": 0.095,
       "analystTarget": 494.52,
       "epsGrowthNextYear": 0.1621,
@@ -117,7 +117,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "2027-01-11",
-      "note": "Bought 16 @ ₹3,470 on 27 Nov. 26 Dec deep review: ₹3,442, 0.8% below cost; analyst average ₹3,999 (+16%). Hold; add 2 at or below ₹3,470 from tranche 3",
+      "note": "Bought 16 @ ₹3,470 on 27 Nov. 2 Jan deep review: ₹3,467, level with cost; December sales +29%; analyst average ₹3,999 (+15%). Q3 on 2 Feb. Hold; add 2 at or below ₹3,470 from tranche 3",
       "targetWeight": 0.09,
       "lots": [
         {
@@ -142,7 +142,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "2026-12-07",
-      "note": "Bought 38 @ ₹363.3. 26 Dec deep review: ₹407, near its record and 3% above the ₹395 analyst average. Hold; next lot only at or below ₹368",
+      "note": "Bought 38 @ ₹363.3. 2 Jan deep review: ₹418, a record, 5% above the ₹397 analyst average and over its ₹415 ceiling. Hold; next lot only at or below ₹368",
       "yahooAlt": "ZOMATO.NS",
       "targetWeight": 0.0485,
       "lots": [
@@ -152,8 +152,8 @@
           "price": 363.3
         }
       ],
-      "analystTarget": 394.65,
-      "epsGrowthNextYear": 2.0691,
+      "analystTarget": 397.06,
+      "epsGrowthNextYear": 2.0713,
       "growth": 0.2
     },
     {
@@ -168,7 +168,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "2027-01-11",
-      "note": "Bought 7 @ ₹7,300 on 7 Dec. 26 Dec deep review: ₹7,085, 2.9% below cost and 30% under its high; analyst average ₹9,791 (+38%, 29 analysts), the most upside near Entry. Plan raised 10.5% → 11.5%: add 4 at or below ₹7,300 from tranche 3 (11 Jan). Watch margins and UltraTech's wires push",
+      "note": "Bought 7 @ ₹7,300 on 7 Dec. 2 Jan deep review: ₹7,195, 1.4% below cost; the US copper tariff lifted copper and the stock on 31 Dec. Analyst average ₹9,791 (+36%), the most upside near Entry. Plan 11.5%: add 4 at or below ₹7,300 from tranche 3 (11 Jan)",
       "targetWeight": 0.115,
       "lots": [
         {
@@ -193,7 +193,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "26 Dec deep review: ₹3,940, 14% above Entry; analyst average ₹4,110 (+4%). Consensus EPS unchanged, so Entry stays ₹3,460. Plan 3.2%; no chase",
+      "note": "2 Jan deep review: ₹4,023, 16% above Entry and over its ₹3,979 ceiling; analyst average ₹4,110 (+2%). Plan 3.2%; no chase. Swap check 6 Feb",
       "targetWeight": 0.0321,
       "analystTarget": 4110.0,
       "epsGrowthNextYear": 0.1816,
@@ -211,7 +211,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "26 Dec deep review: ~₹12,005, 24% above Entry and 23% above the ₹9,250 analyst average (RSI 70). Plan cut 3.45% → 2% (1 share); buy only back near ₹9,650",
+      "note": "2 Jan deep review: ₹11,189, 16% above Entry and 21% above the ₹9,250 analyst average. Q3 on 28 Jan. Plan 2% (1 share); buy only back near ₹9,650",
       "targetWeight": 0.02,
       "analystTarget": 9249.52,
       "epsGrowthNextYear": 0.128,
@@ -229,7 +229,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Bought 42 @ ₹1,050 on 1 Dec. 26 Dec: ₹1,095 (+4.3%), near the ₹1,142 analyst average. Hold, no adds",
+      "note": "Bought 42 @ ₹1,050 on 1 Dec. 2 Jan deep review: ₹1,100 (+4.8%), near the ₹1,142 analyst average. Hold, no adds",
       "targetWeight": 0.063,
       "lots": [
         {
@@ -254,7 +254,7 @@
       "analystTag": null,
       "thesisOk": false,
       "nextBuyFrom": "",
-      "note": "Bought 55 @ ₹803 and 30 @ ₹708.15 (avg ₹769.52). 26 Dec deep review: ₹703, 8.6% below cost, RSI 27. Entry ₹680 (cut 21 Dec on a 0.7% FY27 EPS cut). analystTarget kept at JM Financial's ₹710: the ₹1,025 Yahoo average predates its cell-overcapacity cut. Rooftop portal reopens 4 Jan. On watch: no buys, even on dips, until Q3 results (late Jan). Sell if Q3 shows weaker cell margins or a guidance cut",
+      "note": "Bought 55 @ ₹803 and 30 @ ₹708.15 (avg ₹769.52). 2 Jan deep review: ₹682, 11.4% below cost, RSI 27. Entry ₹680. analystTarget kept at JM Financial's ₹710 (Reduce); Motilal Oswal still Buy at ₹1,132; the ₹1,025 Yahoo average predates JM's cut. Solar stocks rose up to 4% on 1 Jan on the ₹5,070 cr floating-solar scheme. On watch: no buys, even on dips, until Q3 results (late Jan). Sell if Q3 shows weaker cell margins or a guidance cut",
       "targetWeight": 0.0935,
       "lots": [
         {
@@ -284,7 +284,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Bought 73 @ ₹597 on 26 Nov. 26 Dec: ₹599, analyst average ₹895 (only 2 analysts). Electronics demerger ~Apr 2027. Hold",
+      "note": "Bought 73 @ ₹597 on 26 Nov. 2 Jan deep review: ₹571, 4.4% below cost (RSI 29); analyst average ₹895 (only 2 analysts). Both exchanges cleared the electronics demerger. Thesis intact: Hold",
       "targetWeight": 0.0636,
       "lots": [
         {
@@ -309,7 +309,7 @@
       "analystTag": null,
       "thesisOk": false,
       "nextBuyFrom": "",
-      "note": "Bought 156 @ ₹285 on 15 Dec. 26 Dec deep review: ₹272.80, 4.3% below cost. Entry ₹256 (cut 23 Dec) and thesis in doubt: the Director (Finance) resignation was disclosed about 11 weeks late, and no reply is found to the exchange's 1 Dec query on its Q2 filing. No adds. Sell if the reply or Q3 shows an accounting problem, or another disclosure lapse appears",
+      "note": "Bought 156 @ ₹285 on 15 Dec. 2 Jan deep review: ₹273, 4.3% below cost. Entry ₹256 and thesis in doubt: the Director (Finance) resignation was disclosed about 11 weeks late, and still no reply is found to the exchange's 1 Dec query on its Q2 filing. No adds. Sell if the reply or Q3 shows an accounting problem, or another disclosure lapse appears",
       "targetWeight": 0.0635,
       "lots": [
         {
@@ -328,15 +328,15 @@
       "yahoo": "ACUTAAS.NS",
       "cap": "Small",
       "entry": 3545,
-      "plannedShares": 5,
+      "plannedShares": 3,
       "boughtShares": 0,
       "avgCost": null,
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "26 Dec deep review: ₹4,540 at a record, 28% above Entry and 11% above the ₹4,045 analyst average. Plan 2.6%; Wait",
+      "note": "2 Jan deep review: ₹4,312, 22% above Entry, over its ₹4,077 ceiling and 7% above the ₹4,045 analyst average. Plan cut 2.6% → 2% (3 shares); Wait",
       "yahooAlt": "AMIORG.NS",
-      "targetWeight": 0.026,
+      "targetWeight": 0.02,
       "analystTarget": 4045.3,
       "epsGrowthNextYear": 0.2939,
       "growth": 0.1763
@@ -353,7 +353,7 @@
       "analystTag": null,
       "thesisOk": true,
       "nextBuyFrom": "",
-      "note": "Bought 25 @ ₹1,400 on 4 Dec. 26 Dec: ₹1,368, at the ₹1,363 analyst average (Hold consensus). Hold, no adds",
+      "note": "Bought 25 @ ₹1,400 on 4 Dec. 2 Jan deep review: ₹1,341, 4.2% below cost, at the ₹1,363 analyst average. Hold, no adds",
       "targetWeight": 0.05,
       "lots": [
         {
@@ -374,5 +374,5 @@
       "note": "Initial ₹7 lakh"
     }
   ],
-  "projectionAsOf": "2026-12-26"
+  "projectionAsOf": "2027-01-02"
 }

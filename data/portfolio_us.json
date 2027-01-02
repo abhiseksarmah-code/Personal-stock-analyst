@@ -1,7 +1,7 @@
 {
  "id": "us",
- "updated": "2027-01-01T07:32:11+04:00",
- "summary": "1 Jan: S&P -0.90% to 7,265.61 on 2026's last day (up 6.1% for the year) as the 10-year hit 5.20% and oil jumped on Iran strike reports; Nvidia -1.3%. No Entry or tag changes; Lilly ($1,326.73) stays Buy at or below $1,363.74. Tranche 3 opens 20 Jan.",
+ "updated": "2027-01-02T08:44:17+04:00",
+ "summary": "2 Jan deep review: S&P 500 7,265.61 (−1.9% in a month) as the 10-year hit 5.20% and a January Fed rise looks likely; the China chip law is in force. Plan intact: no weight, Entry or tag changes; Lilly stays Buy at or below $1,363.74. Plan upside about 47% at analysts' targets. ETF core −13.8%. Tranche 3 opens 20 Jan.",
  "docUrl": "https://claude.ai/artifact/S42odCs3sBDbT3u4ySUL1S",
  "currencySymbol": "$",
  "fractional": true,
@@ -65,7 +65,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "1 Jan: -1.3% to $134.85 on 31 Dec, 4% above cost; the China chip export law is now in force. EPS forecast not re-checked. Hold, full at 5 shares",
+   "note": "2 Jan deep review: $134.85 on 31 Dec, 3.7% above cost; analyst average $232 (+72%). The China chip export law took effect 1 Jan; Nvidia's guidance already assumes no China data-centre sales. Hold, full at 5 shares",
    "targetWeight": 0.06,
    "group": "AI chips",
    "lots": [
@@ -75,7 +75,7 @@
      "price": 130
     }
    ],
-   "analystTarget": 233.39,
+   "analystTarget": 231.9,
    "epsGrowthNextYear": 0.7239,
    "growth": 0.2
   },
@@ -93,11 +93,11 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "1 Jan: -1.7% on 31 Dec, still well above Entry and past the $350.75 ceiling. Wait for $311.10; swap check 13 Feb",
+   "note": "2 Jan deep review: $386.85, 27% above Entry and past the $350.75 ceiling; analyst average $504 (+30%). Wait for $311.10; swap check 13 Feb",
    "targetWeight": 0.07,
    "group": "AI chips",
-   "analystTarget": 502.07,
-   "epsGrowthNextYear": 0.5598,
+   "analystTarget": 504.28,
+   "epsGrowthNextYear": 0.5589,
    "growth": 0.2
   },
   {
@@ -114,7 +114,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "1 Jan: $341.38 on 30 Dec (TipRanks), 31 Dec close not verified; Q4 results 14 Jan. Inside the 12-15% band: Hold, no more TSMC buys",
+   "note": "2 Jan deep review: $339.09, level with cost; analyst average $597 (+76%). Q4 results 14 Jan. Hold, no more TSMC buys",
    "targetWeight": 0.11,
    "group": "AI chips",
    "lots": [
@@ -124,8 +124,8 @@
      "price": 339
     }
    ],
-   "analystTarget": 592.09,
-   "epsGrowthNextYear": 0.3382,
+   "analystTarget": 596.94,
+   "epsGrowthNextYear": 0.337,
    "growth": 0.2
   },
   {
@@ -142,7 +142,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "1 Jan: $87.68 (-0.6%) on 31 Dec, 13% below cost; CTO sold more under a 10b5-1 plan. Still far above its 4% plan share, so no dip buy: Hold",
+   "note": "2 Jan deep review: $87.68, 13% below cost; analyst average $197 (+125%). CTO sales are under a 10b5-1 plan. Still far above its 4% plan share, so no dip buy: Hold",
    "targetWeight": 0.04,
    "group": "AI chips",
    "lots": [
@@ -175,7 +175,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "1 Jan: $1,465.02 on 30 Dec (-1.9%), 31 Dec close not verified; about 1% above cost. Hold; add at or below $1,407.60, or in tranche 3 (from 20 Jan)",
+   "note": "2 Jan deep review: $1,478.85, 2% above cost; analyst average $2,120 (+43%). Hold; add at or below $1,407.60, or in tranche 3 (from 20 Jan)",
    "targetWeight": 0.11,
    "lots": [
     {
@@ -184,7 +184,7 @@
      "price": 1450
     }
    ],
-   "analystTarget": 2129.68,
+   "analystTarget": 2120.07,
    "epsGrowthNextYear": 0.4354,
    "growth": 0.2
   },
@@ -202,7 +202,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "1 Jan: $12.73 (-0.6%) on 31 Dec, 4% above cost; a $2B buyback was reported. The 14-share top-up waits for tranche 3 (20 Jan) unless it falls to $12.48",
+   "note": "2 Jan deep review: $12.73, 4% above cost; analyst average $17.19 (+35%); a $2B buyback was reported. The 14-share top-up waits for tranche 3 (20 Jan) unless it falls to $12.48",
    "targetWeight": 0.105,
    "lots": [
     {
@@ -229,7 +229,7 @@
    "analystTag": null,
    "thesisOk": false,
    "nextBuyFrom": "",
-   "note": "1 Jan: about $58.35 on 31 Dec, 11% below cost and near its 52-week low; Rosenblatt cut its target to $90, kept Buy. Plan capped at 14 shares until Q4 results (early Feb): Hold, no dip buy",
+   "note": "2 Jan deep review: $58.37, 11% below cost and near its 52-week low; analyst average $94.56 (+62%); Rosenblatt cut to $90, kept Buy. Plan capped at 14 shares until Q4 results (early Feb): Hold, no dip buy",
    "targetWeight": 0.085,
    "lots": [
     {
@@ -238,9 +238,9 @@
      "price": 65.7
     }
    ],
-   "analystTarget": 94.67,
-   "epsGrowthNextYear": 0.3009,
-   "growth": 0.1805
+   "analystTarget": 94.56,
+   "epsGrowthNextYear": 0.3015,
+   "growth": 0.1809
   },
   {
    "name": "Meta Platforms",
@@ -256,7 +256,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "1 Jan: $703.13 on 31 Dec, 18% above Entry and past the $687.70 ceiling. Wait for $609.96",
+   "note": "2 Jan deep review: $703.13, 18% above Entry and past the $687.70 ceiling; analyst average $841 (+20%). Wait for $609.96; swap check 13 Feb",
    "targetWeight": 0.08,
    "analystTarget": 840.88,
    "epsGrowthNextYear": 0.2112,
@@ -276,11 +276,11 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "1 Jan: GOOG $277.55 (-0.3%) on 31 Dec, GOOGL not verified (other sources near $281), about 3% above Entry. Thesis intact: Wait for $275.40, or tranche 3",
+   "note": "2 Jan deep review: $281.25, 4% above Entry; analyst average $393 (+40%). The Gemini code theft touched no user data. Thesis intact: Wait for $275.40, or tranche 3",
    "targetWeight": 0.12,
-   "analystTarget": 391.76,
-   "epsGrowthNextYear": 0.2018,
-   "growth": 0.1211
+   "analystTarget": 393.44,
+   "epsGrowthNextYear": 0.2263,
+   "growth": 0.1358
   },
   {
    "name": "Amazon",
@@ -296,7 +296,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "1 Jan: $270.02 on 31 Dec, 12.5% above Entry, under the $276 ceiling. Wait for $244.80",
+   "note": "2 Jan deep review: $270.02, 12.5% above Entry, under the $276 ceiling; analyst average $327 (+21%). Wait for $244.80",
    "targetWeight": 0.06,
    "analystTarget": 327.2,
    "epsGrowthNextYear": 0.1384,
@@ -316,7 +316,7 @@
    "analystTag": null,
    "thesisOk": true,
    "nextBuyFrom": "",
-   "note": "1 Jan: $1,326.73 (-0.9%) on 31 Dec, below its $1,337 Entry; Bank of America named it a top 2027 pick. Buy at or below $1,363.74 (plan 5%, about $545; the app sizes the current tranche)",
+   "note": "2 Jan deep review: $1,326.73, 0.8% below its $1,337 Entry; analyst average $1,531 (+15%). Buy at or below $1,363.74 (plan 5%, about $545; the app sizes the current tranche)",
    "targetWeight": 0.05,
    "analystTarget": 1531.43,
    "epsGrowthNextYear": 0.4282,
@@ -460,7 +460,7 @@
    "note": "Initial AED 40,000"
   }
  ],
- "projectionAsOf": "2026-12-26",
+ "projectionAsOf": "2027-01-02",
  "etfCore": {
   "recorded": "2026-12-23",
   "cost": 8837.81,
